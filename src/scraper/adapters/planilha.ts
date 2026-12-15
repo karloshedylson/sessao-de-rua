@@ -151,8 +151,12 @@ export const planilhaAdapter: CinemaAdapter = {
       if (!day) return fail(`data "${cell(row, "data")}" inválida (use dd/mm/aaaa)`);
       const time = parseHour(cell(row, "hora"));
       if (!time) return fail(`hora "${cell(row, "hora")}" inválida (use HH:MM)`);
-      // "(sessão gratuita)", "(entrada gratuita)"… são avisos do cinema, não parte do nome do filme.
-      const title = prettyTitle(cell(row, "filme").replace(/\s*\([^)]*gratuit[^)]*\)/gi, ""));
+      // "(sessão gratuita)", "(entrada gratuita)", "(Dir. Fulano)"… são avisos do cinema, não parte do nome do filme.
+      const title = prettyTitle(
+        cell(row, "filme")
+          .replace(/\s*\([^)]*gratuit[^)]*\)/gi, "")
+          .replace(/\s*\(\s*dir(?:\.|e[cç][aã]o|igido)[^)]*\)/gi, ""),
+      );
       if (!title) return fail("filme em branco");
 
       const linkRaw = cell(row, "link");
@@ -177,8 +181,15 @@ export const planilhaAdapter: CinemaAdapter = {
       const rating = ratingRaw ? parseRating(ratingRaw) : undefined;
       if (ratingRaw && !rating) return fail(`classificacao "${ratingRaw}" inválida (L, 10, 12, 14, 16 ou 18)`);
       const langRaw = normalizeHeader(cell(row, "idioma"));
-      const language = !langRaw ? undefined : /^(nac|nacional|portugu)/.test(langRaw) ? "nac" : /^(leg|legendado|dublado)/.test(langRaw) ? "leg" : null;
-      if (language === null) return fail(`idioma "${cell(row, "idioma")}" inválido (nacional ou legendado)`);
+      // "nacional"/"português" → nacional; "legendado" ou o idioma falado no filme ("Espanhol", "Inglês / Persa")
+      // → legendado; "sem diálogos"/mudo → sem idioma (nada a legendar).
+      const language: "nac" | "leg" | undefined = !langRaw
+        ? undefined
+        : /^(nac|nacional|portugu)/.test(langRaw)
+          ? "nac"
+          : /^(sem dialog|mudo|silenc)/.test(langRaw)
+            ? undefined
+            : "leg";
       const tmdbRaw = cell(row, "tmdb");
       const tmdbId = tmdbRaw ? intIn(tmdbRaw, 1, 999_999_999) : null;
       if (tmdbRaw && tmdbId === null) return fail(`tmdb "${tmdbRaw}" inválido (número do filme no TMDB)`);
