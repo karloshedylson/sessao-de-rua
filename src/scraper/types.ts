@@ -29,6 +29,13 @@ export type ScrapedSession = {
   };
 };
 
+/**
+ * Resultado de um adaptador. `confirmedEmpty` diz que a página foi lida direito e realmente não tem sessões
+ * (ex.: o cinema está sem programação): aí a coleta limpa as sessões futuras em vez de tratar como falha.
+ * Sem essa marca, zero sessões é tratado como "o layout do site pode ter mudado" e nada é apagado.
+ */
+export type ScrapeResult = ScrapedSession[] & { confirmedEmpty?: boolean };
+
 export interface CinemaAdapter {
   /** Identificador usado na linha de comando (`npm run scrape -- belas`). */
   id: string;

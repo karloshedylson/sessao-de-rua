@@ -1,7 +1,7 @@
 import * as cheerio from "cheerio";
 import { fetchHtml } from "../http";
 import { absoluteUrl, parseMinutes, parseRating, parseTime } from "../text";
-import type { CinemaAdapter, ScrapedSession } from "../types";
+import type { CinemaAdapter, ScrapedSession, ScrapeResult } from "../types";
 
 const URL = "https://circuitospcine.com.br/";
 
@@ -35,8 +35,9 @@ export const spcineAdapter: CinemaAdapter = {
 
   async scrape() {
     const $ = cheerio.load(await fetchHtml(URL));
-    const out: ScrapedSession[] = [];
+    const out: ScrapeResult = [];
     const seen = new Set<string>();
+    let buttons = 0; // botões de sessão de QUALQUER sala do circuito: prova de que o layout foi lido
 
     $(".c14-movie-card").each((_, el) => {
       const card = $(el);
@@ -59,6 +60,7 @@ export const spcineAdapter: CinemaAdapter = {
           .each((___, a) => {
             const href = $(a).attr("href");
             if (!href || seen.has(href)) return;
+            buttons++;
             const cinemaId = VENUES[venueFromSaleLink(href) ?? ""];
             if (!cinemaId) return; // sala do circuito que não está no nosso mapa
             const time = parseTime($(a).find("strong").first().text());
@@ -79,6 +81,12 @@ export const spcineAdapter: CinemaAdapter = {
       });
     });
 
+    // A home lista o circuito todo (~30 salas). Se há sessões de outras salas mas nenhuma das nossas, o layout está
+    // intacto e o Olido/CCSP simplesmente estão sem programação: vazio confirmado, não falha.
+    if (!out.length && buttons > 0) {
+      console.log("  (a home do circuito tem sessões, mas nenhuma do Cine Olido nem do CCSP: sem programação no momento)");
+      out.confirmedEmpty = true;
+    }
     return out;
   },
 };

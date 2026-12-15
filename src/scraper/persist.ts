@@ -4,7 +4,7 @@ import { todayInSaoPaulo } from "@/lib/time";
 import { db } from "@/db/client";
 import { cinemas, films, scrapeRuns, sessions } from "@/db/schema";
 import { titleKey } from "./text";
-import type { CinemaAdapter, ScrapedSession } from "./types";
+import type { CinemaAdapter, ScrapedSession, ScrapeResult } from "./types";
 
 /** Garante que todos os cinemas do mapa existem no banco (as sessões referenciam `cinemas.id`). */
 export async function syncCinemas(): Promise<void> {
@@ -33,8 +33,18 @@ export async function syncCinemas(): Promise<void> {
  * Grava o resultado de um adaptador. Para cada cinema coberto, substitui as sessões de hoje em diante
  * (as passadas ficam). Se o site não devolveu nenhuma sessão, não apaga nada: trata como falha.
  */
-export async function persistAdapter(adapter: CinemaAdapter, scraped: ScrapedSession[]): Promise<void> {
-  if (scraped.length === 0) throw new Error("Nenhuma sessão encontrada (o layout do site pode ter mudado).");
+export async function persistAdapter(adapter: CinemaAdapter, scraped: ScrapeResult): Promise<void> {
+  if (scraped.length === 0) {
+    if (!scraped.confirmedEmpty) throw new Error("Nenhuma sessão encontrada (o layout do site pode ter mudado).");
+    // Vazio confirmado pelo adaptador: o cinema não tem programação, então as sessões futuras antigas saem.
+    const today = todayInSaoPaulo();
+    await db.transaction(async (tx) => {
+      for (const cinemaId of adapter.cinemaIds) {
+        await tx.delete(sessions).where(and(eq(sessions.cinemaId, cinemaId), gte(sessions.day, today)));
+      }
+    });
+    return;
+  }
 
   // Só interessa de hoje em diante; filmes que só têm sessões passadas não entram no banco.
   const today = todayInSaoPaulo();

@@ -1,4 +1,5 @@
-const USER_AGENT = "Mozilla/5.0 (compatible; SessaoDeRuaBot/0.1; agregador de sessões de cinemas de rua)";
+// Só ASCII: cabeçalho com acento ("sessões") é recusado por alguns servidores (a Velox responde 400/403).
+const USER_AGENT = "Mozilla/5.0 (compatible; SessaoDeRuaBot/0.1; agregador de sessoes de cinemas de rua)";
 
 /** Baixa o texto de uma URL com o nosso User-Agent. Lança erro se a resposta não for 2xx. */
 export async function fetchText(url: string, accept: string, timeoutMs = 20_000): Promise<string> {

@@ -32,7 +32,7 @@ export const cinemas = pgTable("cinemas", {
   fullPrice: integer("full_price").notNull(),
   labelSide: integer("label_side").notNull(),
   website: text("website"),
-});
+}).enableRLS();
 
 export const films = pgTable(
   "films",
@@ -64,7 +64,7 @@ export const films = pgTable(
     tmdbVotes: integer("tmdb_votes"),
   },
   (t) => [uniqueIndex("films_title_key_idx").on(t.titleKey)],
-);
+).enableRLS();
 
 export const sessions = pgTable(
   "sessions",
@@ -88,7 +88,7 @@ export const sessions = pgTable(
     uniqueIndex("sessions_unique_idx").on(t.cinemaId, t.filmId, t.day, t.startsAt, t.room),
     index("sessions_day_idx").on(t.day),
   ],
-);
+).enableRLS();
 
 export const scrapeRuns = pgTable("scrape_runs", {
   id: serial("id").primaryKey(),
@@ -100,4 +100,4 @@ export const scrapeRuns = pgTable("scrape_runs", {
   ok: boolean("ok").notNull().default(false),
   sessionsFound: integer("sessions_found").notNull().default(0),
   error: text("error"),
-});
+}).enableRLS();

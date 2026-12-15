@@ -3,7 +3,7 @@ import { CINEMAS } from "@/data/mock/cinemas";
 import { todayInSaoPaulo } from "@/lib/time";
 import { fetchHtml } from "../http";
 import { parseCsv, parseMinutes, parseRating, parseTime, prettyTitle } from "../text";
-import type { CinemaAdapter, ScrapedSession } from "../types";
+import type { CinemaAdapter, ScrapedSession, ScrapeResult } from "../types";
 
 /** Cinemas do Recife que vêm da planilha. A Fundação (Derby, Porto, Museu) vem da Velox (adaptador `fundacao`). */
 const RECIFE = CINEMAS.filter((c) => c.city === "recife");
@@ -123,7 +123,11 @@ export const planilhaAdapter: CinemaAdapter = {
     const col = (name: Column) => header.indexOf(name);
     const missing = REQUIRED.filter((name) => col(name) < 0);
     if (missing.length) throw new Error(`Faltam colunas na planilha: ${missing.join(", ")}.`);
-    const cell = (row: string[], name: Column) => (col(name) < 0 ? "" : (row[col(name)] ?? "").trim());
+    // Um traço sozinho ("—", "–", "-") é o jeito comum de dizer "não tem": vale como célula vazia.
+    const cell = (row: string[], name: Column) => {
+      const v = col(name) < 0 ? "" : (row[col(name)] ?? "").trim();
+      return /^[—–-]+$/.test(v) ? "" : v;
+    };
 
     const today = todayInSaoPaulo();
     const errors: string[] = [];
@@ -173,7 +177,7 @@ export const planilhaAdapter: CinemaAdapter = {
       const rating = ratingRaw ? parseRating(ratingRaw) : undefined;
       if (ratingRaw && !rating) return fail(`classificacao "${ratingRaw}" inválida (L, 10, 12, 14, 16 ou 18)`);
       const langRaw = normalizeHeader(cell(row, "idioma"));
-      const language = !langRaw ? undefined : /^(nac|nacional)/.test(langRaw) ? "nac" : /^(leg|legendado|dublado)/.test(langRaw) ? "leg" : null;
+      const language = !langRaw ? undefined : /^(nac|nacional|portugu)/.test(langRaw) ? "nac" : /^(leg|legendado|dublado)/.test(langRaw) ? "leg" : null;
       if (language === null) return fail(`idioma "${cell(row, "idioma")}" inválido (nacional ou legendado)`);
       const tmdbRaw = cell(row, "tmdb");
       const tmdbId = tmdbRaw ? intIn(tmdbRaw, 1, 999_999_999) : null;
@@ -216,7 +220,15 @@ export const planilhaAdapter: CinemaAdapter = {
       for (const e of errors.slice(0, 25)) console.warn(`    - ${e}`);
       if (errors.length > 25) console.warn(`    … e mais ${errors.length - 25}`);
     }
-    if (!out.length) throw new Error(`Nenhuma sessão válida na planilha${errors.length ? " (veja os erros acima)" : ""}.`);
+    if (!out.length && errors.length) throw new Error("Nenhuma sessão válida na planilha (veja os erros acima).");
+    if (!out.length) {
+      // Linhas lidas sem erro, mas todas com data passada (ou da Fundação): a planilha só precisa ser atualizada.
+      if (!past && !skippedVelox) throw new Error("A planilha não tem nenhuma linha de sessão.");
+      console.log("  ⚠ a planilha não tem sessões de hoje em diante: atualize as datas para o site mostrar o Recife");
+      const empty: ScrapeResult = [];
+      empty.confirmedEmpty = true;
+      return empty;
+    }
     return out;
   },
 };
