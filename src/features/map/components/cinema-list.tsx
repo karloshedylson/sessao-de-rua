@@ -3,13 +3,15 @@
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { pluralize } from "@/lib/format";
 
-/** Índice dos cinemas, com a contagem de sessões do dia. Cinema sem sessão aparece esmaecido, com "0" em cinza. */
+/** Índice dos cinemas, com a contagem de sessões do dia. Cinema sem sessão no dia não é listado. */
 export function CinemaList({ onSelect }: { onSelect: (id: string) => void }) {
-  const { map, view } = useExplorer();
+  const { map, view, state } = useExplorer();
+  // Cinema sem sessão no dia (ou fora do filtro) não aparece; só se já estiver selecionado.
+  const rows = view.rows.filter((r) => r.total > 0 || r.cinema.id === state.selectedCinema);
   return (
     <>
       <ul className="clist">
-        {view.rows.map(({ cinema, total }, i) => (
+        {rows.map(({ cinema, total }, i) => (
           <li key={cinema.id}>
             <button
               type="button"

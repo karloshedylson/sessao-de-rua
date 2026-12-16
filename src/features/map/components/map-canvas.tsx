@@ -222,7 +222,9 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
     },
   };
 
+  // Cinema sem sessão no dia não aparece no mapa (a não ser que esteja selecionado).
   const pins = data.cinemas
+    .filter((c) => (view.rowById[c.id]?.total ?? 0) > 0 || c.id === selected)
     .map((c) => ({
       c,
       total: view.rowById[c.id]?.total ?? 0,
