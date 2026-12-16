@@ -26,8 +26,9 @@ export function Hero() {
             </h1>
             <p className="lede">Descubra filmes em cartaz, explore cinemas independentes e encontre sessões pela cidade.</p>
             <div className="cta">
-              <SmoothLink className="btn btn-primary" href="#mapa">
-                Explorar cinemas e sessões
+              {/* Botão em forma de ingresso antigo de cinema: entalhes laterais e moldura fina. */}
+              <SmoothLink className="btn btn-ticket" href="#mapa">
+                Explorar cinemas
               </SmoothLink>
               <SmoothLink className="btn btn-ghost" href="#cartaz">
                 Ver filmes em cartaz

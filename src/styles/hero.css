@@ -59,12 +59,14 @@
   font-stretch: 68%;
   font-weight: 900;
   text-transform: uppercase;
-  font-size: 11cqi; /* tamanho de todas as linhas; só "você vai amar" é maior */
+  font-size: 9cqi; /* tamanho de todas as linhas; só "você vai amar" é maior */
   line-height: 0.96;
   letter-spacing: -0.005em;
   word-spacing: 0.1em;
 }
 .hero-h1 .strip {
+  position: relative;
+  z-index: 2; /* as linhas de texto ficam por cima da faixa amarela: o acento de "ESTÁ" não é encoberto */
   display: block;
   width: fit-content;
   white-space: nowrap;
@@ -75,13 +77,14 @@
   margin-left: 0.55em;
 }
 .hero-h1 .s4 {
-  margin-left: 0.1em;
+  margin: 0.14em 0 0 0.1em; /* respiro para o acento do Á abaixo da faixa */
 }
 .hero-h1 .s5 {
   margin-left: 0.7em;
 }
 /* "Você vai amar": a exceção. Maior e numa faixa de papel rasgado, amarela, levemente torta. */
 .hero-h1 .s3 {
+  z-index: 1;
   font-size: 1.3em;
   margin: 0.06em 0 0.04em 0.05em;
   padding: 0.2em 0.18em 0.1em; /* folga em cima: o acento do Ê fica dentro da faixa, e não cortado */
@@ -95,6 +98,32 @@
   margin: 36px 0 0;
   font: 400 clamp(1.05rem, 1.5vw, 1.3rem) / 1.5 var(--f-body);
   color: #d8d4ca;
+}
+/* Botão-ingresso: fundo amarelo com entalhes semicirculares nas laterais (máscara) e moldura fina por dentro. */
+.btn.btn-ticket {
+  position: relative;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 44px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  background: var(--sig);
+  color: #111110;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 4px var(--sig),
+    inset 0 0 0 5.5px #111110;
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  transition: background-color 0.15s ease;
+}
+.btn.btn-ticket:hover {
+  background: #ffd51f;
+  color: #111110;
 }
 .cta {
   display: flex;
