@@ -136,7 +136,7 @@ body:has(dialog.fdlg[open]) {
 }
 .fdlg-avail b {
   font-weight: 500;
-  color: var(--ink);
+  color: var(--paper);
 }
 .fdlg-none {
   margin: 0;
