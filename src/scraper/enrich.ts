@@ -15,7 +15,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * (`poster_tmdb_url`) e o do cinema (`poster_url`) fica intacto, como reserva.
  *
  * Junto do cartaz vêm a sinopse, a direção e a nota (TMDB). Quem já tem tudo isso não é consultado de novo. Quem não foi encontrado só é consultado de novo depois de
- * 14 dias; erros de rede não contam como consulta. Só se completa o que está vazio (ano, duração, gênero).
+ * 14 dias; erros de rede não contam como consulta. Só se completa o que está vazio (ano, duração, gênero, país).
  */
 export async function enrichFilms(key: string): Promise<{ found: number; notFound: string[]; failed: number }> {
   const api = createTmdbApi(key);
@@ -23,7 +23,7 @@ export async function enrichFilms(key: string): Promise<{ found: number; notFoun
   const cutoff = new Date(Date.now() - RECHECK_DAYS * 86_400_000);
 
   const pending = await db
-    .select({ id: films.id, title: films.title, year: films.year, tmdbId: films.tmdbId, minutes: films.minutes, genre: films.genre })
+    .select({ id: films.id, title: films.title, year: films.year, tmdbId: films.tmdbId, minutes: films.minutes, genre: films.genre, country: films.country })
     .from(films)
     .where(
       and(
@@ -31,6 +31,7 @@ export async function enrichFilms(key: string): Promise<{ found: number; notFoun
         or(
           isNull(films.posterTmdbUrl),
           and(isNotNull(films.tmdbId), isNull(films.backdropTmdbUrl)),
+          and(isNotNull(films.tmdbId), isNull(films.country)),
           and(isNotNull(films.tmdbId), isNull(films.synopsis), isNull(films.director), isNull(films.tmdbScore)),
         ),
         or(isNull(films.tmdbCheckedAt), lt(films.tmdbCheckedAt, cutoff)),
@@ -69,6 +70,7 @@ export async function enrichFilms(key: string): Promise<{ found: number; notFoun
           ...(film.year === null && match.year ? { year: match.year } : {}),
           ...(film.minutes === null && match.minutes ? { minutes: match.minutes } : {}),
           ...(film.genre === null && match.genre ? { genre: match.genre } : {}),
+          ...(film.country === null && match.country ? { country: match.country } : {}),
         })
         .where(eq(films.id, film.id));
       found++;

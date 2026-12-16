@@ -22,6 +22,7 @@ export type TmdbSearchResult = {
 export type TmdbDetails = TmdbSearchResult & {
   runtime?: number | null;
   genres?: { id: number; name: string }[];
+  production_countries?: { iso_3166_1?: string; name?: string }[];
   overview?: string | null;
   vote_average?: number | null;
   vote_count?: number | null;
@@ -54,6 +55,8 @@ export type FilmMatch = {
   year: number | null;
   minutes: number | null;
   genre: string | null;
+  /** Países de produção (até dois), em português: o que os cinemas com bilheteria Velox não informam. */
+  country: string | null;
   synopsis: string | null;
   director: string | null;
   /** Nota média (0–10) e número de votos; null quando ninguém votou. */
@@ -117,6 +120,15 @@ export function backdropOf(d: TmdbDetails): string | null {
   return best ? `${BACKDROP_BASE}${best}` : null;
 }
 
+/** "Estados Unidos da América" vira "EUA"; no máximo dois países, separados por barra, como nos sites dos cinemas. */
+export function countriesOf(d: TmdbDetails): string | null {
+  const names = (d.production_countries ?? [])
+    .map((c) => (c.iso_3166_1 === "US" ? "EUA" : (c.name ?? "").trim()))
+    .filter(Boolean)
+    .slice(0, 2);
+  return names.length ? names.join("/") : null;
+}
+
 /** Procura o filme (ou usa o id informado à mão) e devolve cartaz e metadados, ou null se não achou com certeza. */
 export async function resolveFilm(film: FilmLookup, api: TmdbApi): Promise<FilmMatch | null> {
   let id = film.tmdbId;
@@ -142,6 +154,7 @@ export async function resolveFilm(film: FilmLookup, api: TmdbApi): Promise<FilmM
     backdropUrl: backdropOf(d),
     year: yearOf(d.release_date),
     minutes: d.runtime && d.runtime > 0 ? d.runtime : null,
+    country: countriesOf(d),
     genre: d.genres?.length ? d.genres.slice(0, 2).map((g) => g.name).join(", ") : null,
     synopsis: d.overview?.trim() || null,
     director: directorsOf(d),
