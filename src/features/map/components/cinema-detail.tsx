@@ -15,7 +15,7 @@ export function CinemaDetail({ onSelect }: { onSelect: (id: string) => void }) {
   if (!cinema) return null;
 
   const near = map.nearest[cinema.id];
-  const row = view.rowById[cinema.id];
+  const row = view.dayRowById[cinema.id];
   const { short: dayShort } = dayLabels(data.schedule.days[state.day], state.day);
 
   const neighbors = map.walkEdges
@@ -92,7 +92,7 @@ export function CinemaDetail({ onSelect }: { onSelect: (id: string) => void }) {
         </div>
       ) : (
         <p className="muted">
-          Nenhuma sessão com os filtros atuais neste dia.{" "}
+          Nenhuma sessão neste dia.{" "}
           <a href={cinemaHref(cinema)} target="_blank" rel="noopener noreferrer">
             Ver a programação no site do cinema
           </a>

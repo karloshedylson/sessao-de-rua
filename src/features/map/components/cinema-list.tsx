@@ -7,7 +7,7 @@ import { pluralize } from "@/lib/format";
 export function CinemaList({ onSelect }: { onSelect: (id: string) => void }) {
   const { map, view, state } = useExplorer();
   // Cinema sem sessão no dia (ou fora do filtro) não aparece; só se já estiver selecionado.
-  const rows = view.rows.filter((r) => r.total > 0 || r.cinema.id === state.selectedCinema);
+  const rows = view.dayRows.filter((r) => r.total > 0 || r.cinema.id === state.selectedCinema);
   return (
     <>
       <ul className="clist">

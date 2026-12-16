@@ -19,8 +19,12 @@ export type FilmGroup = {
 export type FilmStat = { film: Film; sessions: number; cinemas: number };
 
 export type ExplorerView = {
+  /** Linhas da seção de sessões: com os filtros da tela (período, idioma, bairro, busca e filme). */
   rows: CinemaRow[];
   rowById: Record<string, CinemaRow>;
+  /** Sessões do dia por cinema SEM filtro nenhum (só o dia e o horário): é o que o mapa, a lista de cinemas e as páginas de cinema mostram. */
+  dayRows: CinemaRow[];
+  dayRowById: Record<string, CinemaRow>;
   /** Linhas visíveis na seção de sessões (com sessões e respeitando seleção/roteiro). */
   visible: CinemaRow[];
   totalSessions: number;
@@ -62,20 +66,26 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
 
   const dayData = data.schedule.byDay[state.day] ?? {};
 
-  const rows: CinemaRow[] = data.cinemas
-    .map((cinema) => {
-      const items: CinemaRow["items"] = [];
-      if (state.bairro === "all" || cinema.bairro === state.bairro) {
-        for (const s of dayData[cinema.id] ?? []) {
-          const film = filmById[s.filmId];
-          if (!film || !filmOk(film)) continue;
-          const times = s.times.filter((t) => timeOk(t) && !isPast(t));
-          if (times.length) items.push({ film, times, room: s.room });
+  const buildRows = (filtered: boolean): CinemaRow[] =>
+    data.cinemas
+      .map((cinema) => {
+        const items: CinemaRow["items"] = [];
+        if (!filtered || state.bairro === "all" || cinema.bairro === state.bairro) {
+          for (const s of dayData[cinema.id] ?? []) {
+            const film = filmById[s.filmId];
+            if (!film || (filtered && !filmOk(film))) continue;
+            const times = s.times.filter((t) => (!filtered || timeOk(t)) && !isPast(t));
+            if (times.length) items.push({ film, times, room: s.room });
+          }
         }
-      }
-      return { cinema, items, total: items.reduce((n, i) => n + i.times.length, 0) };
-    })
-    .sort((a, b) => a.cinema.short.localeCompare(b.cinema.short, "pt-BR"));
+        return { cinema, items, total: items.reduce((n, i) => n + i.times.length, 0) };
+      })
+      .sort((a, b) => a.cinema.short.localeCompare(b.cinema.short, "pt-BR"));
+
+  const rows = buildRows(true);
+  const dayRows = buildRows(false);
+  const dayRowById: Record<string, CinemaRow> = {};
+  for (const r of dayRows) dayRowById[r.cinema.id] = r;
 
   const rowById: Record<string, CinemaRow> = {};
   for (const r of rows) rowById[r.cinema.id] = r;
@@ -133,6 +143,8 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
   return {
     rows,
     rowById,
+    dayRows,
+    dayRowById,
     visible,
     totalSessions,
     byFilm,

@@ -11,7 +11,7 @@ import { pluralize } from "@/lib/format";
 export function CinemaSessions({ cinemaId }: { cinemaId: string }) {
   const { data, state, view } = useExplorer();
   const cinema = data.cinemas.find((c) => c.id === cinemaId);
-  const row = view.rowById[cinemaId];
+  const row = view.dayRowById[cinemaId];
   if (!cinema || !row) return null;
   const { long } = dayLabels(data.schedule.days[state.day], state.day);
 
