@@ -20,24 +20,11 @@
   max-width: 44ch;
   color: #d8d4ca;
 }
-.foot-updates {
-  width: 100%;
-  border-collapse: collapse;
-  font: 400 12px/1.4 var(--f-mono);
-}
-.foot-updates th,
-.foot-updates td {
-  padding: 7px 0;
-  border-bottom: 1px solid var(--lineD);
-  font-weight: 400;
-  text-align: left;
+.foot-updated {
+  margin: 0;
+  font: 400 14px/1.4 var(--f-mono);
   color: #d8d4ca;
-}
-.foot-updates td {
-  text-align: right;
-  color: var(--mutedD);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .foot-logos {
   border-top: 1px solid var(--lineD);

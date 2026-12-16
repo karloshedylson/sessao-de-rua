@@ -48,10 +48,9 @@ export function SiteFooter() {
     ...p,
     href: CINEMAS.find((c) => c.id === p.cinemaId)?.website ?? null,
   }));
-  // Só entra quem tem uma coleta real registrada; sem nenhuma, o quadro não aparece.
-  const updates = data.cinemas
-    .filter((c) => data.updates[c.id])
-    .map((c) => ({ name: c.short, at: formatUpdate(data.updates[c.id]) }));
+  // Uma única data: a coleta mais recente entre os cinemas da cidade. Sem nenhuma coleta registrada, não aparece.
+  const times = data.cinemas.map((c) => data.updates[c.id]).filter(Boolean).map((iso) => new Date(iso).getTime());
+  const lastUpdate = times.length ? formatUpdate(new Date(Math.max(...times)).toISOString()) : null;
 
   return (
     <footer className="foot">
@@ -65,19 +64,10 @@ export function SiteFooter() {
             </p>
             <p>O Sessão de Rua não vende ingressos: a compra acontece no site do cinema.</p>
           </div>
-          {updates.length > 0 && (
+          {lastUpdate && (
             <div>
               <h2 className="eyebrow">Última atualização</h2>
-              <table className="foot-updates">
-                <tbody>
-                  {updates.map((u) => (
-                    <tr key={u.name}>
-                      <th scope="row">{u.name}</th>
-                      <td>{u.at}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p className="foot-updated">{lastUpdate}</p>
             </div>
           )}
           <div>
