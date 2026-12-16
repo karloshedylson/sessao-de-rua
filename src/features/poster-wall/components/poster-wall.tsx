@@ -1,7 +1,6 @@
 "use client";
 
 import { Poster } from "@/components/ui/poster";
-import { dayLabels } from "@/features/explorer/lib/derive";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { joinMeta, languageLabel } from "@/features/sessions/lib/labels";
 import { pluralize } from "@/lib/format";
@@ -45,7 +44,6 @@ function FilmCard({ stat }: { stat: Stat }) {
 
 export function PosterWall() {
   const { data, state, view, patch, go } = useExplorer();
-  const { long } = dayLabels(data.schedule.days[state.day], state.day);
   const shown = view.filmStats.slice(0, FILM_LIMIT);
   const rest = view.filmStats.slice(FILM_LIMIT);
 
@@ -53,12 +51,9 @@ export function PosterWall() {
     <section className="sec paper" id="cartaz" aria-labelledby="cartaz-titulo">
       <div className="wrap">
         <div className="sec-head">
-          <div>
-            <p className="eyebrow">{long.charAt(0).toUpperCase() + long.slice(1)}</p>
-            <h2 id="cartaz-titulo">
-              Filmes em <mark className="hl">cartaz</mark>
-            </h2>
-          </div>
+          <h2 id="cartaz-titulo">
+            Filmes em <mark className="hl">cartaz</mark>
+          </h2>
           <button type="button" className="sec-link" onClick={() => go("/sessoes", { selectedFilm: null })}>
             Ver todas as sessões
           </button>

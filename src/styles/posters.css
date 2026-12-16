@@ -7,13 +7,21 @@
 .posters + .posters {
   margin-top: 44px;
 }
-/* Bloco de destaque: 2 filmes grandes (duas linhas de altura) e 4 pequenos em 2 × 2 ao lado. A proporção das colunas
-   faz os dois lados terminarem na mesma altura, sem vazio embaixo de nenhum. */
+/* Bloco de destaque: 2 filmes grandes (duas linhas de altura) e 4 pequenos em 2 × 2 ao lado. As colunas são
+   calculadas para a base da capa grande cair exatamente na base da capa pequena da segunda linha:
+     capa grande = 2 × capa pequena + legenda pequena + espaço entre linhas
+     L = largura do bloco, s = coluna pequena, g = grande:  g = 2s + 114px  e  2g + 2s + 72px (vãos) = L
+   logo s = (L − 300px) / 6  e  g = (L − 300px) / 3 + 114,67px.  (114,67px = (legenda pequena de 128px + 44px de vão) / 1,5) */
 .posters-feature {
-  grid-template-columns: 2.68fr 2.68fr 1fr 1fr;
+  grid-template-columns:
+    repeat(2, calc((100% - 300px) / 3 + 114.67px))
+    repeat(2, calc((100% - 300px) / 6));
 }
 .posters-feature .fcard:nth-child(-n + 2) {
   grid-row: span 2;
+  /* A legenda grande é um pouco mais alta que a pequena. Sem isto, a grade esticaria as duas linhas e a base da
+     capa grande deixaria de coincidir com a da pequena. O texto continua visível (só não conta na altura). */
+  margin-bottom: -28px;
 }
 .fcard {
   display: flex;

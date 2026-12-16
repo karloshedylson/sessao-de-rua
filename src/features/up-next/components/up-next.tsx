@@ -1,7 +1,6 @@
 "use client";
 
 import { Rating } from "@/components/ui/poster";
-import { dayLabels } from "@/features/explorer/lib/derive";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { findSessionLink, joinMeta, languageLabel, sessionTarget, targetLabel } from "@/features/sessions/lib/labels";
 import { isoToDate, toMinutes } from "@/lib/time";
@@ -15,10 +14,17 @@ const LIMIT = 6;
 export function UpNext() {
   const { data, state, view, go } = useExplorer();
   const iso = data.schedule.days[state.day];
-  const { long } = dayLabels(iso, state.day);
 
-  const entries = view.rows
-    .flatMap(({ cinema, items }) => items.flatMap(({ film, times }) => times.map((time) => ({ cinema, film, time }))))
+  // Lê a programação do dia direto, SEM os filtros da tela (filme, busca, bairro, horário, idioma): esta lista é
+  // sempre "o que passa em seguida", e não há controle aqui para desfazer um filtro.
+  const filmById = new Map(data.films.map((f) => [f.id, f]));
+  const entries = data.cinemas
+    .flatMap((cinema) =>
+      (data.schedule.byDay[state.day]?.[cinema.id] ?? []).flatMap((s) => {
+        const film = filmById.get(s.filmId);
+        return film ? s.times.filter((t) => !view.isPast(t)).map((time) => ({ cinema, film, time })) : [];
+      }),
+    )
     .sort((a, b) => toMinutes(a.time) - toMinutes(b.time) || a.cinema.short.localeCompare(b.cinema.short, "pt-BR"))
     .slice(0, LIMIT);
   if (!entries.length) return null;
@@ -31,14 +37,11 @@ export function UpNext() {
       </span>
       <div className="wrap">
         <div className="sec-head">
-          <div>
-            <p className="eyebrow">{long.charAt(0).toUpperCase() + long.slice(1)}</p>
-            <h2 id="proximas-titulo">
-              Próximas <mark className="hl">sessões</mark>
-            </h2>
-          </div>
-          <button type="button" className="sec-link" onClick={() => go("/sessoes")}>
-            Todas as {view.totalSessions} sessões
+          <h2 id="proximas-titulo">
+            Próximas <mark className="hl">sessões</mark>
+          </h2>
+          <button type="button" className="sec-link" onClick={() => go("/sessoes", { selectedFilm: null, selectedCinema: null })}>
+            Todas as {view.daySessions} sessões
           </button>
         </div>
 

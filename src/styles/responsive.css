@@ -25,6 +25,7 @@
   .posters-feature .fcard:nth-child(-n + 2) {
     grid-column: span 2;
     grid-row: auto;
+    margin-bottom: 0;
   }
   .posters-feature .fcard:nth-child(n + 3) h3 {
     font-size: 1.05rem;
