@@ -40,6 +40,7 @@ export const dbSessionsRepository: SessionsRepository = {
         genre: films.genre,
         posterUrl: films.posterUrl,
         posterTmdbUrl: films.posterTmdbUrl,
+        backdropTmdbUrl: films.backdropTmdbUrl,
         tmdbId: films.tmdbId,
         synopsis: films.synopsis,
         director: films.director,
@@ -82,6 +83,7 @@ export const dbSessionsRepository: SessionsRepository = {
           poster: posterFor(r.title),
           // Prioridade: cartaz do TMDB → cartaz do cinema → nenhum (o front cai no cartaz ilustrado).
           posterUrl: r.posterTmdbUrl ?? r.posterUrl,
+          backdropUrl: r.backdropTmdbUrl,
           synopsis: r.synopsis,
           director: r.director,
           tmdbScore: r.tmdbScore,

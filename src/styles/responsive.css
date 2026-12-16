@@ -17,19 +17,6 @@
   .feat {
     justify-self: start;
   }
-  .posters,
-  .posters-feature {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  /* Sem o bloco 2 × 2: os dois grandes dividem a primeira linha e os quatro pequenos vêm na seguinte. */
-  .posters-feature .fcard:nth-child(-n + 2) {
-    grid-column: span 2;
-    grid-row: auto;
-    margin-bottom: 0;
-  }
-  .posters-feature .fcard:nth-child(n + 3) h3 {
-    font-size: 1.05rem;
-  }
 }
 @media (max-width: 960px) {
   /* Cinemas no celular/tablet: Lista OU Mapa, escolhidos no seletor. O mapa fica montado (só sem altura) para
@@ -72,23 +59,6 @@
   .day {
     min-width: 72px;
     padding: 10px 16px 9px;
-  }
-  /* No celular não há destaque: todos os cartazes têm o mesmo tamanho, em duas colunas. */
-  .posters,
-  .posters-feature {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 14px;
-  }
-  .posters-feature .fcard:nth-child(-n + 2) {
-    grid-column: auto;
-  }
-  .posters-feature .fcard:nth-child(-n + 2) h3 {
-    font-size: 1.05rem;
-    font-stretch: 106%;
-    font-weight: 700;
-    text-transform: none;
-    letter-spacing: 0;
-    min-height: 2.4em;
   }
 }
 @media (max-width: 700px) {

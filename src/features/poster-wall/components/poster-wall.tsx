@@ -1,38 +1,110 @@
 "use client";
 
-import { Poster } from "@/components/ui/poster";
+import type { CSSProperties } from "react";
+import { Rating, primaryGenre } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
+import { scoreOf } from "@/features/film-detail/lib/info";
 import { joinMeta, languageLabel } from "@/features/sessions/lib/labels";
+import { pluralize } from "@/lib/format";
+import type { Film } from "@/types";
 
 /**
- * A página inicial mostra os 12 filmes com mais sessões; os demais estão na página de sessões. Os 6 primeiros
- * formam o bloco de destaque (2 grandes + 4 pequenos em 2 × 2, com a base das capas alinhada) e os outros 6
- * seguem numa grade de 6 colunas.
+ * Filmes em cartaz, no formato de blocos horizontais (imagem de cena, título e direção sobre a imagem). Os 2
+ * primeiros (com mais sessões) são destaques e ocupam metade da largura cada; os demais seguem em 4 colunas.
+ * Ao passar o mouse, o bloco abre num cartão com sinopse e o botão para ver os horários. A página inicial mostra
+ * esses 10; os demais filmes estão na página de sessões.
  */
-const FEATURE_COUNT = 6;
-const FILM_LIMIT = 12;
+const FEATURED = 2;
+const FILM_LIMIT = 10;
+const COLUMNS = 4;
 
 type Stat = ReturnType<typeof useExplorer>["view"]["filmStats"][number];
 
-/** Cartaz (com categoria, classificação e nota dentro da capa) e uma legenda curta, alinhada pela base. */
-function FilmCard({ stat }: { stat: Stat }) {
-  const { patch } = useExplorer();
-  const { film } = stat;
-  const meta = joinMeta([film.minutes ? `${film.minutes} min` : null, languageLabel(film)]);
+/** Direção e país/ano em maiúsculas pequenas, como na legenda do bloco. */
+function Credits({ film }: { film: Film }) {
+  const rest = joinMeta([film.country, film.year]).replace(/ · /g, " ");
+  if (!film.director && !rest) return null;
   return (
-    <article className="fcard">
-      <button
-        type="button"
-        className="fbtn"
-        aria-label={`Ver detalhes e sessões de ${film.title}`}
-        aria-haspopup="dialog"
-        onClick={() => patch({ detailFilm: film.id })}
-      >
-        <Poster film={film} />
+    <span className="mt-sub">
+      {film.director && <b>{film.director}</b>} {rest}
+    </span>
+  );
+}
+
+/** Imagem do bloco: cena do TMDB; sem ela, o cartaz recortado; sem nada, uma capa tipográfica. */
+function Art({ film }: { film: Film }) {
+  const src = film.backdropUrl ?? film.posterUrl;
+  if (src) {
+    return (
+      <>
+        {/* Imagem de terceiros; sem otimização do Next de propósito. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={`mt-img${film.backdropUrl ? "" : " from-poster"}`}
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+        />
+      </>
+    );
+  }
+  return <span className="mt-img mt-tp" aria-hidden="true">{primaryGenre(film) ?? "Filme"}</span>;
+}
+
+function Tile({ stat, index }: { stat: Stat; index: number }) {
+  const { patch, go } = useExplorer();
+  const { film, sessions, cinemas } = stat;
+  const big = index < FEATURED;
+  // Onde o cartão aberto cresce: nos blocos da ponta ele não passa da borda da página.
+  const edge = big ? (index === 0 ? "l" : "r") : (index - FEATURED) % COLUMNS === 0 ? "l" : (index - FEATURED) % COLUMNS === COLUMNS - 1 ? "r" : "m";
+  const score = scoreOf(film);
+  const facts = joinMeta([film.minutes ? `${film.minutes} min` : null, languageLabel(film), film.genre?.split(",")[0]?.trim()]);
+  const open = () => patch({ detailFilm: film.id });
+
+  return (
+    <article className={`mt${big ? " big" : ""}`} data-edge={edge} style={{ "--i": index } as CSSProperties}>
+      <button type="button" className="mt-btn" aria-label={`Ver detalhes de ${film.title}`} aria-haspopup="dialog" onClick={open}>
+        <Art film={film} />
+        <span className="mt-cap">
+          <span className="mt-title">{film.title}</span>
+          <Credits film={film} />
+        </span>
       </button>
-      {/* Nome cortado no CSS; o `title` mostra o texto inteiro ao passar o mouse. */}
-      <h3 title={film.title}>{film.title}</h3>
-      <p className="fmeta">{meta}</p>
+
+      {/* Cartão que abre ao passar o mouse ou focar (só em telas com mouse). */}
+      <div className="mt-pop">
+        <button type="button" className="mt-pimg" tabIndex={-1} aria-hidden="true" onClick={open}>
+          <Art film={film} />
+          <span className="mt-cap">
+            <span className="mt-title">{film.title}</span>
+            <Credits film={film} />
+          </span>
+        </button>
+        <div className="mt-body">
+          <p className="mt-avail">
+            <b>{pluralize(sessions, "sessão", "sessões")}</b> em {pluralize(cinemas, "cinema", "cinemas")}
+          </p>
+          {film.synopsis && <p className="mt-syn">{film.synopsis}</p>}
+          <div className="mt-act">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null, detailFilm: null })}
+            >
+              Ver horários
+            </button>
+            <Rating rating={film.rating} />
+            {score && (
+              <span className="mt-score" title={score.label}>
+                ★ {score.text}
+              </span>
+            )}
+          </div>
+          {facts && <p className="mt-facts">{facts}</p>}
+        </div>
+      </div>
     </article>
   );
 }
@@ -62,20 +134,11 @@ export function PosterWall() {
             )}
           </div>
         ) : (
-          <>
-            <div className="posters posters-feature">
-              {shown.slice(0, FEATURE_COUNT).map((s) => (
-                <FilmCard key={s.film.id} stat={s} />
-              ))}
-            </div>
-            {shown.length > FEATURE_COUNT && (
-              <div className="posters">
-                {shown.slice(FEATURE_COUNT).map((s) => (
-                  <FilmCard key={s.film.id} stat={s} />
-                ))}
-              </div>
-            )}
-          </>
+          <div className="mtiles">
+            {shown.map((s, i) => (
+              <Tile key={s.film.id} stat={s} index={i} />
+            ))}
+          </div>
         )}
       </div>
     </section>

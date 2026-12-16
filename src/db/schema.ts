@@ -51,6 +51,8 @@ export const films = pgTable(
     posterUrl: text("poster_url"),
     /** URL do cartaz no TMDB. Tem prioridade sobre `poster_url` (veja `db-repository.ts`). */
     posterTmdbUrl: text("poster_tmdb_url"),
+    /** Imagem de cena (horizontal) do filme no TMDB, usada nos destaques da página inicial. */
+    backdropTmdbUrl: text("backdrop_tmdb_url"),
     /** Id do filme no TMDB (usado para buscar cartaz e metadados quando faltam). */
     tmdbId: integer("tmdb_id"),
     /** Última consulta ao TMDB, com ou sem sucesso (evita repetir buscas sem resultado). */

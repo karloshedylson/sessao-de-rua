@@ -96,6 +96,7 @@ export async function persistAdapter(adapter: CinemaAdapter, scraped: ScrapeResu
         // Um id informado à mão (planilha) vale mais que o encontrado pela busca automática. Se ele mudou, o
         // cartaz e a data da consulta do TMDB são zerados para o enriquecimento buscar de novo.
         posterTmdbUrl: sql`case when excluded.tmdb_id is not null and excluded.tmdb_id is distinct from ${films.tmdbId} then null else ${films.posterTmdbUrl} end`,
+        backdropTmdbUrl: sql`case when excluded.tmdb_id is not null and excluded.tmdb_id is distinct from ${films.tmdbId} then null else ${films.backdropTmdbUrl} end`,
         tmdbCheckedAt: sql`case when excluded.tmdb_id is not null and excluded.tmdb_id is distinct from ${films.tmdbId} then null else ${films.tmdbCheckedAt} end`,
         tmdbId: sql`coalesce(excluded.tmdb_id, ${films.tmdbId})`,
       },

@@ -30,6 +30,7 @@ export async function enrichFilms(key: string): Promise<{ found: number; notFoun
         // Falta o cartaz do TMDB, ou o filme já foi achado mas ainda sem sinopse, direção e nota (preenchimento).
         or(
           isNull(films.posterTmdbUrl),
+          and(isNotNull(films.tmdbId), isNull(films.backdropTmdbUrl)),
           and(isNotNull(films.tmdbId), isNull(films.synopsis), isNull(films.director), isNull(films.tmdbScore)),
         ),
         or(isNull(films.tmdbCheckedAt), lt(films.tmdbCheckedAt, cutoff)),
@@ -57,6 +58,7 @@ export async function enrichFilms(key: string): Promise<{ found: number; notFoun
         .update(films)
         .set({
           ...(match.posterUrl ? { posterTmdbUrl: match.posterUrl } : {}),
+          ...(match.backdropUrl ? { backdropTmdbUrl: match.backdropUrl } : {}),
           tmdbId: match.tmdbId,
           tmdbCheckedAt: new Date(),
           // Sinopse, direção e nota vêm sempre do TMDB (a nota muda com o tempo, então é atualizada).

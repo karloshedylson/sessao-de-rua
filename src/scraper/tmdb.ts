@@ -8,6 +8,7 @@ import { titleKey } from "./text";
 
 const API = "https://api.themoviedb.org/3";
 export const POSTER_BASE = "https://image.tmdb.org/t/p/w500";
+export const BACKDROP_BASE = "https://image.tmdb.org/t/p/w780";
 
 export type TmdbSearchResult = {
   id: number;
@@ -16,6 +17,7 @@ export type TmdbSearchResult = {
   release_date?: string;
   popularity?: number;
   poster_path?: string | null;
+  backdrop_path?: string | null;
 };
 export type TmdbDetails = TmdbSearchResult & {
   runtime?: number | null;
@@ -46,6 +48,7 @@ export const MAX_RUNTIME_DIFF = 25;
 export type FilmMatch = {
   tmdbId: number;
   posterUrl: string | null;
+  backdropUrl: string | null;
   year: number | null;
   minutes: number | null;
   genre: string | null;
@@ -127,6 +130,7 @@ export async function resolveFilm(film: FilmLookup, api: TmdbApi): Promise<FilmM
   return {
     tmdbId: id,
     posterUrl: d.poster_path ? `${POSTER_BASE}${d.poster_path}` : null,
+    backdropUrl: d.backdrop_path ? `${BACKDROP_BASE}${d.backdrop_path}` : null,
     year: yearOf(d.release_date),
     minutes: d.runtime && d.runtime > 0 ? d.runtime : null,
     genre: d.genres?.length ? d.genres.slice(0, 2).map((g) => g.name).join(", ") : null,

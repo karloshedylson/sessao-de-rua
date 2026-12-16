@@ -1,0 +1,252 @@
+/* Filmes em cartaz: blocos horizontais (imagem de cena com título e direção sobre ela), em 4 colunas com vãos
+   finos. Os 2 primeiros são destaques (metade da largura cada). Ao passar o mouse, o bloco abre num cartão
+   branco com sinopse e ação, saindo por cima dos vizinhos. */
+.mtiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.mt {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  background: #1b1a18;
+}
+.mt.big {
+  grid-column: span 2;
+}
+.mt-btn,
+.mt-pimg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #1b1a18;
+  color: #fff;
+  text-align: left;
+}
+.mt-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mt-img.from-poster {
+  object-position: 50% 22%; /* cartaz recortado em cena: fica o alto, onde costuma estar o rosto */
+}
+.mt-tp {
+  display: grid;
+  place-items: start;
+  padding: 14px;
+  background: #262522;
+  color: var(--sig);
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Degradê na base para o texto ler sobre qualquer imagem. */
+.mt-btn::after,
+.mt-pimg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0, rgba(0, 0, 0, 0.35) 34%, rgba(0, 0, 0, 0) 62%);
+  pointer-events: none;
+}
+.mt-cap {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+}
+.mt-title {
+  font-family: var(--f-body);
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.75vw, 1.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.mt.big .mt-title {
+  font-size: clamp(1.5rem, 3.1vw, 2.7rem);
+}
+.mt-sub {
+  font-family: var(--f-body);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mt-sub b {
+  font-weight: 800;
+  color: #fff;
+}
+.mt.big .mt-sub {
+  font-size: 13px;
+}
+.mt-btn:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Cartão aberto */
+.mt-pop {
+  display: none; /* só aparece em telas com mouse (abaixo); no toque, o bloco abre a janela do filme */
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.97);
+  transform-origin: top left;
+  background: #fff;
+  color: #111110;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.32);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s 0.14s;
+}
+.mt-pimg {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.mt-body {
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 12px;
+}
+.mt-avail {
+  margin: 0;
+  font: 400 12px/1.3 var(--f-mono);
+  color: #67635b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mt-avail b {
+  font-weight: 500;
+  color: #111110;
+}
+.mt-syn {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #2b2a27;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+.mt-act {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mt-score {
+  font: 500 13px/1 var(--f-mono);
+  color: #111110;
+}
+.mt-facts {
+  margin: 0;
+  font: 400 12px/1.3 var(--f-mono);
+  color: #67635b;
+}
+
+@media (hover: hover) and (min-width: 961px) {
+  .mt-pop {
+    display: block;
+  }
+  .mt:hover,
+  .mt:focus-within {
+    z-index: 7;
+  }
+  .mt:hover .mt-pop,
+  .mt:focus-within .mt-pop {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s, 0.12s, 0s; /* pequena espera para não abrir ao só atravessar o bloco */
+  }
+  /* Blocos pequenos: o cartão é um pouco maior que o bloco; na ponta cresce para dentro da página. */
+  .mt:not(.big) .mt-pop {
+    top: -14px;
+    width: 126%;
+  }
+  .mt:not(.big)[data-edge="l"] .mt-pop {
+    left: -6px;
+    transform-origin: top left;
+  }
+  .mt:not(.big)[data-edge="m"] .mt-pop {
+    left: -13%;
+    transform-origin: top center;
+  }
+  .mt:not(.big)[data-edge="r"] .mt-pop {
+    left: auto;
+    right: -6px;
+    transform-origin: top right;
+  }
+  .mt.big .mt-pop {
+    top: -10px;
+    width: 104%;
+  }
+  .mt.big[data-edge="l"] .mt-pop {
+    left: -6px;
+  }
+  .mt.big[data-edge="r"] .mt-pop {
+    left: auto;
+    right: -6px;
+  }
+}
+@media (max-width: 960px) {
+  .mtiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mt-cap {
+    left: 12px;
+    right: 12px;
+    bottom: 11px;
+  }
+  .mt-title {
+    font-size: 1.05rem;
+  }
+  .mt.big .mt-title {
+    font-size: 1.7rem;
+  }
+}
+@media (max-width: 560px) {
+  .mt.big {
+    grid-column: span 2;
+  }
+  .mt-title {
+    font-size: 0.95rem;
+  }
+  .mt.big .mt-title {
+    font-size: 1.35rem;
+  }
+  .mt-sub {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-pop {
+    transition: none;
+  }
+}

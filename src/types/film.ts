@@ -17,6 +17,8 @@ export type Film = {
   poster: { bg: string; fg: string; motif: PosterMotif };
   /** Imagem real do cartaz, quando o cinema de origem a publica. */
   posterUrl?: string | null;
+  /** Imagem horizontal de cena (TMDB), para os destaques; sem ela o destaque usa o cartaz. */
+  backdropUrl?: string | null;
   /** Dados do TMDB (opcionais: só existem quando o filme foi identificado lá). */
   synopsis?: string | null;
   director?: string | null;

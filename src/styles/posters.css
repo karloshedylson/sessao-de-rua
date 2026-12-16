@@ -1,34 +1,4 @@
 /* films: o cartaz leva as informações curtas dentro da capa; a legenda, abaixo, fica alinhada pela base. */
-.posters {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 44px 24px;
-}
-.posters + .posters {
-  margin-top: 44px;
-}
-/* Bloco de destaque: 2 filmes grandes (duas linhas de altura) e 4 pequenos em 2 × 2 ao lado. As colunas são
-   calculadas para a base da capa grande cair exatamente na base da capa pequena da segunda linha:
-     capa grande = 2 × capa pequena + legenda pequena + espaço entre linhas
-     L = largura do bloco, s = coluna pequena, g = grande:  g = 2s + 114px  e  2g + 2s + 72px (vãos) = L
-   logo s = (L − 300px) / 6  e  g = (L − 300px) / 3 + 114,67px.  (114,67px = (legenda pequena de 128px + 44px de vão) / 1,5) */
-.posters-feature {
-  grid-template-columns:
-    repeat(2, calc((100% - 300px) / 3 + 114.67px))
-    repeat(2, calc((100% - 300px) / 6));
-}
-.posters-feature .fcard:nth-child(-n + 2) {
-  grid-row: span 2;
-  /* A legenda grande é um pouco mais alta que a pequena. Sem isto, a grade esticaria as duas linhas e a base da
-     capa grande deixaria de coincidir com a da pequena. O texto continua visível (só não conta na altura). */
-  margin-bottom: -28px;
-}
-.fcard {
-  display: flex;
-  flex-direction: column;
-  align-self: start; /* sem esticar: cada legenda fica colada ao seu cartaz */
-  min-width: 0;
-}
 .fbtn {
   display: block;
   width: 100%;
@@ -39,44 +9,6 @@
 }
 .fbtn:hover {
   transform: translateY(-4px);
-}
-/* Título: sempre reserva duas linhas (o resto cortado), para as legendas da linha ficarem alinhadas. */
-.fcard h3 {
-  margin: 14px 0 8px;
-  min-height: 2.4em;
-  font-family: var(--f-body);
-  font-stretch: 106%;
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.2;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
-.posters-feature .fcard:nth-child(-n + 2) h3 {
-  min-height: 2.06em;
-  font-stretch: 125%;
-  font-weight: 800;
-  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
-  line-height: 1.03;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-}
-.posters-feature .fcard:nth-child(n + 3) h3 {
-  font-size: 0.95rem;
-}
-/* Ficha: uma linha (duração e idioma). */
-.fmeta {
-  margin: 0 0 12px;
-  min-height: 1.3em;
-  font: 400 12px/1.3 var(--f-mono);
-  color: var(--mutedP);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .poster-empty {
   display: grid;
