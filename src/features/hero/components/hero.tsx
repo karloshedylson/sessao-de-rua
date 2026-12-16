@@ -17,11 +17,12 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-in">
           <div className="hero-main">
-            {/* Manchete como cartaz de mostra: letras gigantes, uma faixa de papel rasgado em "você vai amar" e o
-                fecho menor, na mesma fonte. É só diagramação; o texto lê corrido. */}
+            {/* Manchete como cartaz de mostra: todas as linhas no mesmo tamanho, escalonadas, e "você vai amar" maior,
+                numa faixa de papel rasgado. É só diagramação; o texto lê corrido. */}
             <h1 id="hero-titulo" className="hero-h1">
               <span className="strip s1">O próximo</span> <span className="strip s2">filme que</span>{" "}
-              <span className="strip s3">você vai amar</span> <span className="tail">está numa sala de rua.</span>
+              <span className="strip s3">você vai amar</span> <span className="strip s4">está numa</span>{" "}
+              <span className="strip s5">sala de rua.</span>
             </h1>
             <p className="lede">Descubra filmes em cartaz, explore cinemas independentes e encontre sessões pela cidade.</p>
             <div className="cta">

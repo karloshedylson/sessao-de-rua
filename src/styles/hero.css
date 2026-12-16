@@ -59,7 +59,7 @@
   font-stretch: 68%;
   font-weight: 900;
   text-transform: uppercase;
-  font-size: 14cqi;
+  font-size: 11cqi; /* tamanho de todas as linhas; só "você vai amar" é maior */
   line-height: 0.96;
   letter-spacing: -0.005em;
   word-spacing: 0.1em;
@@ -68,32 +68,27 @@
   display: block;
   width: fit-content;
   white-space: nowrap;
-}
-/* As duas primeiras linhas são só letras brancas gigantes, escalonadas; a faixa fica para o que importa. */
-.hero-h1 .s1 {
   color: var(--paper);
 }
+/* Linhas escalonadas, como na referência: cada uma recuada de um jeito. */
 .hero-h1 .s2 {
   margin-left: 0.55em;
-  color: var(--paper);
 }
-/* "Você vai amar": a única faixa de papel rasgado, amarela, levemente torta. */
+.hero-h1 .s4 {
+  margin-left: 0.1em;
+}
+.hero-h1 .s5 {
+  margin-left: 0.7em;
+}
+/* "Você vai amar": a exceção. Maior e numa faixa de papel rasgado, amarela, levemente torta. */
 .hero-h1 .s3 {
-  margin: 0.06em 0 0 0.05em;
+  font-size: 1.3em;
+  margin: 0.06em 0 0.04em 0.05em;
   padding: 0.2em 0.18em 0.1em; /* folga em cima: o acento do Ê fica dentro da faixa, e não cortado */
   background: var(--sig);
   color: #111110;
   transform: rotate(-1.4deg);
   clip-path: polygon(0% 10%, 5% 1%, 12% 7%, 21% 0%, 30% 8%, 39% 1%, 48% 9%, 57% 0%, 66% 7%, 75% 1%, 84% 8%, 92% 0%, 100% 6%, 99% 48%, 100% 94%, 94% 100%, 86% 92%, 77% 99%, 68% 92%, 59% 100%, 50% 93%, 41% 100%, 32% 92%, 23% 99%, 14% 93%, 6% 100%, 0% 92%, 1% 50%);
-}
-/* Fecho da frase: a mesma fonte da manchete, menor, alinhado ao recuo da segunda linha. */
-.hero-h1 .tail {
-  display: block;
-  margin: 0.14em 0 0 0.55em;
-  font-size: 0.42em;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--paper);
 }
 .lede {
   max-width: 38ch;
