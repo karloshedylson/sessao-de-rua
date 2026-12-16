@@ -4,8 +4,12 @@ export type Bounds = [[west: number, south: number], [east: number, north: numbe
 
 export type CityConfig = {
   id: CityId;
+  /** Trecho do endereço da página da cidade (`/sao-paulo`). */
+  slug: string;
   /** Nome para títulos e buscas ("São Paulo"). */
   name: string;
+  /** Com preposição, para frases: "em São Paulo", "no Recife". */
+  at: string;
   /** Enquadramento inicial do mapa. */
   bounds: Bounds;
   /** Limite de navegação: a área coberta pelo arquivo de tiles ([oeste, sul, leste, norte]). */
@@ -24,7 +28,9 @@ export type CityConfig = {
 export const CITIES: Record<CityId, CityConfig> = {
   sp: {
     id: "sp",
+    slug: "sao-paulo",
     name: "São Paulo",
+    at: "em São Paulo",
     bounds: [
       [-46.7, -23.58],
       [-46.626, -23.527],
@@ -39,7 +45,9 @@ export const CITIES: Record<CityId, CityConfig> = {
   },
   recife: {
     id: "recife",
+    slug: "recife",
     name: "Recife",
+    at: "no Recife",
     bounds: [
       [-34.965, -8.072],
       [-34.862, -8.016],

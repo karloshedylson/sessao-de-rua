@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { ReelIcon } from "@/components/shared/icons";
-import { CINEMAS } from "@/data/mock/cinemas";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import type { CityId } from "@/types";
+import { CITIES, CITY_IDS } from "@/features/cities/config";
+import { cinemaPath, cityPath } from "@/lib/routes";
 import { LogoLink } from "./nav-links";
 
 type Partner = {
@@ -13,7 +14,7 @@ type Partner = {
   cinemaId: string;
 };
 
-/** Cada nome leva ao site (ou Instagram) oficial. O Circuito Spcine reúne Olido e CCSP; a Fundação, as três salas. */
+/** Cada nome leva à página do cinema neste site. O Circuito Spcine reúne Olido e CCSP; a Fundação, as três salas. */
 const PARTNERS: Record<CityId, Partner[]> = {
   sp: [
     { name: "Cine Belas Artes", cinemaId: "belas" },
@@ -43,10 +44,7 @@ function formatUpdate(iso: string): string {
 
 export function SiteFooter() {
   const { state, data } = useExplorer();
-  const links = PARTNERS[state.city].map((p) => ({
-    ...p,
-    href: CINEMAS.find((c) => c.id === p.cinemaId)?.website ?? null,
-  }));
+  const links = PARTNERS[state.city];
   // Uma única data: a coleta mais recente entre os cinemas da cidade. Sem nenhuma coleta registrada, não aparece.
   const times = data.cinemas.map((c) => data.updates[c.id]).filter(Boolean).map((iso) => new Date(iso).getTime());
   const lastUpdate = times.length ? formatUpdate(new Date(Math.max(...times)).toISOString()) : null;
@@ -86,21 +84,20 @@ export function SiteFooter() {
               <li>
                 <Link href="/sessoes">Sessões</Link>
               </li>
+              {CITY_IDS.map((id) => (
+                <li key={id}>
+                  <Link href={cityPath(id)}>{CITIES[id].name}</Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          <nav aria-label="Sites dos cinemas">
+          <nav aria-label="Cinemas">
             <h2>Cinemas</h2>
             <ul>
               {links.map((p) => (
                 <li key={p.cinemaId}>
-                  {p.href ? (
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} (abre o site em nova aba)`}>
-                      {p.name}
-                    </a>
-                  ) : (
-                    <span>{p.name}</span>
-                  )}
+                  <Link href={cinemaPath(p.cinemaId)}>{p.name}</Link>
                 </li>
               ))}
             </ul>

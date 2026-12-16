@@ -14,6 +14,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import { CITIES, DEFAULT_CITY, isCityId, type CityConfig } from "@/features/cities/config";
 import { buildMapModel, type MapModel } from "@/features/map/lib/model";
+import { cityFromPath, cityPath } from "@/lib/routes";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
 import { toMinutes } from "@/lib/time";
 import type { ScheduleData } from "@/services/sessions/repository";
@@ -50,7 +51,8 @@ const CITY_STORAGE_KEY = "sdr-cidade";
  */
 function buildQuery(state: ExplorerState, days: string[], path: string): string {
   const q = new URLSearchParams();
-  if (state.city !== DEFAULT_CITY) q.set("cidade", state.city);
+  // Nas páginas de cidade e de cinema a cidade já está no endereço.
+  if (state.city !== DEFAULT_CITY && (path === "/" || path === "/sessoes")) q.set("cidade", state.city);
   if (path === "/sessoes") {
     if (state.day > 0 && days[state.day]) q.set("dia", days[state.day]);
     if (state.selectedFilm) q.set("filme", state.selectedFilm);
@@ -65,7 +67,9 @@ function reducer(state: ExplorerState, partial: Partial<ExplorerState>): Explore
 }
 
 export function ExplorerProvider({ data: allData, children }: { data: ScheduleData; children: ReactNode }) {
-  const [state, patch] = useReducer(reducer, INITIAL_STATE);
+  const pathname = usePathname();
+  // Nas páginas de cidade e de cinema, a cidade vem do endereço (o servidor já renderiza a cidade certa).
+  const [state, patch] = useReducer(reducer, pathname, (p): ExplorerState => ({ ...INITIAL_STATE, city: cityFromPath(p) ?? INITIAL_STATE.city }));
   const city = CITIES[state.city];
 
   const data = useMemo<ScheduleData>(
@@ -87,7 +91,6 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
   }, []);
 
   const router = useRouter();
-  const pathname = usePathname();
   const pickedFor = useRef<CityId | null>(null);
   // "idle" → ainda não leu a URL; "pending" → leu, mas o estado lido ainda não foi aplicado; "ready" → pode escrever.
   const urlSync = useRef<"idle" | "pending" | "ready">("idle");
@@ -108,7 +111,7 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
     } catch {
       /* armazenamento bloqueado: segue com a cidade padrão */
     }
-    const city = cinema?.city ?? (isCityId(fromUrl) ? fromUrl : isCityId(stored) ? stored : DEFAULT_CITY);
+    const city = cityFromPath(window.location.pathname) ?? cinema?.city ?? (isCityId(fromUrl) ? fromUrl : isCityId(stored) ? stored : DEFAULT_CITY);
     const day = allData.schedule.days.indexOf(q.get("dia") ?? "");
 
     const next: Partial<ExplorerState> = {};
@@ -142,10 +145,12 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
     }
   }, [pathname, state.city, state.day, state.selectedFilm, state.selectedCinema, allData.schedule.days]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // O filtro por filme vale só na página de sessões: ao chegar na inicial (link, logo ou "voltar"), o mapa e as listas
-  // voltam a mostrar tudo.
+  // Ao mudar de página (link, logo, "voltar"): a página de uma cidade ou de um cinema fixa a cidade, e o filtro por
+  // filme vale só na página de sessões: nas demais o mapa e as listas voltam a mostrar tudo.
   useEffect(() => {
-    if (pathname === "/") patch({ selectedFilm: null });
+    const routeCity = cityFromPath(pathname);
+    if (routeCity) patch({ city: routeCity, selectedCinema: null, route: null, bairro: "all", query: "" });
+    if (pathname !== "/sessoes") patch({ selectedFilm: null });
   }, [pathname]);
 
   // Dia pré-selecionado: se hoje já não tem sessões (todas passaram), abre no próximo dia que tiver. Roda uma vez
@@ -184,7 +189,12 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
     } catch {
       /* armazenamento bloqueado: a escolha vale só nesta visita */
     }
-  }, []);
+    // Numa página de cidade (ou de cinema), trocar de cidade leva à página da outra.
+    if (cityFromPath(pathname) && cityFromPath(pathname) !== id) {
+      navTarget.current = cityPath(id);
+      router.push(cityPath(id));
+    }
+  }, [pathname, router]);
 
   const scrollToSection = useCallback((id: string) => smoothScrollToId(id), []);
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { FilmIcon, PinIcon, TicketIcon } from "@/components/shared/icons";
+import { homeBase, isHomePath } from "@/lib/routes";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
 
 /** Os três destinos do site. `anchor` = seção da página inicial; sem ele, é uma página. */
@@ -39,7 +40,7 @@ function useActiveSection(enabled: boolean): string | null {
 function useGo() {
   const pathname = usePathname();
   return (anchor: string | null) => (e: MouseEvent) => {
-    if (anchor && pathname === "/" && isPlainClick(e)) {
+    if (anchor && isHomePath(pathname) && isPlainClick(e)) {
       e.preventDefault();
       smoothScrollToId(anchor);
     }
@@ -49,14 +50,15 @@ function useGo() {
 /** Menu principal do computador. Na página inicial os atalhos rolam suavemente; de outra página, levam à seção. */
 export function NavLinks() {
   const pathname = usePathname();
-  const active = useActiveSection(pathname === "/");
+  const active = useActiveSection(isHomePath(pathname));
+  const base = homeBase(pathname);
   const go = useGo();
   return (
     <nav className="nav-links" aria-label="Principal">
       {ITEMS.map((l) => {
         const current = l.anchor ? active === l.anchor : pathname === l.href;
         return (
-          <Link key={l.href} href={l.href} aria-current={current ? "page" : undefined} onClick={go(l.anchor)}>
+          <Link key={l.href} href={l.anchor ? `${base}#${l.anchor}` : l.href} aria-current={current ? "page" : undefined} onClick={go(l.anchor)}>
             {l.label}
           </Link>
         );
@@ -68,7 +70,8 @@ export function NavLinks() {
 /** Barra inferior do celular: só ícones (o nome fica no rótulo de acessibilidade e na dica). */
 export function TabBar() {
   const pathname = usePathname();
-  const active = useActiveSection(pathname === "/");
+  const active = useActiveSection(isHomePath(pathname));
+  const base = homeBase(pathname);
   const go = useGo();
   return (
     <nav className="tabbar" aria-label="Principal">
@@ -76,7 +79,7 @@ export function TabBar() {
         const current = l.anchor ? active === l.anchor : pathname === l.href;
         const Icon = l.icon;
         return (
-          <Link key={l.href} href={l.href} aria-label={l.label} title={l.label} aria-current={current ? "page" : undefined} onClick={go(l.anchor)}>
+          <Link key={l.href} href={l.anchor ? `${base}#${l.anchor}` : l.href} aria-label={l.label} title={l.label} aria-current={current ? "page" : undefined} onClick={go(l.anchor)}>
             <Icon />
           </Link>
         );
@@ -91,10 +94,10 @@ export function LogoLink({ children }: { children: ReactNode }) {
   return (
     <Link
       className="logo"
-      href="/"
+      href={homeBase(pathname)}
       aria-label="Sessão de Rua, início"
       onClick={(e) => {
-        if (pathname === "/" && isPlainClick(e)) {
+        if (isHomePath(pathname) && isPlainClick(e)) {
           e.preventDefault();
           smoothScrollToId("topo");
         }

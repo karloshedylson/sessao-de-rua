@@ -320,3 +320,70 @@ a.stub:focus-visible {
 .paper .btn.btn-ghost {
   color: var(--inkP);
 }
+
+/* páginas de cidade e de cinema */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 20px;
+  font: 400 12px/1.4 var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mutedP);
+}
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--inkP);
+  text-decoration: underline;
+}
+.cinema-addr {
+  margin: 12px 0 0;
+  color: var(--mutedP);
+}
+.cinema-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.about {
+  border-top: 1px solid var(--lineP);
+}
+.about p {
+  margin: 0 0 24px;
+  max-width: 62ch;
+  color: var(--mutedP);
+}
+.about-h {
+  margin: 0 0 20px;
+}
+.about-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 32px;
+}
+.about-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lineP);
+}
+.about-list a {
+  font-weight: 700;
+  color: var(--inkP);
+  text-decoration: none;
+}
+.about-list a:hover {
+  text-decoration: underline;
+}
+.about-list span {
+  color: var(--mutedP);
+  font: 400 12px/1.6 var(--f-mono);
+}
