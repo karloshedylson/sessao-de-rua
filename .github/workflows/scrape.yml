@@ -27,9 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -56,10 +56,16 @@ jobs:
           ADAPTADORES: ${{ inputs.adaptadores }}
         # O Belas Artes (Cloudflare) responde 403 para os IPs do GitHub: fica fora da coleta agendada e é
         # atualizado a partir de uma máquina comum (`npm run scrape -- belas`, uma vez por semana).
-        # $ADAPTADORES sem aspas de propósito: vários nomes viram vários argumentos.
+        # A entrada é não confiável: só letras minúsculas, números, espaço e hífen. Os nomes viram um array
+        # (vários argumentos) sem passar pelo shell como código.
         run: |
           if [ -n "$ADAPTADORES" ]; then
-            npm run scrape -- $ADAPTADORES
+            if ! [[ "$ADAPTADORES" =~ ^[a-z0-9\ -]*$ ]]; then
+              echo "::error::Entrada inválida em 'adaptadores': use só letras minúsculas, números, espaço e hífen."
+              exit 1
+            fi
+            read -r -a nomes <<< "$ADAPTADORES"
+            npm run scrape -- "${nomes[@]}"
           else
             npm run scrape -- --skip=belas
           fi
