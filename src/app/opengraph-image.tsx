@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/lib/site";
 
-export const alt = "Sessão de Rua: cinemas de rua de São Paulo e do Recife";
+export const alt = "Sessão de Rua: cinemas de rua pelo Brasil";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default function Image() {
           </div>
           <div>está numa sala de rua.</div>
         </div>
-        <div style={{ fontSize: 30, color: "#a8a39a" }}>Cinemas de rua de São Paulo e do Recife</div>
+        <div style={{ fontSize: 30, color: "#a8a39a", textTransform: "uppercase", letterSpacing: 2 }}>Cinemas de rua pelo Brasil</div>
       </div>
     ),
     size,

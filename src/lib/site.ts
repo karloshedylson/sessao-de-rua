@@ -9,4 +9,4 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Sessão de Rua";
 export const SITE_DESCRIPTION =
-  "Programação dos cinemas de rua de São Paulo e do Recife num só lugar: mapa, filmes em cartaz e horários de cada sala.";
+  "Programação dos cinemas de rua do Brasil: mapa, filmes em cartaz e horários de cada sala.";
