@@ -8,6 +8,7 @@
   top: 0;
   z-index: 50;
   background: var(--ink);
+  color: var(--paper); /* o cabeçalho é uma faixa escura, como o topo */
   border-bottom: 1px solid var(--lineD);
 }
 .nav-in {
@@ -71,41 +72,52 @@
   border-bottom-color: var(--sig);
 }
 
-/* Seletor de cidade: <select> de verdade (cresce para qualquer número de cidades; no celular abre o seletor nativo). */
+/* Seletor de cidade em pílula: pino, nome e seta amarela. <select> de verdade (cresce para qualquer número de
+   cidades; no celular abre o seletor nativo). */
 .city-select {
   position: relative;
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--ink3);
+  border: 1px solid var(--lineD);
+  transition: border-color 0.15s ease;
+}
+.city-select:hover {
+  border-color: var(--mutedD);
 }
 .city-select select {
   appearance: none;
   -webkit-appearance: none;
   height: 44px;
-  padding: 0 28px 0 2px;
+  padding: 0 42px 0 42px;
   border: 0;
-  border-bottom: 2px solid var(--sig);
-  border-radius: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--paper);
-  font: 500 12px/1 var(--f-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 15px/1 var(--f-body);
   cursor: pointer;
 }
 .city-select select option {
   background: var(--ink);
   color: var(--paper);
-  text-transform: none;
-  letter-spacing: 0;
 }
 .city-select .ic {
   position: absolute;
-  right: 2px;
-  width: 16px;
-  height: 16px;
   pointer-events: none;
-  color: var(--mutedD);
+}
+.city-select .city-pin {
+  left: 15px;
+  width: 18px;
+  height: 18px;
+  color: var(--paper);
+}
+.city-select .city-chev {
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--sig);
 }
 
 /* Barra inferior do celular: três ícones ao alcance do polegar. */
@@ -123,6 +135,19 @@
   }
   .city-select {
     margin-left: auto;
+    min-width: 0;
+  }
+  .city-select select {
+    max-width: 156px;
+    padding: 0 32px 0 36px;
+    font-size: 14px;
+    text-overflow: ellipsis;
+  }
+  .city-select .city-pin {
+    left: 12px;
+  }
+  .city-select .city-chev {
+    right: 10px;
   }
   .tabbar {
     position: fixed;

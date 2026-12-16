@@ -24,13 +24,15 @@ export function Hero() {
         <div className="hero-in">
           <div>
             {kicker && <p className="eyebrow">{kicker}</p>}
+            {/* Manchete em três linhas, a do meio recuada: é só diagramação, o texto lê corrido. */}
             <h1 id="hero-titulo" className="hero-h1">
-              O próximo filme que você vai amar <span>está numa sala de rua.</span>
+              <span className="l1">O próximo filme</span> <span className="l2">que você vai amar</span>{" "}
+              <span className="l3">está numa sala de rua.</span>
             </h1>
             <p className="lede">Descubra filmes em cartaz, explore cinemas independentes e encontre sessões pela cidade.</p>
             <div className="cta">
               <SmoothLink className="btn btn-primary" href="#mapa">
-                Explorar cinemas e sessões →
+                Explorar cinemas e sessões
               </SmoothLink>
               <SmoothLink className="btn btn-ghost" href="#cartaz">
                 Ver filmes em cartaz
@@ -61,7 +63,7 @@ export function Hero() {
                   className="btn btn-ghost"
                   onClick={() => go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null })}
                 >
-                  Ver horários e cinemas →
+                  Ver horários e cinemas
                 </button>
               </div>
             </aside>

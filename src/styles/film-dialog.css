@@ -12,7 +12,7 @@
   box-shadow: none;
 }
 .fdlg::backdrop {
-  background: rgba(17, 17, 16, 0.78);
+  background: rgba(17, 17, 16, 0.6);
 }
 .fdlg[open] {
   animation: fdlg-in 0.22s ease-out;
@@ -41,6 +41,11 @@ body:has(dialog.fdlg[open]) {
 .fdlg-poster {
   grid-area: poster;
   align-self: start;
+}
+/* Na folha, nota, categoria e classificação já estão ao lado do cartaz: sem repetir por cima da imagem. */
+.fdlg-poster .p-score,
+.fdlg-poster .p-foot {
+  display: none;
 }
 .fdlg-head {
   grid-area: head;
@@ -79,8 +84,10 @@ body:has(dialog.fdlg[open]) {
   margin: 18px 0 0;
 }
 .fdlg-score strong {
-  font: 500 32px/1 var(--f-mono);
-  color: var(--sig);
+  padding: 4px 10px;
+  background: var(--sig);
+  color: #111110;
+  font: 500 28px/1 var(--f-mono);
 }
 .fdlg-score .of {
   font: 400 13px/1 var(--f-mono);
@@ -110,7 +117,7 @@ body:has(dialog.fdlg[open]) {
   max-width: 60ch;
   margin: 0;
   font: italic 400 1.1rem/1.55 var(--f-serif);
-  color: #e4e0d6;
+  color: var(--paper);
 }
 .fdlg-cta {
   display: flex;

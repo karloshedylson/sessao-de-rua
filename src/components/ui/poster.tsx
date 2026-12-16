@@ -1,3 +1,4 @@
+import { scoreOf } from "@/features/film-detail/lib/info";
 import type { Film } from "@/types";
 
 type Props = { film: Film; size?: "md" | "sm" };
@@ -9,11 +10,31 @@ export function primaryGenre(film: Film): string | null {
 }
 
 /**
- * Cartaz do filme: só a imagem, sem etiquetas por cima (categoria, duração, classificação e nota ficam na legenda,
- * abaixo). Sem imagem, vira um cartaz tipográfico: título e categoria em tipografia de cartaz sobre papel.
+ * Cartaz do filme, com as informações curtas dentro da capa: a nota (canto superior direito), a categoria e a
+ * classificação indicativa (embaixo). O resto fica na legenda, abaixo. Sem imagem, vira um cartaz tipográfico:
+ * categoria e título em tipografia de cartaz sobre papel. A versão pequena (`sm`) é só a imagem.
  */
 export function Poster({ film, size = "md" }: Props) {
   const sm = size === "sm";
+  const genre = primaryGenre(film);
+  const score = sm ? null : scoreOf(film);
+  const badges = (withGenre: boolean) =>
+    sm ? null : (
+      <>
+        {score && (
+          <span className="p-score" title={score.label}>
+            ★ {score.text}
+          </span>
+        )}
+        {((withGenre && genre) || film.rating) && (
+          <span className="p-foot">
+            {withGenre && genre ? <span className="p-genre">{genre}</span> : <span />}
+            <Rating rating={film.rating} />
+          </span>
+        )}
+      </>
+    );
+
   if (film.posterUrl) {
     return (
       <div className={`poster${sm ? " sm" : ""}`}>
@@ -27,14 +48,20 @@ export function Poster({ film, size = "md" }: Props) {
           decoding="async"
           referrerPolicy="no-referrer"
         />
+        {badges(true)}
       </div>
     );
   }
-  const genre = primaryGenre(film);
   return (
-    <div className={`poster tp${sm ? " sm" : ""}`} role={sm ? undefined : "img"} aria-label={sm ? undefined : `Cartaz de ${film.title}`} aria-hidden={sm ? true : undefined}>
+    <div
+      className={`poster tp${sm ? " sm" : ""}`}
+      role={sm ? undefined : "img"}
+      aria-label={sm ? undefined : `Cartaz de ${film.title}`}
+      aria-hidden={sm ? true : undefined}
+    >
       <span className="tp-k">{genre ?? "Filme"}</span>
       <span className="tp-t">{film.title}</span>
+      {badges(false)}
     </div>
   );
 }

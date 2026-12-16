@@ -5,9 +5,10 @@
  */
 body {
   margin: 0;
-  background: #111110;
+  background: #f4f3ee;
 }
 .site {
+  --bg: #f4f3ee; /* fundo do site: papel claro; o topo e o rodapé são as faixas escuras */
   --ink: #111110;
   --ink2: #1b1a18;
   --ink3: #262522;
@@ -27,10 +28,24 @@ body {
   font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.5;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--inkP);
+  background: var(--bg);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+}
+/*
+ * Escopo claro para componentes escritos para fundo escuro (cabeçalho, barra de dias, cinemas, folha do filme):
+ * inverte os tokens, então tudo o que usa --ink / --paper / --lineD / --mutedD vira papel e tinta sem reescrever.
+ */
+.theme-light {
+  --ink: #f4f3ee;
+  --ink2: #eae8e1;
+  --ink3: #dedbd2;
+  --lineD: #c9c6bb;
+  --paper: #111110;
+  --mutedD: #67635b;
+  background: var(--ink);
+  color: var(--paper);
 }
 .site *,
 .site *::before,
@@ -52,9 +67,11 @@ body {
 .site button:disabled {
   cursor: not-allowed;
 }
+/* Anel duplo (tinta + amarelo): aparece sobre fundo claro e escuro. */
 .site :focus-visible {
-  outline: 3px solid var(--sig);
+  outline: 2px solid #111110;
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--sig);
 }
 .wrap {
   max-width: 1280px;
@@ -78,10 +95,11 @@ body {
   font: 500 12px/1.3 var(--f-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sig);
-}
-.paper .eyebrow {
   color: var(--mutedP);
+}
+.hero .eyebrow,
+.trust .eyebrow {
+  color: var(--sig);
 }
 /* Títulos: Archivo em largura expandida, caixa alta. */
 .display {

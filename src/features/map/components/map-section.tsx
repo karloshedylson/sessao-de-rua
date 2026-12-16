@@ -40,14 +40,16 @@ export function MapSection() {
   };
 
   return (
-    <section className="sec" id="mapa" aria-labelledby="mapa-titulo">
+    <section className="sec theme-light" id="mapa" aria-labelledby="mapa-titulo">
       <div className="wrap">
         <div className="sec-head">
           <div>
             <p className="eyebrow">
               {city.name} · {data.cinemas.length} salas
             </p>
-            <h2 id="mapa-titulo">Cinemas de rua</h2>
+            <h2 id="mapa-titulo">
+              Cinemas de <mark className="hl">rua</mark>
+            </h2>
           </div>
         </div>
 
@@ -119,7 +121,7 @@ export function MapSection() {
             <MapLegend />
             <p className="mapnote">
               Mapa © OpenStreetMap e Protomaps.{" "}
-              {city.hasMetro ? "Estações e cinemas em posições aproximadas." : "Cinemas em posições aproximadas."}
+              {map.stations.length ? "Estações e cinemas em posições aproximadas." : "Cinemas em posições aproximadas."}
             </p>
           </div>
         </div>

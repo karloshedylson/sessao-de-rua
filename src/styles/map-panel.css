@@ -82,7 +82,7 @@
 }
 .pane-toggle button.on {
   background: var(--paper);
-  color: var(--inkP);
+  color: var(--ink);
 }
 
 .mapgrid {
@@ -237,12 +237,20 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Contagem de sessões: etiqueta amarela (o amarelo não se lê como texto sobre fundo claro). */
 .c-num {
-  font: 500 16px/1 var(--f-mono);
+  min-width: 34px;
+  padding: 4px 8px;
+  background: var(--sig);
+  color: #111110;
+  font: 500 15px/1 var(--f-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--sig);
+  text-align: center;
 }
 .citem.zero .c-num {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -274,7 +282,8 @@
   font: 500 12px/1 var(--f-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sig);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 .tag {
   display: inline-block;
@@ -284,10 +293,6 @@
   font: 500 11px/1 var(--f-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sig);
-}
-.paper .tag {
-  color: var(--inkP);
 }
 .detail h3 {
   margin: 0;
@@ -357,7 +362,7 @@
 }
 .nb em {
   font: normal 400 11px/1 var(--f-mono);
-  color: var(--sig);
+  color: var(--mutedD);
 }
 .next {
   display: grid;
@@ -381,10 +386,6 @@
 .nx .tm {
   font: 500 20px/1 var(--f-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--sig);
-}
-.nx:hover .tm {
-  color: var(--inkP);
 }
 .nx .ti {
   font-size: 14px;
@@ -401,7 +402,7 @@ a.nx {
   color: var(--paper);
 }
 a.nx:hover {
-  color: var(--inkP);
+  color: #111110;
 }
 .muted {
   margin: 0;
@@ -426,25 +427,26 @@ a.nx:hover {
   right: 12px;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--inkP);
-  background: var(--paper);
+  border: 1px solid #111110;
+  background: #ecebe5;
 }
+/* Cores fixas: o painel fica dentro do escopo claro, onde os tokens estão invertidos. */
 .mapctl button {
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   border: 0;
-  background: var(--paper);
-  color: var(--inkP);
+  background: #ecebe5;
+  color: #111110;
 }
 .mapctl button + button {
-  border-top: 1px solid var(--lineP);
+  border-top: 1px solid #c9c6bb;
 }
 .mapctl button:hover {
-  background: var(--sig);
+  background: #f6c500;
 }
 .mapctl button:disabled {
   color: #9a968c;
-  background: var(--paper);
+  background: #ecebe5;
 }

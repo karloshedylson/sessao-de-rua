@@ -30,7 +30,7 @@ export function FilmDialog() {
   return (
     <dialog
       ref={ref}
-      className="fdlg"
+      className="fdlg theme-light"
       aria-labelledby="fdlg-title"
       onClose={() => patch({ detailFilm: null })}
       onClick={(e) => {
@@ -89,7 +89,7 @@ export function FilmDialog() {
                     go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null, detailFilm: null });
                   }}
                 >
-                  Ver horários e cinemas →
+                  Ver horários e cinemas
                 </button>
               ) : (
                 <p className="fdlg-none">Sem sessões neste dia.</p>

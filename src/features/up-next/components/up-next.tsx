@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowUpRightIcon } from "@/components/shared/icons";
 import { Rating } from "@/components/ui/poster";
 import { dayLabels } from "@/features/explorer/lib/derive";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { findSessionLink, joinMeta, languageLabel, sessionTarget, targetLabel } from "@/features/sessions/lib/labels";
-import { toMinutes } from "@/lib/time";
+import { isoToDate, toMinutes } from "@/lib/time";
 
 const LIMIT = 6;
 
@@ -15,7 +14,8 @@ const LIMIT = 6;
  */
 export function UpNext() {
   const { data, state, view, go } = useExplorer();
-  const { long } = dayLabels(data.schedule.days[state.day], state.day);
+  const iso = data.schedule.days[state.day];
+  const { long } = dayLabels(iso, state.day);
 
   const entries = view.rows
     .flatMap(({ cinema, items }) => items.flatMap(({ film, times }) => times.map((time) => ({ cinema, film, time }))))
@@ -25,14 +25,20 @@ export function UpNext() {
 
   return (
     <section className="sec paper upn" id="proximas" aria-labelledby="proximas-titulo">
+      {/* O dia do mês, enorme e cortado na borda: a mesma informação do título, como numeral de revista. */}
+      <span className="upn-num" aria-hidden="true">
+        {isoToDate(iso).getDate()}
+      </span>
       <div className="wrap">
         <div className="sec-head">
           <div>
             <p className="eyebrow">{long.charAt(0).toUpperCase() + long.slice(1)}</p>
-            <h2 id="proximas-titulo">Próximas sessões</h2>
+            <h2 id="proximas-titulo">
+              Próximas <mark className="hl">sessões</mark>
+            </h2>
           </div>
           <button type="button" className="sec-link" onClick={() => go("/sessoes")}>
-            Todas as {view.totalSessions} sessões →
+            Todas as {view.totalSessions} sessões
           </button>
         </div>
 
@@ -60,7 +66,6 @@ export function UpNext() {
                 <span className="upn-r">
                   <Rating rating={film.rating} />
                 </span>
-                <ArrowUpRightIcon className="ic upn-go" />
               </a>
             );
           })}

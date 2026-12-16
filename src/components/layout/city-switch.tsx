@@ -1,18 +1,20 @@
 "use client";
 
-import { ChevronDownIcon } from "@/components/shared/icons";
+import { ChevronDownIcon, PinIcon } from "@/components/shared/icons";
 import { CITIES, CITY_IDS, isCityId } from "@/features/cities/config";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 
 /**
- * Seletor de cidade do cabeçalho. É um <select> de verdade: cresce para qualquer número de cidades e, no celular,
- * abre o seletor nativo. A escolha vale para o site todo e fica guardada para a próxima visita.
+ * Seletor de cidade do cabeçalho, em pílula (pino, nome, seta). É um <select> de verdade: cresce para qualquer
+ * número de cidades e, no celular, abre o seletor nativo. A escolha vale para o site todo e fica guardada para a
+ * próxima visita.
  */
 export function CitySwitch() {
   const { state, setCity } = useExplorer();
   return (
     <label className="city-select">
       <span className="sr-only">Cidade</span>
+      <PinIcon className="ic city-pin" />
       <select
         value={state.city}
         onChange={(e) => {
@@ -25,7 +27,7 @@ export function CitySwitch() {
           </option>
         ))}
       </select>
-      <ChevronDownIcon />
+      <ChevronDownIcon className="ic city-chev" />
     </label>
   );
 }

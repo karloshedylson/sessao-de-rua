@@ -146,13 +146,14 @@ export function buildMapModel(cinemas: Cinema[], city: CityConfig): MapModel {
     };
   });
 
+  // `showTransit: false` esconde as linhas, as estações e os roteiros do mapa; "metrô mais próximo" continua nas fichas.
   return {
     cinemaPoints,
-    stations,
-    lines,
+    stations: city.showTransit ? stations : [],
+    lines: city.showTransit ? lines : [],
     nearest,
     walkEdges,
     landmarks: LANDMARKS.map((m) => ({ name: m.name, lng: m.lng, lat: m.lat, side: m.side })),
-    routes,
+    routes: city.showTransit ? routes : [],
   };
 }

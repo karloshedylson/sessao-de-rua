@@ -247,7 +247,9 @@ export function SessionsSection() {
         <div className="sec-head">
           <div>
             <p className="eyebrow">Programação</p>
-            <h1 id="sessoes-titulo">Sessões</h1>
+            <h1 id="sessoes-titulo">
+              Todas as <mark className="hl">sessões</mark>
+            </h1>
           </div>
           <div className="fld">
             <span>Ver por</span>

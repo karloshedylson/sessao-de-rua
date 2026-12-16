@@ -9,9 +9,8 @@ export function DayBar() {
   const { data, state, patch } = useExplorer();
 
   return (
-    <div className="daybar">
+    <div className="daybar theme-light">
       <div className="wrap daybar-in">
-        <span className="daybar-lbl">Quando?</span>
         <div className="days" role="group" aria-label="Escolha o dia">
           {data.schedule.days.map((iso, i) => {
             const d = isoToDate(iso);

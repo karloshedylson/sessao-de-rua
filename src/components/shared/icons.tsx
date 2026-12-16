@@ -29,14 +29,6 @@ export function FilmIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function ArrowUpRightIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <path d="M7 17 17 7M8 7h9v9" />
-    </Icon>
-  );
-}
-
 export function WalkIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>

@@ -24,14 +24,26 @@
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
+/* Palavra em destaque no título: faixa de marca-texto amarela, levemente torta, como um cartaz de mostra. */
+.hl {
+  display: inline-block;
+  padding: 0.02em 0.14em 0.06em;
+  background: var(--sig);
+  color: var(--inkP);
+  transform: rotate(-1.2deg);
+}
 .sec-sub {
   margin: 12px 0 0;
   max-width: 64ch;
   color: var(--mutedD);
 }
 .paper {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--inkP);
+}
+/* Seções claras seguidas ganham um fio entre si. */
+.sec + .sec {
+  border-top: 1px solid var(--lineP);
 }
 .paper .sec-sub {
   color: var(--mutedP);

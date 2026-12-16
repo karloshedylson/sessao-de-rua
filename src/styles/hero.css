@@ -5,6 +5,7 @@
   isolation: isolate;
   padding: 72px 0 80px;
   background: var(--ink);
+  color: var(--paper); /* o topo é a faixa escura do site */
 }
 /* Foto decorativa da faixa de pedestres, em preto e branco, com um véu mais forte onde fica o texto. */
 .hero::before {
@@ -26,23 +27,34 @@
 }
 .hero-in {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
   gap: 72px;
   align-items: center;
 }
+/* Manchete escalonada: a linha do meio recuada, a última apagada. Só diagramação; o texto lê corrido. */
 .hero-h1 {
   margin: 0;
   font-family: var(--f-body);
   font-stretch: 125%;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(2rem, 4.4vw, 4.2rem);
-  line-height: 0.96;
+  font-size: clamp(1.7rem, 3.5vw, 3.2rem);
+  line-height: 1;
   letter-spacing: -0.02em;
 }
 .hero-h1 span {
+  display: block;
+  text-wrap: balance;
+}
+.hero-h1 .l2 {
+  padding-left: clamp(1.5rem, 7vw, 6.5rem);
+}
+.hero-h1 .l3 {
+  margin-top: 0.12em;
   color: var(--mutedD);
+  font-size: 0.68em; /* a terceira linha cabe inteira, como assinatura da manchete */
   font-weight: 500;
+  letter-spacing: 0;
 }
 .lede {
   max-width: 34ch;

@@ -12,8 +12,10 @@ export type CityConfig = {
   maxBounds: [number, number, number, number];
   /** Arquivo PMTiles da cidade (em `public/`). */
   tiles: string;
-  /** Se a cidade tem metrô, estações, marcos e roteiros no mapa. */
+  /** Se a cidade tem metrô (estações próximas aparecem na ficha de cada cinema). */
   hasMetro: boolean;
+  /** Se o mapa desenha as linhas e estações de metrô e oferece os roteiros sugeridos. */
+  showTransit: boolean;
   /** Bairros com cinema, na ordem do filtro. */
   bairros: string[];
   mapAriaLabel: string;
@@ -30,6 +32,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     maxBounds: [-46.74, -23.61, -46.6, -23.5],
     tiles: "/tiles/sp-centro.pmtiles",
     hasMetro: true,
+    showTransit: false, // teste: mapa sem as linhas de metrô e sem os roteiros (volte para true para reativar)
     bairros: ["Bela Vista", "Cerqueira César", "Consolação", "Paraíso", "Perdizes", "Pinheiros", "República"],
     mapAriaLabel:
       "Mapa do centro expandido de São Paulo com os cinemas de rua, as linhas de metrô e os caminhos a pé entre as salas",
@@ -44,6 +47,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     maxBounds: [-34.99, -8.1, -34.84, -7.99],
     tiles: "/tiles/recife-centro.pmtiles",
     hasMetro: false,
+    showTransit: false,
     bairros: ["Apipucos", "Boa Vista", "Casa Forte", "Cidade Universitária", "Derby", "Recife"],
     mapAriaLabel: "Mapa do Recife com os cinemas de rua e salas de cinema públicas",
   },

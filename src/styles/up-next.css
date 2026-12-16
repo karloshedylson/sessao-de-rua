@@ -1,10 +1,35 @@
 /* próximas sessões: índice em linhas, sem cartões. O horário é o maior elemento; a linha inteira é o link. */
+.upn {
+  position: relative;
+  overflow: hidden;
+}
+/* Numeral do dia, enorme, só contorno, cortado na borda direita: atrás do conteúdo. */
+.upn-num {
+  position: absolute;
+  top: -0.12em;
+  right: -0.06em;
+  z-index: 0;
+  font-family: var(--f-body);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(9rem, 26vw, 24rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(17, 17, 16, 0.28);
+  pointer-events: none;
+  user-select: none;
+}
+.upn .wrap {
+  position: relative;
+  z-index: 1;
+}
 .upn-rows {
   border-top: 2px solid var(--inkP);
 }
 .upn-row {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1.5fr) minmax(0, 1fr) 28px 24px;
+  grid-template-columns: 104px minmax(0, 1.5fr) minmax(0, 1fr) 28px;
   align-items: center;
   gap: 8px 24px;
   padding: 18px 10px;
@@ -47,15 +72,12 @@
   display: flex;
   justify-content: flex-end;
 }
-.upn-go {
-  justify-self: end;
-}
 @media (max-width: 760px) {
   .upn-row {
     grid-template-columns: 72px minmax(0, 1fr) auto;
     grid-template-areas:
       "t f r"
-      "t c go";
+      "t c c";
     gap: 6px 16px;
     padding: 16px 4px;
   }
@@ -73,8 +95,5 @@
   }
   .upn-r {
     grid-area: r;
-  }
-  .upn-go {
-    grid-area: go;
   }
 }
