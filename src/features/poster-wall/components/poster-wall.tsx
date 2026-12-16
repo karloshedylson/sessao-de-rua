@@ -121,8 +121,8 @@ export function PosterWall() {
   const brazilian = rest.filter((s) => isBrazilian(s.film)).slice(0, BRAZILIAN_LIMIT);
   const foreign = rest.filter((s) => !isBrazilian(s.film)).slice(0, SMALL_LIMIT - brazilian.length);
   const groups = [
-    { label: "Filmes brasileiros", items: brazilian },
-    { label: "Filmes estrangeiros", items: foreign },
+    { label: "Nacionais", items: brazilian },
+    { label: "Estrangeiros", items: foreign },
   ].filter((g) => g.items.length > 0);
 
   return (
