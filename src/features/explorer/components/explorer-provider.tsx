@@ -142,6 +142,12 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
     }
   }, [pathname, state.city, state.day, state.selectedFilm, state.selectedCinema, allData.schedule.days]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // O filtro por filme vale só na página de sessões: ao chegar na inicial (link, logo ou "voltar"), o mapa e as listas
+  // voltam a mostrar tudo.
+  useEffect(() => {
+    if (pathname === "/") patch({ selectedFilm: null });
+  }, [pathname]);
+
   // Dia pré-selecionado: se hoje já não tem sessões (todas passaram), abre no próximo dia que tiver. Roda uma vez
   // por cidade (assim que a hora do usuário é conhecida), sem brigar com a escolha que a pessoa fizer depois.
   useEffect(() => {
