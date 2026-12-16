@@ -84,6 +84,9 @@ export function SiteFooter() {
               <li>
                 <Link href="/sessoes">Sessões</Link>
               </li>
+              <li>
+                <Link href="/cinemas">Todos os cinemas</Link>
+              </li>
               {CITY_IDS.map((id) => (
                 <li key={id}>
                   <Link href={cityPath(id)}>{CITIES[id].name}</Link>
