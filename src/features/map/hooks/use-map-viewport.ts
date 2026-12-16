@@ -52,11 +52,11 @@ export function useMapViewport(bounds: Bounds) {
       if (fitted.current) return;
       const el = m.getContainer();
       if (el.clientWidth < 50 || el.clientHeight < 50) return;
-      m.resize();
+      // Marcado antes de mexer na câmera: fitBounds dispara eventos do mapa que chamariam esta função de novo.
+      fitted.current = true;
       m.fitBounds(bounds, { padding: mapPadding(FIT_PADDING), duration: 0 });
       fullZoom.current = m.getZoom();
       m.setMinZoom(Math.max(8, fullZoom.current - 0.3));
-      fitted.current = true;
       sync();
     },
     [bounds, sync],
