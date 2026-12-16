@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Archivo variável com eixo de largura: títulos em largura expandida (font-stretch), texto em largura normal.
@@ -11,13 +12,15 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 // Anton: fonte original do logotipo.
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
 const TITLE = "Sessão de Rua - buscando filmes em cinemas de rua do Brasil";
-const DESCRIPTION =
-  "Programação dos cinemas de rua de São Paulo e do Recife num só lugar: mapa, filmes em cartaz e horários de cada sala.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, locale: "pt_BR", type: "website" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s - ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: SITE_DESCRIPTION, siteName: SITE_NAME, locale: "pt_BR", type: "website", url: "/" },
+  twitter: { card: "summary_large_image", title: TITLE, description: SITE_DESCRIPTION },
 };
 
 export const viewport: Viewport = { themeColor: "#111110" };

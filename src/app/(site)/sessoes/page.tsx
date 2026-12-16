@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { DayBar } from "@/components/layout/day-bar";
 import { SessionsSection } from "@/features/sessions/components/sessions-section";
 
-const TITLE = "Sessões - Sessão de Rua";
+const TITLE = "Sessões";
 const DESCRIPTION = "Horários de todos os cinemas de rua, por dia: filtre por filme, bairro, horário e idioma.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: TITLE, // vira "Sessões - Sessão de Rua" pelo modelo do layout
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, locale: "pt_BR", type: "website" },
+  alternates: { canonical: "/sessoes" }, // os filtros (?cidade, ?dia, ?filme) não geram páginas separadas
+  openGraph: { title: `${TITLE} - Sessão de Rua`, description: DESCRIPTION, siteName: "Sessão de Rua", locale: "pt_BR", type: "website", url: "/sessoes" },
 };
 
 export default function SessionsPage() {
