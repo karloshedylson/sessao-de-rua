@@ -3,14 +3,11 @@
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { pluralize } from "@/lib/format";
 
-/** Índice dos cinemas, com a contagem de sessões do dia. Cinema sem sessão aparece esmaecido e diz isso. */
+/** Índice dos cinemas, com a contagem de sessões do dia. Cinema sem sessão aparece esmaecido, com "0" em cinza. */
 export function CinemaList({ onSelect }: { onSelect: (id: string) => void }) {
   const { map, view } = useExplorer();
   return (
     <>
-      <div className="lh">
-        <h3>Cinemas</h3>
-      </div>
       <ul className="clist">
         {view.rows.map(({ cinema, total }, i) => (
           <li key={cinema.id}>
@@ -30,7 +27,7 @@ export function CinemaList({ onSelect }: { onSelect: (id: string) => void }) {
                   {map.nearest[cinema.id] ? ` · Metrô ${map.nearest[cinema.id].name}` : ""}
                 </small>
               </span>
-              <span className="c-num">{total || "Sem sessões"}</span>
+              <span className="c-num">{total}</span>
             </button>
           </li>
         ))}

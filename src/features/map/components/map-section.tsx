@@ -118,11 +118,9 @@ export function MapSection() {
               )}
               <MapControls viewport={viewport} />
             </div>
-            <MapLegend />
-            <p className="mapnote">
-              Mapa © OpenStreetMap e Protomaps.{" "}
-              {map.stations.length ? "Estações e cinemas em posições aproximadas." : "Cinemas em posições aproximadas."}
-            </p>
+            {/* A legenda só aparece quando há linhas de metrô ou roteiros a explicar. A atribuição do mapa (OpenStreetMap e
+                Protomaps) fica no próprio mapa, no canto inferior direito. */}
+            {(map.lines.length > 0 || map.routes.length > 0) && <MapLegend />}
           </div>
         </div>
       </div>

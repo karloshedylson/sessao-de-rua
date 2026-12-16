@@ -247,13 +247,9 @@
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
+/* Sem sessões: o mesmo retângulo, em cinza. */
 .citem.zero .c-num {
-  min-width: 0;
-  padding: 0;
-  background: transparent;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  background: var(--lineD);
   color: var(--mutedD);
 }
 .citem.zero .c-main b {
