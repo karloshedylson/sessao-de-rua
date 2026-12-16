@@ -1,0 +1,80 @@
+/* próximas sessões: índice em linhas, sem cartões. O horário é o maior elemento; a linha inteira é o link. */
+.upn-rows {
+  border-top: 2px solid var(--inkP);
+}
+.upn-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1.5fr) minmax(0, 1fr) 28px 24px;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 18px 10px;
+  border-bottom: 1px solid var(--lineP);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.upn-row:hover,
+.upn-row:focus-visible {
+  background: var(--sig);
+}
+.upn-t {
+  font: 500 28px/1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+.upn-f b {
+  display: block;
+  font-stretch: 106%;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.upn-f small,
+.upn-c small {
+  display: block;
+  margin-top: 3px;
+  font: 400 12px/1.4 var(--f-mono);
+  color: var(--mutedP);
+}
+.upn-row:hover small,
+.upn-row:focus-visible small {
+  color: var(--inkP);
+}
+.upn-c {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.upn-r {
+  display: flex;
+  justify-content: flex-end;
+}
+.upn-go {
+  justify-self: end;
+}
+@media (max-width: 760px) {
+  .upn-row {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "t f r"
+      "t c go";
+    gap: 6px 16px;
+    padding: 16px 4px;
+  }
+  .upn-t {
+    grid-area: t;
+    font-size: 22px;
+    align-self: start;
+    padding-top: 2px;
+  }
+  .upn-f {
+    grid-area: f;
+  }
+  .upn-c {
+    grid-area: c;
+  }
+  .upn-r {
+    grid-area: r;
+  }
+  .upn-go {
+    grid-area: go;
+  }
+}

@@ -100,7 +100,7 @@ export function CinemaDetail({ onSelect }: { onSelect: (id: string) => void }) {
       )}
 
       <div className="detail-actions">
-        <button type="button" className="btn btn-red btn-sm" onClick={() => go("/sessoes")}>
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => go("/sessoes")}>
           Programação completa
         </button>
         <a className="btn btn-ghost btn-sm" href={mapsHref(cinema)} target="_blank" rel="noopener noreferrer">

@@ -2,51 +2,45 @@
 .map-gl {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/3;
-  background: #ede3cf;
+  aspect-ratio: 4 / 3;
+  background: #ecebe5;
 }
 .map-gl .maplibregl-map {
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-family: var(--f-body);
 }
 .map-gl .maplibregl-canvas {
   outline: none;
 }
 .map-gl .maplibregl-ctrl-scale {
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #1b1514;
-  background: rgba(255, 253, 248, 0.85);
-  border-color: #1b1514;
+  font: 500 10px/1.4 var(--f-mono);
+  color: #111110;
+  background: rgba(236, 235, 229, 0.88);
+  border-color: #111110;
 }
 .map-gl .maplibregl-ctrl-attrib {
   font-size: 10.5px;
 }
 /* controles e avisos sobre o mapa ficam acima do canvas e dos marcadores */
 .mapctl,
-.maphint,
 .mapfilm {
   z-index: 5;
 }
 
-/* pino de cinema (marcador HTML): formas do pino, número e animação de seleção */
-.pin-sh {
-  fill: rgba(27, 21, 20, 0.28);
-}
+/* pino de cinema (marcador HTML): quadrado numerado com ponta, e o anel de seleção */
 .pin-b {
-  fill: #e3262e;
-  stroke: #fffdf8;
-  stroke-width: 2;
+  fill: #111110;
+  stroke: #ecebe5;
+  stroke-width: 1.5;
 }
 .pin-n {
-  font-size: 12.5px;
-  font-weight: 800;
-  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  fill: #ecebe5;
   text-anchor: middle;
 }
 .pin-pulse {
   fill: none;
-  stroke: #f4b53f;
+  stroke: #f6c500;
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
@@ -54,11 +48,11 @@
 }
 @keyframes pulse {
   0% {
-    transform: scale(0.75);
+    transform: scale(0.8);
     opacity: 0.95;
   }
   100% {
-    transform: scale(1.9);
+    transform: scale(1.8);
     opacity: 0;
   }
 }
@@ -70,32 +64,30 @@
   cursor: pointer;
 }
 .gl-pin:focus-visible {
-  outline: 2px solid #f4b53f;
+  outline: 2px solid #f6c500;
   outline-offset: 4px;
-  border-radius: 6px;
 }
 .gl-pin-svg {
   display: block;
   overflow: visible;
 }
 .gl-pin-svg text {
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-family: var(--f-mono);
 }
 .gl-pin:hover .pin-b {
-  fill: #b81d24;
+  stroke: #f6c500;
+  stroke-width: 2;
 }
 .gl-pin-lb {
   position: absolute;
   top: 5px;
   height: 20px;
   padding: 0 8px;
-  border-radius: 4px;
-  background: #1b1514;
-  color: #f4ecdd;
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 20px;
+  background: #111110;
+  color: #ecebe5;
+  font: 500 11px/20px var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -141,22 +133,24 @@
   display: block;
 }
 .gl-pin.zero .pin-b {
-  fill: #a39684;
+  fill: #ecebe5;
+  stroke: #8d897f;
 }
 .gl-pin.zero .pin-n {
-  fill: #1b1514;
+  fill: #67635b;
 }
 .gl-pin.sel .pin-b {
-  fill: #f4b53f;
-  stroke: #1b1514;
+  fill: #f6c500;
+  stroke: #111110;
+  stroke-width: 2;
 }
 .gl-pin.sel .pin-n {
-  fill: #1b1514;
+  fill: #111110;
 }
 .gl-pin.sel .gl-pin-lb {
-  background: #f4b53f;
-  color: #1b1514;
-  box-shadow: 0 0 0 1.5px #1b1514;
+  background: #f6c500;
+  color: #111110;
+  box-shadow: 0 0 0 1.5px #111110;
 }
 .gl-pin.dim {
   opacity: 0.32;

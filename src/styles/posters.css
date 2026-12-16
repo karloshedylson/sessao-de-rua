@@ -1,14 +1,18 @@
-/* films */
+/* films: o cartaz é a imagem; a informação fica na legenda, abaixo, alinhada pela base. */
 .posters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
-  gap: 28px 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 44px 24px;
 }
 .fcard {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   min-width: 0;
+}
+/* O filme com mais sessões ganha destaque: o dobro da largura e duas linhas de altura, com os demais ao lado. */
+.fcard:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 .fbtn {
   display: block;
@@ -16,19 +20,20 @@
   padding: 0;
   border: 0;
   background: transparent;
-  border-radius: 8px;
   transition: transform 0.15s ease;
 }
 .fbtn:hover {
   transform: translateY(-4px);
 }
-/* Nomes longos são cortados em 2 linhas (e a ficha em 1) para os cartões ficarem alinhados na grade. */
+/* Título: sempre reserva duas linhas (o resto cortado), para as legendas da linha ficarem alinhadas. */
 .fcard h3 {
-  margin: 8px 0 0;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.25;
-  min-height: 2.5em;
+  margin: 14px 0 8px;
+  min-height: 2.4em;
+  font-family: var(--f-body);
+  font-stretch: 106%;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -36,19 +41,64 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 }
-.fmeta {
-  margin: 0;
-  font-size: 13px;
-  color: var(--mutedP);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.fcount {
-  margin: 2px 0 0;
-  font-size: 13px;
+.fcard:first-child h3 {
+  min-height: 2.06em;
+  font-stretch: 125%;
   font-weight: 800;
-  color: var(--redD);
+  font-size: clamp(1.15rem, 1.9vw, 1.7rem);
+  line-height: 1.03;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+/* Ficha: até duas linhas (altura reservada), com a classificação à direita, para as legendas alinharem. */
+.fmeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 2.6em;
+  margin: 0 0 14px;
+  font: 400 12px/1.3 var(--f-mono);
+  color: var(--mutedP);
+}
+.fmeta > span:first-child {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* Disponibilidade: sempre duas linhas (sessões / cinemas), a nota do TMDB à direita. */
+.fcount {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--inkP);
+  font: 500 12px/1.3 var(--f-mono);
+}
+.fc-n b {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fc-n small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--mutedP);
+}
+.fscore {
+  white-space: nowrap;
+}
+.poster-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
 }
 .poster-empty {
   display: grid;
@@ -61,129 +111,13 @@
 .poster-empty p {
   margin: 0;
 }
+
+/* O cartaz */
 .poster {
   position: relative;
-  isolation: isolate;
-  aspect-ratio: 2/3;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 8px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.7);
-}
-.poster::before,
-.poster::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-}
-.poster::after {
-  inset: 6px;
-  border: 1px solid currentColor;
-  opacity: 0.35;
-  border-radius: 4px;
-}
-.poster > * {
-  position: relative;
-}
-.m-sun::before {
-  width: 64%;
-  aspect-ratio: 1;
-  top: 16%;
-  left: 18%;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.92;
-  clip-path: inset(0 0 46% 0);
-}
-.m-rings::before {
-  width: 120%;
-  aspect-ratio: 1;
-  top: -14%;
-  left: -10%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, currentColor 0 1.5px, transparent 1.5px 11px);
-  opacity: 0.5;
-}
-.m-bars::before {
-  top: 12%;
-  bottom: 44%;
-  left: 14%;
-  right: 14%;
-  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 14px);
-  opacity: 0.8;
-}
-.m-grid::before {
-  top: 10%;
-  bottom: 42%;
-  left: 10%;
-  right: 10%;
-  background-image:
-    linear-gradient(currentColor 1.5px, transparent 1.5px),
-    linear-gradient(90deg, currentColor 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
-  opacity: 0.55;
-}
-.p-top {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.p-title {
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: 24px;
-  line-height: 0.98;
-  letter-spacing: 0.01em;
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-/* No cartaz ilustrado a categoria ocupa o lugar do título: menor, para palavras longas caberem inteiras. */
-.poster:not(.sm) .p-title {
-  font-size: 20px;
-}
-.p-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px;
-}
-/* Categoria sobre a imagem do cartaz: etiqueta escura, para ler em qualquer foto. */
-.p-genre {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
-  padding: 5px 8px;
-  border-radius: 5px;
-  background: rgba(14, 12, 12, 0.82);
-  color: #f4ecdd;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.poster.sm {
-  padding: 0;
-  border-radius: 5px;
-  box-shadow: none;
-}
-.poster.sm::after {
-  inset: 3px;
-}
-/* Cartaz com imagem real: a imagem cobre o cartaz ilustrado; só a classificação fica por cima. */
-.poster.has-img::before,
-.poster.has-img::after {
-  display: none;
+  background: #2a2926;
 }
 .poster > .poster-img {
   position: absolute;
@@ -192,41 +126,44 @@
   height: 100%;
   object-fit: cover;
 }
-.poster.has-img .p-foot {
-  position: relative;
-  z-index: 1;
-  margin-top: auto;
+.poster.sm {
+  width: 100%;
 }
-.rating {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 auto;
-  min-width: 26px;
-  height: 24px;
-  padding: 0 5px;
-  border-radius: 5px;
-  font-size: 12px;
+/* Cartaz tipográfico: filme sem imagem. Título e categoria em tipografia de cartaz, sobre papel. */
+.poster.tp {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  background: var(--paper);
+  color: var(--inkP);
+  border: 1px solid var(--inkP);
+}
+.tp-k {
+  font: 500 10px/1.3 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tp-t {
+  font-family: var(--f-body);
+  font-stretch: 125%;
   font-weight: 800;
-  color: #fff;
-  line-height: 1;
+  font-size: clamp(0.95rem, 1.6vw, 1.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
 }
-.r-L {
-  background: #0a7a3b;
+.poster.sm.tp {
+  padding: 0;
+  border: 0;
 }
-.r-10 {
-  background: #0f6fae;
-}
-.r-12 {
-  background: #f8c411;
-  color: #1b1514;
-}
-.r-14 {
-  background: #e67824;
-  color: #1b1514;
-}
-.r-16 {
-  background: #c8222a;
-}
-.r-18 {
-  background: #000;
+.poster.sm .tp-k,
+.poster.sm .tp-t {
+  display: none;
 }

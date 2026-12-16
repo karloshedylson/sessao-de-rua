@@ -4,6 +4,8 @@ export type ScheduleData = {
   cinemas: Cinema[];
   films: Film[];
   schedule: Schedule;
+  /** Quando cada cinema foi lido pela última vez com sucesso (ISO), por id. Só tem quem já teve uma coleta real. */
+  updates: Record<string, string>;
 };
 
 /**

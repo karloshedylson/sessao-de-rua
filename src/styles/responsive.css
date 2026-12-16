@@ -1,68 +1,83 @@
 @media (prefers-reduced-motion: reduce) {
-  .marquee::before,
+  .feat::before,
   .pin-pulse {
     animation: none;
   }
-  .fbtn {
+  .fbtn,
+  .upn-row,
+  .foot-logos a {
     transition: none;
   }
 }
 @media (max-width: 1100px) {
   .hero-in {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 56px;
   }
   .feat {
-    max-width: 620px;
+    justify-self: start;
+  }
+  .posters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 960px) {
+  /* Cinemas no celular/tablet: Lista OU Mapa, escolhidos no seletor. O mapa fica montado (só sem altura) para
+     não perder o enquadramento quando aparece. */
+  .pane-toggle {
+    display: flex;
+  }
   .mapgrid {
     grid-template-columns: 1fr;
-  }
-  .mapwrap {
-    order: -1;
+    gap: 16px;
   }
   .maplist {
     min-height: 0;
   }
   .maplist-in {
     position: static;
-    padding: 12px;
+  }
+  .mapgrid[data-pane="lista"] .mapwrap {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .mapgrid[data-pane="mapa"] .maplist {
+    display: none;
+  }
+  .mapgrid[data-pane="mapa"][data-sel="true"] .maplist {
+    display: block;
+  }
+  .mapgrid[data-pane="mapa"] .mapwrap {
+    order: -1;
   }
   .sgrid {
     column-count: 1;
   }
 }
 @media (max-width: 760px) {
-  .nav-links {
-    display: none;
-  }
-  .city-switch {
-    margin-left: auto;
-  }
-  /* Celular: o hero é alto e estreito, então a foto (larga) só mostra um pedaço; alinhá-la à direita enquadra a
-     pessoa caminhando e as sombras longas. As posições seguem a ordem das camadas do `background` do hero. */
-  .hero {
-    background-position:
-      0 0,
-      0 0,
-      90% 100%,
-      0 0;
-  }
-  .foot-in {
-    grid-template-columns: 1fr;
-  }
   .daybar-lbl {
     display: none;
+  }
+  .day {
+    min-width: 72px;
+    padding: 10px 16px 9px;
+  }
+  .posters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 14px;
+  }
+  .fcard:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .fcard:first-child h3 {
+    font-size: clamp(1.05rem, 4.6vw, 1.4rem);
   }
 }
 @media (max-width: 700px) {
   .map-gl {
-    aspect-ratio: 4/5;
-  }
-  .maphint {
-    display: none;
+    aspect-ratio: 4 / 5;
   }
 }
 @media (max-width: 600px) {
@@ -70,41 +85,66 @@
     padding: 0 16px;
   }
   .sec {
-    padding: 44px 0;
+    padding: 48px 0;
   }
   .hero {
-    padding: 34px 0 32px;
+    padding: 36px 0 48px;
+  }
+  .hero-in {
+    gap: 40px;
+  }
+  .hero::before {
+    background-position: 90% 100%;
+  }
+  .lede {
+    margin-top: 20px;
+  }
+  .cta {
+    margin-top: 26px;
+    gap: 4px 28px;
   }
   .feat {
-    grid-template-columns: 118px minmax(0, 1fr);
-    gap: 14px;
-    padding: 14px;
+    width: min(100%, 280px);
+    margin: 16px;
+    padding: 16px;
   }
-  .feat h2 {
-    font-size: 24px;
+  .cta .btn.btn-primary {
+    width: 100%;
   }
-  .p-title {
-    font-size: 20px;
-  }
-  .posters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 12px;
-  }
-  .logo-txt small {
+  /* Roteiros: uma fileira que rola de lado, em vez de três cartões empilhados. */
+  .routes-l {
     display: none;
   }
-  .routes {
-    flex-direction: column;
-    overflow-x: visible;
-    gap: 8px;
-    padding: 2px 0 0;
-  }
-  .routes-l {
-    align-self: flex-start;
-    margin: 0 0 2px;
-  }
   .rchip {
-    flex: 1 1 auto;
+    min-width: 224px;
+  }
+  .fbar {
+    gap: 14px 20px;
+  }
+  .fbar-toggle {
+    display: inline-flex;
+  }
+  .fbar[data-open="false"] .fld {
+    display: none;
+  }
+  .fld {
     width: 100%;
+  }
+  .seg {
+    width: 100%;
+  }
+  .seg button {
+    flex: 1;
+    padding: 0 8px;
+  }
+  .selw,
+  .selw select {
+    width: 100%;
+  }
+  .srow {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .trust {
+    padding: 40px 0 32px;
   }
 }

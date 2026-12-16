@@ -1,41 +1,18 @@
-/* Selo de nota no cartaz: legível sobre qualquer foto (fundo escuro), discreto, no canto oposto ao da categoria. */
-.poster > .p-score {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  padding: 4px 7px;
-  border-radius: 5px;
-  background: rgba(14, 12, 12, 0.82);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-}
-/* Na janela, nota, gênero e classificação já estão ao lado do cartaz: sem repetir por cima da imagem. */
-.fdlg .p-score,
-.fdlg .poster.has-img .p-foot {
-  display: none;
-}
-
-/* Janela */
+/* Folha do filme: sinopse, direção e nota. No computador abre ao centro; no celular sobe da base. */
 .fdlg {
-  width: min(760px, calc(100vw - 32px));
-  max-height: min(88dvh, 720px);
+  width: min(780px, calc(100vw - 32px));
+  max-height: min(88dvh, 740px);
   margin: auto;
   padding: 0;
-  border: 1px solid #3a302d;
-  border-radius: 14px;
-  background: #1b1514;
-  color: #f4ecdd;
+  border: 1px solid var(--lineD, #3a3834);
+  background: var(--ink, #111110);
+  color: var(--paper, #ecebe5);
   overflow: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: none;
 }
 .fdlg::backdrop {
-  background: rgba(14, 12, 12, 0.72);
-  backdrop-filter: blur(2px);
+  background: rgba(17, 17, 16, 0.78);
 }
 .fdlg[open] {
   animation: fdlg-in 0.22s ease-out;
@@ -52,14 +29,14 @@ body:has(dialog.fdlg[open]) {
 .fdlg-in {
   position: relative;
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   grid-template-areas:
     "poster head"
     "poster text";
   grid-template-rows: auto 1fr;
   align-content: start;
-  gap: 4px 28px;
-  padding: 28px;
+  gap: 6px 32px;
+  padding: 32px;
 }
 .fdlg-poster {
   grid-area: poster;
@@ -68,7 +45,7 @@ body:has(dialog.fdlg[open]) {
 .fdlg-head {
   grid-area: head;
   min-width: 0;
-  padding-right: 36px;
+  padding-right: 44px;
 }
 .fdlg-text {
   grid-area: text;
@@ -76,82 +53,76 @@ body:has(dialog.fdlg[open]) {
 }
 .fdlg h2 {
   margin: 0;
-  font-size: 26px;
+  font-family: var(--f-body);
+  font-stretch: 125%;
   font-weight: 800;
-  line-height: 1.15;
+  text-transform: uppercase;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .fdlg-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 8px 0 0;
-  color: #bdb2a6;
-  font-size: 14px;
+  gap: 8px 10px;
+  margin: 12px 0 0;
+  font: 400 12px/1.4 var(--f-mono);
+  color: var(--mutedD);
 }
 .fdlg-score {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 6px;
-  margin: 14px 0 0;
+  gap: 6px;
+  margin: 18px 0 0;
 }
 .fdlg-score strong {
-  color: #f4b53f;
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1;
+  font: 500 32px/1 var(--f-mono);
+  color: var(--sig);
 }
 .fdlg-score .of {
-  color: #bdb2a6;
-  font-size: 14px;
-}
-.fdlg-score small {
-  flex-basis: 100%;
-  color: #bdb2a6;
-  font-size: 12px;
+  font: 400 13px/1 var(--f-mono);
+  color: var(--mutedD);
 }
 .fdlg-fact {
   display: grid;
-  gap: 2px;
-  margin: 14px 0 0;
+  gap: 4px;
+  margin: 20px 0 0;
   font-size: 15px;
   font-weight: 700;
 }
 .fdlg-fact span {
-  color: #bdb2a6;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--mutedD);
 }
 .fdlg-text h3 {
-  margin: 18px 0 6px;
-  color: #bdb2a6;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  margin: 20px 0 8px;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--mutedD);
 }
 .fdlg-syn {
   max-width: 60ch;
   margin: 0;
-  font-size: 15.5px;
-  line-height: 1.65;
+  font: italic 400 1.1rem/1.55 var(--f-serif);
+  color: #e4e0d6;
 }
 .fdlg-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
-.fdlg-cta small,
 .fdlg-none {
   margin: 0;
-  color: #bdb2a6;
-  font-size: 12px;
+  font: 400 12px/1.4 var(--f-mono);
+  color: var(--mutedD);
 }
 .fdlg-x {
   position: absolute;
@@ -163,12 +134,11 @@ body:has(dialog.fdlg[open]) {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
   background: transparent;
-  color: #f4ecdd;
+  color: var(--paper);
 }
 .fdlg-x:hover {
-  background: rgba(244, 236, 221, 0.12);
+  background: var(--ink3);
 }
 .fdlg-x svg {
   width: 22px;
@@ -182,33 +152,28 @@ body:has(dialog.fdlg[open]) {
     max-width: none;
     max-height: 90dvh;
     margin: auto 0 0;
-    border-radius: 16px 16px 0 0;
     border-width: 1px 0 0;
   }
   .fdlg[open] {
     animation-name: fdlg-up;
   }
   .fdlg-in {
-    grid-template-columns: 108px 1fr;
+    grid-template-columns: 108px minmax(0, 1fr);
     grid-template-areas:
       "poster head"
       "text text";
     grid-template-rows: auto auto;
-    gap: 6px 16px;
-    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
-  }
-  .fdlg h2 {
-    font-size: 21px;
+    gap: 8px 16px;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
   }
   .fdlg-score strong {
     font-size: 26px;
   }
   .fdlg-cta .btn {
     width: 100%;
-    justify-content: center;
   }
   .fdlg-text {
-    margin-top: 10px;
+    margin-top: 12px;
   }
 }
 @keyframes fdlg-up {

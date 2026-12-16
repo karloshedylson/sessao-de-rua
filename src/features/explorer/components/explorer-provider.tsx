@@ -41,6 +41,9 @@ type ExplorerContextValue = {
 
 const ExplorerContext = createContext<ExplorerContextValue | null>(null);
 
+/** Onde a cidade escolhida fica guardada neste aparelho. */
+const CITY_STORAGE_KEY = "sdr-cidade";
+
 /**
  * Query do endereço a partir do estado: valores padrão ficam de fora (`""` quando não sobra nada). A cidade vale
  * para o site todo; dia, filme e cinema só entram na página de sessões (é ali que o link precisa ser compartilhável).
@@ -98,7 +101,14 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
     const cinema = allData.cinemas.find((c) => c.id === q.get("cinema"));
     const film = allData.films.find((f) => f.id === q.get("filme"));
     const fromUrl = q.get("cidade");
-    const city = cinema?.city ?? (isCityId(fromUrl) ? fromUrl : DEFAULT_CITY);
+    // Sem cidade no endereço, vale a última escolhida neste aparelho.
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(CITY_STORAGE_KEY);
+    } catch {
+      /* armazenamento bloqueado: segue com a cidade padrão */
+    }
+    const city = cinema?.city ?? (isCityId(fromUrl) ? fromUrl : isCityId(stored) ? stored : DEFAULT_CITY);
     const day = allData.schedule.days.indexOf(q.get("dia") ?? "");
 
     const next: Partial<ExplorerState> = {};
@@ -163,6 +173,11 @@ export function ExplorerProvider({ data: allData, children }: { data: ScheduleDa
 
   const setCity = useCallback((id: CityId) => {
     patch({ city: id, selectedCinema: null, selectedFilm: null, detailFilm: null, route: null, bairro: "all", query: "" });
+    try {
+      window.localStorage.setItem(CITY_STORAGE_KEY, id);
+    } catch {
+      /* armazenamento bloqueado: a escolha vale só nesta visita */
+    }
   }, []);
 
   const scrollToSection = useCallback((id: string) => smoothScrollToId(id), []);

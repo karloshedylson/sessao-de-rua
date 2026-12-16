@@ -5,7 +5,6 @@ import { CloseIcon } from "@/components/shared/icons";
 import { Poster, Rating } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { joinMeta } from "@/features/sessions/lib/labels";
-import { pluralize } from "@/lib/format";
 import { scoreOf } from "../lib/info";
 
 /**
@@ -85,12 +84,12 @@ export function FilmDialog() {
               {stat ? (
                 <button
                   type="button"
-                  className="btn btn-red"
+                  className="btn btn-primary"
                   onClick={() => {
                     go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null, detailFilm: null });
                   }}
                 >
-                  Ver {pluralize(stat.sessions, "sessão", "sessões")}
+                  Ver horários e cinemas →
                 </button>
               ) : (
                 <p className="fdlg-none">Sem sessões neste dia.</p>

@@ -1,26 +1,28 @@
 /* sections */
 .sec {
-  padding: 64px 0;
+  padding: 72px 0;
   /* Cabeçalho fixo + barra de dias ficam por cima: a rolagem para a âncora para abaixo deles. */
-  scroll-margin-top: calc(var(--nav-h) + 86px);
+  scroll-margin-top: calc(var(--nav-h) + 96px);
 }
 .sec-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 18px 28px;
-  margin-bottom: 22px;
+  gap: 16px 28px;
+  margin-bottom: 32px;
 }
 .sec h1,
 .sec h2 {
   margin: 0;
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
+  font-family: var(--f-body);
+  font-stretch: 125%;
+  font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .sec-sub {
   margin: 12px 0 0;
@@ -34,6 +36,22 @@
 .paper .sec-sub {
   color: var(--mutedP);
 }
-.paper .eyebrow {
-  color: var(--redD);
+/* Link de seção ("Todas as sessões →"): mono, sublinhado, alinhado à base do título. */
+.sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.sec-link:hover {
+  text-decoration-thickness: 2px;
 }

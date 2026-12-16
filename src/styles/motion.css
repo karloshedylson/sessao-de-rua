@@ -1,5 +1,5 @@
 /* Animação de chegada: quando a rolagem suave termina numa seção (src/lib/smooth-scroll.ts),
-   o conteúdo dela sobe e aparece em sequência, e um traço dourado desenha-se sob o título. */
+   o conteúdo dela sobe e aparece em sequência, e um traço amarelo desenha-se sob o título. */
 @keyframes arrive-up {
   from {
     opacity: 0;
@@ -49,7 +49,7 @@
   width: 72px;
   height: 3px;
   border-radius: 2px;
-  background: var(--gold);
+  background: var(--sig);
   transform-origin: left center;
   animation: arrive-line 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

@@ -61,6 +61,7 @@ export const mockSessionsRepository: SessionsRepository = {
       cinemas: CINEMAS,
       films: FILMS,
       schedule: { days, byDay: days.map(mockDay) },
+      updates: {}, // dados de exemplo: não há coleta real a mostrar
     } satisfies ScheduleData;
   },
 };

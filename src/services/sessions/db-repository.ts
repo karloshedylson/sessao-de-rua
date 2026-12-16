@@ -1,6 +1,7 @@
-import { and, asc, eq, gte, lte } from "drizzle-orm";
+import { and, asc, eq, gte, lte, max } from "drizzle-orm";
 import { CINEMAS } from "@/data/mock/cinemas";
 import { FILMS } from "@/data/mock/films";
+import { filmMergeKey } from "@/lib/film-key";
 import { hashString } from "@/lib/prng";
 import { addDaysIso } from "@/lib/time";
 import type { Film, FilmLanguage, Rating, Screening } from "@/types";
@@ -39,6 +40,7 @@ export const dbSessionsRepository: SessionsRepository = {
         genre: films.genre,
         posterUrl: films.posterUrl,
         posterTmdbUrl: films.posterTmdbUrl,
+        tmdbId: films.tmdbId,
         synopsis: films.synopsis,
         director: films.director,
         tmdbScore: films.tmdbScore,
@@ -50,6 +52,11 @@ export const dbSessionsRepository: SessionsRepository = {
       .orderBy(asc(sessions.day), asc(sessions.startsAt));
 
     const filmMap = new Map<string, Film>();
+    // O mesmo filme com grafias diferentes entre cinemas ("Duna - Parte Três" / "Duna - Parte 3") vira um só: quando
+    // o TMDB os identifica como o mesmo (`tmdb_id`) ou quando os títulos só diferem em artigos, pontuação ou número
+    // por extenso. A primeira linha vista define o título e os dados.
+    const filmByTmdb = new Map<number, string>();
+    const filmByKey = new Map<string, string>();
     const byDay = days.map(() => Object.fromEntries(CINEMAS.map((c) => [c.id, [] as Screening[]])));
 
     for (const r of rows) {
@@ -57,7 +64,11 @@ export const dbSessionsRepository: SessionsRepository = {
       const list = byDay[dayIdx]?.[r.cinemaId];
       if (!list) continue;
 
-      const filmId = String(r.filmId);
+      const mergeKey = filmMergeKey(r.title);
+      const filmId =
+        (r.tmdbId ? filmByTmdb.get(r.tmdbId) : undefined) ?? (mergeKey ? filmByKey.get(mergeKey) : undefined) ?? String(r.filmId);
+      if (r.tmdbId && !filmByTmdb.has(r.tmdbId)) filmByTmdb.set(r.tmdbId, filmId);
+      if (mergeKey && !filmByKey.has(mergeKey)) filmByKey.set(mergeKey, filmId);
       if (!filmMap.has(filmId)) {
         filmMap.set(filmId, {
           id: filmId,
@@ -89,10 +100,21 @@ export const dbSessionsRepository: SessionsRepository = {
       if (r.ticketUrl) screening.links![time] = { url: r.ticketUrl, level: r.linkLevel };
     }
 
+    // Última coleta bem-sucedida por cinema (tabela `scrape_runs`, que o scraper já preenche).
+    const { scrapeRuns } = await import("@/db/schema");
+    const runs = await db
+      .select({ cinemaId: scrapeRuns.cinemaId, at: max(scrapeRuns.finishedAt) })
+      .from(scrapeRuns)
+      .where(eq(scrapeRuns.ok, true))
+      .groupBy(scrapeRuns.cinemaId);
+    const updates: Record<string, string> = {};
+    for (const r of runs) if (r.at) updates[r.cinemaId] = r.at.toISOString();
+
     return {
       cinemas: CINEMAS,
       films: [...filmMap.values()],
       schedule: { days, byDay },
+      updates,
     } satisfies ScheduleData;
   },
 };

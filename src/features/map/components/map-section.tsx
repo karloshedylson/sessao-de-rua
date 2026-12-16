@@ -6,7 +6,7 @@ import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { useMapViewport } from "../hooks/use-map-viewport";
 import { CinemaDetail } from "./cinema-detail";
 import { CinemaList } from "./cinema-list";
-import { MapControls, MapHint } from "./map-controls";
+import { MapControls } from "./map-controls";
 import { MapLegend } from "./map-legend";
 
 /** O mapa depende de `window` e é pesado (MapLibre): carregado só no navegador, depois da página. */
@@ -25,6 +25,7 @@ export function MapSection() {
     if (focus) viewport.focusOn(map.cinemaPoints[id]);
   };
   const togglePin = (id: string) => patch({ selectedCinema: state.selectedCinema === id ? null : id });
+  const pane = state.mapPane;
 
   const pickRoute = (id: string) => {
     if (state.route === id) {
@@ -43,9 +44,25 @@ export function MapSection() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <p className="eyebrow">O circuito</p>
-            <h2 id="mapa-titulo">Mapa dos cinemas de rua</h2>
+            <p className="eyebrow">
+              {city.name} · {data.cinemas.length} salas
+            </p>
+            <h2 id="mapa-titulo">Cinemas de rua</h2>
           </div>
+        </div>
+
+        <div className="pane-toggle" role="group" aria-label="Ver cinemas como">
+          {(["lista", "mapa"] as const).map((p) => (
+            <button
+              key={p}
+              type="button"
+              className={pane === p ? "on" : ""}
+              aria-pressed={pane === p}
+              onClick={() => patch({ mapPane: p })}
+            >
+              {p === "lista" ? "Lista" : "Mapa"}
+            </button>
+          ))}
         </div>
 
         {map.routes.length > 0 && (
@@ -70,7 +87,7 @@ export function MapSection() {
           </div>
         )}
 
-        <div className="mapgrid">
+        <div className="mapgrid" data-pane={pane} data-sel={state.selectedCinema ? "true" : "false"}>
           <div className="maplist">
             <div className="maplist-in">
               {state.selectedCinema ? (
@@ -85,7 +102,6 @@ export function MapSection() {
             <div className="mapcard">
               {/* `key`: ao trocar de cidade o mapa é recriado (novos tiles e enquadramento). */}
               <MapCanvas key={city.id} viewport={viewport} onPickCinema={togglePin} />
-              {!film && <MapHint />}
               {film && (
                 <div className="mapfilm">
                   <span>Onde passa: {film.title}</span>

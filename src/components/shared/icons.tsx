@@ -18,6 +18,25 @@ export function ReelIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Claquete: "Filmes". */
+export function FilmIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M4 11h16v9H4z" />
+      <path d="m4 11-.8-4.4 16.2-2.9.8 4.4L4 11z" />
+      <path d="m7.6 9.6 2-3.5M12.2 8.8l2-3.5" />
+    </Icon>
+  );
+}
+
+export function ArrowUpRightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </Icon>
+  );
+}
+
 export function WalkIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>

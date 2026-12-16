@@ -22,8 +22,8 @@ function ensurePmtilesProtocol() {
   protocolReady = true;
 }
 
-const INK = "#1b1514";
-const GOLD = "#f4b53f";
+const INK = "#111110";
+const GOLD = "#f6c500";
 const FONT = ["Noto Sans Medium"];
 
 /** Largura que cresce com o zoom: [zoom, valor, zoom, valor, …]. */
@@ -76,7 +76,7 @@ function placeLabels(
   const out = new Map<string, { side: Side; hidden: boolean }>();
   const order = [...items].sort((a, b) => Number(b.isSel) - Number(a.isSel) || b.total - a.total || a.short.localeCompare(b.short));
   for (const it of order) {
-    const w = it.short.length * 7.2 + 16;
+    const w = it.short.length * 7.9 + 16; // rótulo em mono 11px, caixa alta
     const other = it.preferred === "r" ? "l" : "r";
     const sides: Side[] = [it.preferred, other, "t", "b", `t${it.preferred}`, `t${other}`, `b${it.preferred}`, `b${other}`] as Side[];
     const free = sides.find((s) => {
@@ -206,7 +206,7 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
       id: "landmark-dot",
       type: "circle",
       filter: ["<=", ["get", "minzoom"], ["zoom"]],
-      paint: { "circle-color": INK, "circle-radius": 4, "circle-stroke-color": "#fffdf8", "circle-stroke-width": 1.5 },
+      paint: { "circle-color": INK, "circle-radius": 4, "circle-stroke-color": "#ecebe5", "circle-stroke-width": 1.5 },
     },
     landmarkLabel: {
       id: "landmark-label",
@@ -218,7 +218,7 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
         "text-anchor": ["case", ["get", "left"], "right", "left"],
         "text-offset": ["case", ["get", "left"], ["literal", [-0.8, 0]], ["literal", [0.8, 0]]],
       },
-      paint: { "text-color": INK, "text-halo-color": "#fffdf8", "text-halo-width": 2 },
+      paint: { "text-color": INK, "text-halo-color": "#ecebe5", "text-halo-width": 2 },
     },
   };
 
@@ -320,10 +320,9 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
               }}
             >
               <svg className="gl-pin-svg" width="32" height="40" viewBox="-16 -40 32 40" aria-hidden="true">
-                <ellipse className="pin-sh" cx="0" cy="0" rx="7" ry="3" />
-                {isSel && <circle className="pin-pulse" cx="0" cy="-25" r="16" />}
-                <path className="pin-b" d="M0 0 C-3 -8 -14 -13 -14 -25 A14 14 0 1 1 14 -25 C14 -13 3 -8 0 0 Z" />
-                <text className="pin-n" x="0" y="-20.5">
+                {isSel && <rect className="pin-pulse" x="-15" y="-40" width="30" height="28" />}
+                <path className="pin-b" d="M-13 -38H13V-14H4L0 -2L-4 -14H-13Z" />
+                <text className="pin-n" x="0" y="-21.5">
                   {total}
                 </text>
               </svg>

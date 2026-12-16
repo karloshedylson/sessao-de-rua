@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+// Archivo variável com eixo de largura: títulos em largura expandida (font-stretch), texto em largura normal.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+// Serifa itálica para textos de apoio e sinopses; mono para horários e dados.
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 const TITLE = "Sessão de Rua - buscando filmes em cinemas de rua do Brasil";
 const DESCRIPTION =
@@ -21,11 +19,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, locale: "pt_BR", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#0E0C0C" };
+export const viewport: Viewport = { themeColor: "#111110" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${anton.variable} ${archivo.variable}`}>
+    <html lang="pt-BR" className={`${archivo.variable} ${newsreader.variable} ${plexMono.variable}`}>
       <body>
         {children}
         <Analytics />

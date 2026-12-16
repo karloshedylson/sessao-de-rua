@@ -1,6 +1,7 @@
 /* nav: fixo no topo em todas as páginas. A barra de dias e as âncoras descontam esta altura (`--nav-h`). */
 .site {
-  --nav-h: 71px;
+  --nav-h: 64px;
+  --tab-h: 0px; /* altura da barra inferior (só no celular) */
 }
 .nav {
   position: sticky;
@@ -12,8 +13,8 @@
 .nav-in {
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 70px;
+  gap: 28px;
+  height: calc(var(--nav-h) - 1px);
 }
 .logo {
   display: flex;
@@ -22,69 +23,134 @@
   text-decoration: none;
   color: var(--paper);
 }
-.logo:hover {
-  color: var(--paper);
-}
 .logo-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%; /* o único elemento redondo e vermelho do site: o logotipo */
   background: var(--red);
   display: grid;
   place-items: center;
   color: #fff;
 }
 .logo-mark .ic {
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
 }
 .logo-txt b {
   display: block;
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
-  font-size: 23px;
-  letter-spacing: 0.05em;
+  font-family: var(--f-body);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 1;
-}
-.logo-txt small {
-  display: block;
-  margin-top: 3px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--mutedD);
+  white-space: nowrap;
 }
 .nav-links {
   display: flex;
-  gap: 2px;
+  gap: 28px;
   margin-left: auto;
 }
 .nav-links a {
-  padding: 10px 14px;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-bottom: 2px solid transparent;
   text-decoration: none;
   color: var(--paper);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.1em;
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.city-switch {
-  margin-left: 12px;
-  flex: 0 0 auto;
-}
-.seg.city-switch button {
-  min-height: 38px;
-  padding: 0 14px;
-  font-size: 13px;
-}
 .nav-links a:hover {
-  background: var(--ink3);
-  color: var(--paper);
+  border-bottom-color: var(--lineD);
 }
 /* Página atual no menu. */
 .nav-links a[aria-current="page"] {
-  background: var(--ink3);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  border-bottom-color: var(--sig);
+}
+
+/* Seletor de cidade: <select> de verdade (cresce para qualquer número de cidades; no celular abre o seletor nativo). */
+.city-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.city-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  padding: 0 28px 0 2px;
+  border: 0;
+  border-bottom: 2px solid var(--sig);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.city-select select option {
+  background: var(--ink);
+  color: var(--paper);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.city-select .ic {
+  position: absolute;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--mutedD);
+}
+
+/* Barra inferior do celular: três ícones ao alcance do polegar. */
+.tabbar {
+  display: none;
+}
+@media (max-width: 760px) {
+  .site {
+    --nav-h: 56px;
+    --tab-h: 60px;
+    padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+  }
+  .nav-links {
+    display: none;
+  }
+  .city-select {
+    margin-left: auto;
+  }
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--ink);
+    border-top: 1px solid var(--lineD);
+  }
+  .tabbar a {
+    display: grid;
+    place-items: center;
+    height: var(--tab-h);
+    border-top: 3px solid transparent;
+    margin-top: -1px;
+    color: var(--mutedD);
+    text-decoration: none;
+  }
+  .tabbar a .ic {
+    width: 26px;
+    height: 26px;
+  }
+  .tabbar a[aria-current="true"],
+  .tabbar a[aria-current="page"] {
+    color: var(--paper);
+    border-top-color: var(--sig);
+  }
 }

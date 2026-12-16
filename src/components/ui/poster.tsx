@@ -1,4 +1,3 @@
-import { scoreOf } from "@/features/film-detail/lib/info";
 import type { Film } from "@/types";
 
 type Props = { film: Film; size?: "md" | "sm" };
@@ -10,56 +9,32 @@ export function primaryGenre(film: Film): string | null {
 }
 
 /**
- * Cartaz do filme: só a capa, a categoria (documentário, comédia…) e a classificação indicativa. O nome do
- * filme fica fora da capa (aparece embaixo, no cartão). Usa a imagem real quando existe; sem imagem, cai no
- * cartaz ilustrado (motivo geométrico) com a categoria no lugar do título. A cor de fundo do cartaz
- * ilustrado também aparece enquanto a imagem carrega ou se ela falhar.
+ * Cartaz do filme: só a imagem, sem etiquetas por cima (categoria, duração, classificação e nota ficam na legenda,
+ * abaixo). Sem imagem, vira um cartaz tipográfico: título e categoria em tipografia de cartaz sobre papel.
  */
 export function Poster({ film, size = "md" }: Props) {
-  const { bg, fg, motif } = film.poster;
-  const style = { backgroundColor: bg, color: fg };
+  const sm = size === "sm";
+  if (film.posterUrl) {
+    return (
+      <div className={`poster${sm ? " sm" : ""}`}>
+        {/* Imagem de terceiros (cada cinema hospeda a sua); sem otimização do Next de propósito. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="poster-img"
+          src={film.posterUrl}
+          alt={sm ? "" : `Cartaz de ${film.title}`}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+        />
+      </div>
+    );
+  }
   const genre = primaryGenre(film);
-  const image = film.posterUrl ? (
-    // Imagem de terceiros (cada cinema hospeda a sua); sem otimização do Next de propósito.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="poster-img" src={film.posterUrl} alt={size === "sm" ? "" : `Cartaz de ${film.title}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-  ) : null;
-
-  if (size === "sm") {
-    return (
-      <div className={`poster sm m-${motif}${image ? " has-img" : ""}`} style={style} aria-hidden="true">
-        {image}
-      </div>
-    );
-  }
-  const score = scoreOf(film);
-  const scoreBadge = score ? (
-    <span className="p-score" title={score.label} aria-label={score.label}>
-      <span aria-hidden="true">★ {score.text}</span>
-    </span>
-  ) : null;
-  if (image) {
-    return (
-      <div className={`poster m-${motif} has-img`} style={style}>
-        {image}
-        {scoreBadge}
-        {(genre || film.rating) && (
-          <span className="p-foot">
-            {genre ? <span className="p-genre">{genre}</span> : <span />}
-            <Rating rating={film.rating} />
-          </span>
-        )}
-      </div>
-    );
-  }
   return (
-    <div className={`poster m-${motif}`} style={style} role="img" aria-label={`Cartaz de ${film.title}`}>
-      {scoreBadge}
-      <span />
-      <span className="p-foot">
-        {genre ? <span className="p-title">{genre}</span> : <span />}
-        <Rating rating={film.rating} />
-      </span>
+    <div className={`poster tp${sm ? " sm" : ""}`} role={sm ? undefined : "img"} aria-label={sm ? undefined : `Cartaz de ${film.title}`} aria-hidden={sm ? true : undefined}>
+      <span className="tp-k">{genre ?? "Filme"}</span>
+      <span className="tp-t">{film.title}</span>
     </div>
   );
 }

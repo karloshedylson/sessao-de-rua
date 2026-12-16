@@ -7,6 +7,7 @@
 @import "../styles/map-panel.css";
 @import "../styles/map-gl.css";
 @import "../styles/posters.css";
+@import "../styles/up-next.css";
 @import "../styles/film-dialog.css";
 @import "../styles/sessions.css";
 @import "../styles/footer.css";
@@ -18,15 +19,13 @@
  * Tailwind fica disponível para código novo; os tokens abaixo o alinham à paleta do protótipo.
  */
 @theme inline {
-  --color-ink: #0e0c0c;
-  --color-ink-2: #171312;
-  --color-ink-3: #221b1a;
-  --color-line: #3a302d;
-  --color-paper: #f4ecdd;
+  --color-ink: #111110;
+  --color-ink-2: #1b1a18;
+  --color-ink-3: #262522;
+  --color-line: #3a3834;
+  --color-paper: #ecebe5;
   --color-red: #e3262e;
-  --color-red-deep: #8e1219;
-  --color-gold: #f4b53f;
-  --color-muted: #bdb2a6;
-  --font-display: var(--font-anton);
+  --color-gold: #f6c500;
+  --color-muted: #a8a39a;
   --font-sans: var(--font-archivo);
 }

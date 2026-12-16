@@ -1,27 +1,30 @@
+/*
+ * Sistema visual: "programa de mão" de mostra de cinema.
+ * Preto de sala e papel jornal, um único acento (amarelo de bilheteria), cantos retos, fios de 1px no lugar de
+ * caixas. O vermelho fica só no logotipo. Títulos em Archivo expandida, apoio em Newsreader, dados em Plex Mono.
+ */
 body {
   margin: 0;
-  background: #0e0c0c;
-}
-a {
-  color: #f4b53f;
-}
-a:hover {
-  color: #ffd27a;
+  background: #111110;
 }
 .site {
-  --ink: #0e0c0c;
-  --ink2: #171312;
-  --ink3: #221b1a;
-  --lineD: #3a302d;
-  --paper: #f4ecdd;
-  --paper2: #e9ddc8;
-  --red: #e3262e;
-  --redD: #8e1219;
-  --gold: #f4b53f;
-  --mutedD: #bdb2a6;
-  --inkP: #1b1514;
-  --mutedP: #5e5249;
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  --ink: #111110;
+  --ink2: #1b1a18;
+  --ink3: #262522;
+  --lineD: #3a3834;
+  --paper: #ecebe5;
+  --paper2: #e1dfd7;
+  --lineP: #c9c6bb;
+  --sig: #f6c500;
+  --gold: var(--sig); /* nome antigo do acento, mantido para o que ainda o usa */
+  --red: #e3262e; /* só o logotipo */
+  --mutedD: #a8a39a;
+  --inkP: #111110;
+  --mutedP: #67635b;
+  --f-body: var(--font-archivo), system-ui, sans-serif;
+  --f-serif: var(--font-serif), Georgia, serif;
+  --f-mono: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.5;
   color: var(--paper);
@@ -33,6 +36,9 @@ a:hover {
 .site *::before,
 .site *::after {
   box-sizing: border-box;
+}
+.site a {
+  color: inherit;
 }
 .site button,
 .site input,
@@ -47,13 +53,13 @@ a:hover {
   cursor: not-allowed;
 }
 .site :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--sig);
   outline-offset: 2px;
 }
 .wrap {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 .ic {
   width: 18px;
@@ -64,4 +70,98 @@ a:hover {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Rótulo curto em mono, acima de títulos. */
+.eyebrow {
+  margin: 0 0 14px;
+  font: 500 12px/1.3 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sig);
+}
+.paper .eyebrow {
+  color: var(--mutedP);
+}
+/* Títulos: Archivo em largura expandida, caixa alta. */
+.display {
+  font-family: var(--f-body);
+  font-stretch: 125%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+.mono {
+  font-family: var(--f-mono);
+}
+
+/* Botões e links de ação. Cantos retos; o acento só no botão principal. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  background: transparent;
+  font: 700 14px/1 var(--f-body);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* `.btn.btn-x` (e não só `.btn-x`): `.site button { color: inherit }` pesa mais e apagaria a cor nos <button>. */
+.btn.btn-primary {
+  background: var(--sig);
+  color: var(--inkP);
+}
+.btn.btn-primary:hover {
+  background: #ffd51f;
+}
+.btn.btn-ink {
+  background: var(--inkP);
+  color: var(--paper);
+}
+.btn.btn-ink:hover {
+  background: #000;
+}
+/* Ação secundária: link em mono sublinhado, com área de toque de 44px. */
+.btn.btn-ghost {
+  min-height: 44px;
+  padding: 0;
+  font: 500 13px/1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.btn.btn-ghost:hover {
+  text-decoration-thickness: 2px;
+}
+.btn-sm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+
+/* Classificação indicativa: quadrado de contorno, sem cor (o 18 ganha moldura dupla). */
+.rating {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border: 1.5px solid currentColor;
+  font: 500 12px/1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+.rating.r-18 {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 500;
 }

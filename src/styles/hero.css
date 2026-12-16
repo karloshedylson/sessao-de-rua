@@ -1,212 +1,112 @@
 /* hero */
 .hero {
   position: relative;
-  padding: 52px 0 44px;
-  /* Foto decorativa da faixa de pedestres. De cima para baixo: véu escuro (mais forte onde fica o texto, a
-     esquerda), a foto, e a cor da página como reserva. A base funde na cor da página para não haver corte
-     com a barra de dias. */
-  background:
-    linear-gradient(180deg, rgba(14, 12, 12, 0.5) 0%, rgba(14, 12, 12, 0.1) 38%, rgba(14, 12, 12, 0.35) 72%, var(--ink) 100%),
-    radial-gradient(ellipse 60% 70% at 24% 42%, rgba(14, 12, 12, 0.7), transparent 70%),
-    url("/img/hero-faixa.webp") center bottom / cover no-repeat,
-    var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  padding: 72px 0 80px;
+  background: var(--ink);
 }
-.hero .eyebrow,
-.hero .lede {
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+/* Foto decorativa da faixa de pedestres, em preto e branco, com um véu mais forte onde fica o texto. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/img/hero-faixa.webp") 70% 100% / cover no-repeat;
+  filter: grayscale(1) contrast(1.05);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(17, 17, 16, 0.96) 0%, rgba(17, 17, 16, 0.82) 46%, rgba(17, 17, 16, 0.4) 100%),
+    linear-gradient(180deg, transparent 70%, var(--ink) 100%);
 }
 .hero-in {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 72px;
   align-items: center;
 }
-.eyebrow {
-  margin: 0 0 12px;
-  font-size: 12px;
+.hero-h1 {
+  margin: 0;
+  font-family: var(--f-body);
+  font-stretch: 125%;
   font-weight: 800;
-  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
 }
-.marquee {
+.hero-h1 span {
+  color: var(--mutedD);
+  font-weight: 500;
+}
+.lede {
+  max-width: 34ch;
+  margin: 26px 0 0;
+  font: italic 400 clamp(1.15rem, 1.8vw, 1.5rem) / 1.4 var(--f-serif);
+  color: #d8d4ca;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 34px;
+}
+
+/* Filme em destaque, no letreiro: moldura de lâmpadas piscando em volta do cartaz. */
+.feat {
   position: relative;
-  display: inline-block;
-  margin: 18px 0 30px 16px;
-  padding: 22px 32px 24px;
-  background: #150f0e;
-  border: 3px solid var(--redD);
-  border-radius: 16px;
-  max-width: calc(100% - 32px);
+  justify-self: end;
+  width: min(100%, 320px);
+  margin: 18px;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+  background: var(--ink);
 }
-.marquee::before {
+.feat::before {
   content: "";
   position: absolute;
-  inset: -15px;
-  border: 7px dotted var(--gold);
-  border-radius: 26px;
-  filter: drop-shadow(0 0 6px rgba(244, 181, 63, 0.7));
+  inset: -14px;
+  border: 6px dotted var(--sig);
+  filter: drop-shadow(0 0 6px rgba(246, 197, 0, 0.55));
   animation: bulbs 1.4s steps(2) infinite;
   pointer-events: none;
 }
 @keyframes bulbs {
   50% {
-    opacity: 0.62;
+    opacity: 0.55;
   }
 }
-.marquee h1 {
-  margin: 0;
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: clamp(3.1rem, 8.4vw, 7.2rem);
-  line-height: 0.9;
-  letter-spacing: 0.01em;
-}
-.marquee h1 span {
-  display: block;
-}
-.marquee h1 .r {
-  color: var(--red);
-}
-.marquee-sub {
-  margin: 12px 0 0;
-  font-weight: 800;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  font-size: clamp(0.78rem, 1.6vw, 1rem);
-  color: var(--gold);
-}
-.lede {
-  max-width: 54ch;
-  margin: 0 0 26px;
-  color: var(--mutedD);
-  font-size: 1.08rem;
-}
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-/* `.btn.btn-x` (e não só `.btn-x`): `.site button { color: inherit }` pesa mais e apagaria a cor nos <button>. */
-.btn.btn-red {
-  background: var(--red);
-  color: #fff;
-}
-.btn.btn-red:hover {
-  background: #c51c24;
-  color: #fff;
-}
-.btn.btn-ghost {
-  background: transparent;
-  border-color: var(--paper);
-  color: var(--paper);
-}
-.btn.btn-ghost:hover {
-  background: var(--paper);
-  color: var(--inkP);
-}
-.btn.btn-ink {
-  background: var(--inkP);
-  color: var(--paper);
-}
-.btn.btn-ink:hover {
-  background: #000;
-  color: var(--paper);
-}
-.btn.btn-line {
-  background: transparent;
-  border-color: var(--inkP);
-  color: var(--inkP);
-}
-.btn-sm {
-  min-height: 44px;
-  padding: 0 16px;
-  font-size: 14px;
-}
-.btn:disabled {
-  opacity: 0.45;
-}
-.feat {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 20px;
-  align-items: end;
-  padding: 18px;
-  border: 1px solid var(--lineD);
-  border-radius: 18px;
-  background: var(--ink2);
-}
 .feat-k {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
+  margin: 0 0 10px;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--sig);
 }
 .feat h2 {
-  margin: 8px 0 8px;
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 1;
+  margin: 0 0 8px;
+  font-family: var(--f-body);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.05;
   text-transform: uppercase;
+  text-wrap: balance;
 }
-.feat .fm {
-  margin: 0 0 6px;
+.feat .fm,
+.feat .fc {
+  margin: 0;
+  font: 400 12px/1.5 var(--f-mono);
   color: var(--mutedD);
-  font-size: 14px;
 }
 .feat .fc {
-  margin: 0 0 16px;
-  font-size: 14px;
-  font-weight: 700;
-}
-.stats {
-  list-style: none;
-  margin: 44px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: var(--paper);
-  color: var(--inkP);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.stats li {
-  position: relative;
-  padding: 18px 22px;
-  border-left: 2px dashed #cdbfa6;
-}
-.stats li:first-child {
-  border-left: 0;
-}
-.stats b {
-  display: block;
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
-  font-size: 34px;
-  line-height: 1.05;
-}
-.stats span {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--mutedP);
+  margin-bottom: 14px;
+  color: var(--paper);
 }

@@ -1,86 +1,72 @@
 "use client";
 
-import { MapIcon, TicketIcon } from "@/components/shared/icons";
 import { Poster } from "@/components/ui/poster";
 import { SmoothLink } from "@/components/ui/smooth-link";
 import { dayLabels } from "@/features/explorer/lib/derive";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
-import { filmMeta } from "@/features/sessions/lib/labels";
+import { joinMeta, languageLabel } from "@/features/sessions/lib/labels";
 import { pluralize } from "@/lib/format";
 
 /** Topo da página. Universal: não cita cidade nenhuma (o seletor de cidade fica no cabeçalho). */
 export function Hero() {
-  const { data, state, view, go } = useExplorer();
-  const { short } = dayLabels(data.schedule.days[state.day], state.day);
-  const dayWord = state.day === 0 ? "hoje" : state.day === 1 ? "amanhã" : "neste dia";
+  const { data, state, view, patch, go } = useExplorer();
+  const { long } = dayLabels(data.schedule.days[state.day], state.day);
+  const kicker = view.daySessions
+    ? `${long.charAt(0).toUpperCase()}${long.slice(1)} · ${pluralize(view.daySessions, "sessão", "sessões")} em ${pluralize(view.dayCinemas, "cinema", "cinemas")}`
+    : null;
 
   const featured = view.featured;
   const film = featured?.film;
-
-  const pickFeatured = () => {
-    if (!film) return;
-    go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null });
-  };
 
   return (
     <section className="hero" id="topo" aria-labelledby="hero-titulo">
       <div className="wrap">
         <div className="hero-in">
           <div>
-            <p className="eyebrow">Programação dos cinemas de rua</p>
-            <div className="marquee">
-              <h1 id="hero-titulo">
-                <span>Sessão</span>
-                <span className="r">de rua</span>
-              </h1>
-            </div>
-            <p className="lede">Veja no mapa como estão os filmes, escolha a sessão e saiba para onde ir.</p>
+            {kicker && <p className="eyebrow">{kicker}</p>}
+            <h1 id="hero-titulo" className="hero-h1">
+              O próximo filme que você vai amar <span>está numa sala de rua.</span>
+            </h1>
+            <p className="lede">Descubra filmes em cartaz, explore cinemas independentes e encontre sessões pela cidade.</p>
             <div className="cta">
-              <SmoothLink className="btn btn-red" href="#mapa">
-                <MapIcon />
-                Explorar o mapa
+              <SmoothLink className="btn btn-primary" href="#mapa">
+                Explorar cinemas e sessões →
               </SmoothLink>
               <SmoothLink className="btn btn-ghost" href="#cartaz">
-                Em cartaz {dayWord}
+                Ver filmes em cartaz
               </SmoothLink>
             </div>
           </div>
 
           {film && featured && (
-            <aside className="feat" aria-label="Destaque">
-              <button type="button" className="fbtn" onClick={pickFeatured} aria-label={`Ver sessões de ${film.title}`}>
+            <aside className="feat" aria-label="Filme em destaque">
+              <button
+                type="button"
+                className="fbtn"
+                onClick={() => patch({ detailFilm: film.id })}
+                aria-haspopup="dialog"
+                aria-label={`Ver detalhes e sessões de ${film.title}`}
+              >
                 <Poster film={film} />
               </button>
               <div>
-                <p className="feat-k">Destaque · {short}</p>
+                <p className="feat-k">Em destaque</p>
                 <h2>{film.title}</h2>
-                <p className="fm">
-                  {filmMeta(film)}
-                </p>
+                <p className="fm">{joinMeta([film.genre, film.minutes ? `${film.minutes} min` : null, languageLabel(film)])}</p>
                 <p className="fc">
-                  {featured.sessions
-                    ? `${pluralize(featured.sessions, "sessão", "sessões")} em ${pluralize(featured.cinemas, "cinema", "cinemas")}`
-                    : "Sem sessões neste dia"}
+                  {pluralize(featured.sessions, "sessão", "sessões")} · {pluralize(featured.cinemas, "cinema", "cinemas")}
                 </p>
-                <button type="button" className="btn btn-red btn-sm" onClick={pickFeatured}>
-                  <TicketIcon />
-                  Ver sessões
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null })}
+                >
+                  Ver horários e cinemas →
                 </button>
               </div>
             </aside>
           )}
         </div>
-
-        <ul className="stats">
-          <li>
-            <b>{data.cinemas.length}</b>
-            <span>cinemas de rua no mapa</span>
-          </li>
-          <li>
-            <b>{view.todayCount}</b>
-            <span>sessões ainda hoje</span>
-          </li>
-        </ul>
       </div>
     </section>
   );

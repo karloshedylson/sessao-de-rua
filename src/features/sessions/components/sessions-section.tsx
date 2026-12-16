@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronDownIcon, CloseIcon, PinIcon, SearchIcon } from "@/components/shared/icons";
 import { Poster, Rating } from "@/components/ui/poster";
 import { dayLabels } from "@/features/explorer/lib/derive";
@@ -50,18 +51,27 @@ function Segmented<T extends string>({
 
 function FilterBar() {
   const { state, patch, city } = useExplorer();
+  // No celular os filtros ficam recolhidos (só a busca aparece); o botão mostra quantos estão ativos.
+  const [open, setOpen] = useState(false);
+  const active = [state.period, state.lang, state.bairro].filter((v) => v !== "all").length;
   return (
-    <div className="fbar">
-      <label className="search">
-        <SearchIcon />
-        <input
-          type="search"
-          value={state.query}
-          onChange={(e) => patch({ query: e.target.value })}
-          placeholder="Buscar filme, gênero ou país"
-          aria-label="Buscar filme, gênero ou país"
-        />
-      </label>
+    <div className="fbar" data-open={open ? "true" : "false"}>
+      <div className="fbar-top">
+        <label className="search">
+          <SearchIcon />
+          <input
+            type="search"
+            value={state.query}
+            onChange={(e) => patch({ query: e.target.value })}
+            placeholder="Buscar filme, gênero ou país"
+            aria-label="Buscar filme, gênero ou país"
+          />
+        </label>
+        <button type="button" className="fbar-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          Filtros{active ? ` · ${active}` : ""}
+          <ChevronDownIcon />
+        </button>
+      </div>
       <label className="fld">
         <span>Bairro</span>
         <span className="selw">
@@ -155,7 +165,7 @@ function CinemaCards() {
             <button
               type="button"
               className="mini"
-              onClick={() => go("/", { selectedCinema: cinema.id }, "#mapa")}
+              onClick={() => go("/", { selectedCinema: cinema.id, mapPane: "mapa" }, "#mapa")}
             >
               <PinIcon />
               No mapa
@@ -163,19 +173,18 @@ function CinemaCards() {
           </header>
           {items.map(({ film, times, room }) => (
             <div key={`${film.id}-${room}`} className="srow">
-              <div className="srow-f">
-                <Rating rating={film.rating} />
-                <div>
+              <Poster film={film} size="sm" />
+              <div className="srow-b">
+                <div className="srow-t">
                   <h4>{film.title}</h4>
-                  <p>
-                    {joinMeta([filmMeta(film), room])}
-                  </p>
+                  <Rating rating={film.rating} />
                 </div>
-              </div>
-              <div className="times">
-                {times.map((t) => (
-                  <SessionTime key={t} cinema={cinema} film={film} time={t} past={view.isPast(t)} />
-                ))}
+                <p>{joinMeta([filmMeta(film), room])}</p>
+                <div className="times">
+                  {times.map((t) => (
+                    <SessionTime key={t} cinema={cinema} film={film} time={t} past={view.isPast(t)} />
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -195,26 +204,25 @@ function FilmCards() {
             <div className="fhead">
               <Poster film={film} size="sm" />
               <div>
-                <Rating rating={film.rating} />
                 <h3>{film.title}</h3>
-                <p className="addr">{filmMeta(film)}</p>
+                <p className="addr">
+                  {filmMeta(film)} <Rating rating={film.rating} />
+                </p>
               </div>
             </div>
           </header>
           {rows.map(({ cinema, times, room }) => (
-            <div key={`${cinema.id}-${room}`} className="srow">
-              <div className="srow-f">
-                <div>
+            <div key={`${cinema.id}-${room}`} className="srow nopic">
+              <div className="srow-b">
+                <div className="srow-t">
                   <h4>{cinema.short}</h4>
-                  <p>
-                    {joinMeta([cinema.bairro, room])}
-                  </p>
                 </div>
-              </div>
-              <div className="times">
-                {times.map((t) => (
-                  <SessionTime key={t} cinema={cinema} film={film} time={t} past={view.isPast(t)} />
-                ))}
+                <p>{joinMeta([cinema.bairro, room])}</p>
+                <div className="times">
+                  {times.map((t) => (
+                    <SessionTime key={t} cinema={cinema} film={film} time={t} past={view.isPast(t)} />
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -234,7 +242,7 @@ export function SessionsSection() {
   ];
 
   return (
-    <section className="sec" id="sessoes" aria-labelledby="sessoes-titulo">
+    <section className="sec paper" id="sessoes" aria-labelledby="sessoes-titulo">
       <div className="wrap">
         <div className="sec-head">
           <div>
@@ -265,7 +273,7 @@ export function SessionsSection() {
             <h3>Nenhuma sessão por aqui</h3>
             <p>Com esses filtros não há sessões neste dia. Tente outro dia ou limpe os filtros.</p>
             <div className="cta">
-              <button type="button" className="btn btn-red btn-sm" onClick={resetFilters}>
+              <button type="button" className="btn btn-primary btn-sm" onClick={resetFilters}>
                 Limpar filtros
               </button>
               {state.day < 6 && (

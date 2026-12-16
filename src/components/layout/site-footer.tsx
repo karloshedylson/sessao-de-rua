@@ -33,29 +33,68 @@ const PARTNERS: Record<CityId, Partner[]> = {
   ],
 };
 
+/** "2026-12-15T13:42:00Z" → "15/12 · 10:42" (horário de Brasília). Absoluto de propósito: igual no servidor e no navegador. */
+function formatUpdate(iso: string): string {
+  const d = new Date(iso);
+  const opts = { timeZone: "America/Sao_Paulo" } as const;
+  const day = d.toLocaleDateString("pt-BR", { ...opts, day: "2-digit", month: "2-digit" });
+  const time = d.toLocaleTimeString("pt-BR", { ...opts, hour: "2-digit", minute: "2-digit", hour12: false });
+  return `${day} · ${time}`;
+}
+
 export function SiteFooter() {
-  const { state } = useExplorer();
+  const { state, data } = useExplorer();
   const links = PARTNERS[state.city].map((p) => ({
     ...p,
     href: CINEMAS.find((c) => c.id === p.cinemaId)?.website ?? null,
   }));
+  // Só entra quem tem uma coleta real registrada; sem nenhuma, o quadro não aparece.
+  const updates = data.cinemas
+    .filter((c) => data.updates[c.id])
+    .map((c) => ({ name: c.short, at: formatUpdate(data.updates[c.id]) }));
 
   return (
     <footer className="foot">
       <div className="wrap">
-        <div className="foot-in">
+        <div className="trust">
           <div>
-            <h2>Sessão de Rua</h2>
+            <h2 className="eyebrow">Sessão de Rua</h2>
             <p>
-              Um guia para quem prefere a sala da esquina. Cinemas independentes reunidos num só
-              mapa da cidade.
+              Um guia para quem prefere a sala da esquina. Cinemas independentes reunidos num só lugar, com a
+              programação lida dos sites oficiais.
             </p>
-            <p>O Sessão de Rua não vende ingressos: ao escolher uma sessão você é levado ao site do cinema.</p>
+            <p>O Sessão de Rua não vende ingressos: a compra acontece no site do cinema.</p>
+          </div>
+          {updates.length > 0 && (
+            <div>
+              <h2 className="eyebrow">Última atualização</h2>
+              <table className="foot-updates">
+                <tbody>
+                  {updates.map((u) => (
+                    <tr key={u.name}>
+                      <th scope="row">{u.name}</th>
+                      <td>{u.at}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <div>
+            <h2 className="eyebrow">Dados e imagens</h2>
+            <p>Cartazes, sinopses e notas: TMDB. Mapa: OpenStreetMap e Protomaps.</p>
+            <p className="foot-tmdb">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logos/tmdb.svg" alt="TMDB" loading="lazy" decoding="async" />
+              <span>
+                Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Parte dos cartazes e
+                dos dados dos filmes vem de lá.
+              </span>
+            </p>
           </div>
         </div>
 
         <nav className="foot-logos" aria-label="Sites dos cinemas">
-          <p className="foot-logos-t">Os cinemas</p>
           <ul>
             {links.map((p) => {
               const content = p.logo ? (
@@ -78,15 +117,6 @@ export function SiteFooter() {
             })}
           </ul>
         </nav>
-
-        <p className="foot-tmdb">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/tmdb.svg" alt="TMDB" loading="lazy" decoding="async" />
-          <span>
-            Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Parte dos cartazes e dos
-            dados dos filmes vem de lá.
-          </span>
-        </p>
 
         <p className="foot-copy">© 2026 Sessão de Rua</p>
       </div>

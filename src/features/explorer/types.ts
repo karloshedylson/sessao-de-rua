@@ -22,6 +22,8 @@ export type ExplorerState = {
   detailFilm: string | null;
   /** Roteiro ativo. */
   route: string | null;
+  /** Só no celular: a seção de cinemas mostra a lista ou o mapa (no computador aparecem os dois). */
+  mapPane: "lista" | "mapa";
 };
 
 export const INITIAL_STATE: ExplorerState = {
@@ -36,4 +38,5 @@ export const INITIAL_STATE: ExplorerState = {
   selectedFilm: null,
   detailFilm: null,
   route: null,
+  mapPane: "lista",
 };

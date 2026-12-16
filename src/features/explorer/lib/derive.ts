@@ -28,6 +28,9 @@ export type ExplorerView = {
   filmStats: FilmStat[];
   featured: FilmStat | null;
   todayCount: number;
+  /** Sessões e cinemas com sessão no dia escolhido (sem os filtros da tela; as já iniciadas não contam). */
+  daySessions: number;
+  dayCinemas: number;
   isPast: (time: string) => boolean;
   inRoute: (cinemaId: string) => boolean;
 };
@@ -94,6 +97,8 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
 
   // Contagem por filme no dia (sessões que já começaram não contam), para o cartaz.
   const counts: Record<string, { sessions: number; cinemas: Set<string> }> = {};
+  let daySessions = 0;
+  const dayCinemaIds = new Set<string>();
   for (const c of data.cinemas) {
     for (const s of dayData[c.id] ?? ([] as Screening[])) {
       const n = s.times.filter((t) => !isPast(t)).length;
@@ -101,6 +106,8 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
       const e = (counts[s.filmId] ||= { sessions: 0, cinemas: new Set() });
       e.sessions += n;
       e.cinemas.add(c.id);
+      daySessions += n;
+      dayCinemaIds.add(c.id);
     }
   }
   // Só filmes com sessão no dia: quem não tem fica fora da lista de cartazes.
@@ -123,7 +130,20 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
     }
   }
 
-  return { rows, rowById, visible, totalSessions, byFilm, filmStats, featured, todayCount, isPast, inRoute };
+  return {
+    rows,
+    rowById,
+    visible,
+    totalSessions,
+    byFilm,
+    filmStats,
+    featured,
+    todayCount,
+    daySessions,
+    dayCinemas: dayCinemaIds.size,
+    isPast,
+    inRoute,
+  };
 }
 
 /** Rótulos de dia usados em títulos e na barra de dias. */
