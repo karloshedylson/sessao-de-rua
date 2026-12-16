@@ -27,6 +27,8 @@ export type TmdbDetails = TmdbSearchResult & {
   vote_count?: number | null;
   /** Vem junto na mesma chamada (`append_to_response=credits`). */
   credits?: { crew?: { job?: string; name?: string }[] };
+  /** Imagens sem texto (`include_image_language=null`): cenas do filme, sem título escrito. */
+  images?: { backdrops?: { file_path: string; iso_639_1?: string | null; vote_average?: number; width?: number }[] };
 };
 
 /** Acesso à API; injetável para testar a lógica sem rede. */
@@ -108,6 +110,13 @@ export function directorsOf(d: TmdbDetails): string | null {
   return unique.length ? unique.join(", ") : null;
 }
 
+/** Melhor imagem de cena SEM texto (o título já aparece sobre ela no site); sem nenhuma, a de capa padrão do TMDB. */
+export function backdropOf(d: TmdbDetails): string | null {
+  const clean = (d.images?.backdrops ?? []).filter((b) => !b.iso_639_1 && (b.width ?? 0) >= 1000);
+  const best = clean.sort((a, b) => (b.vote_average ?? 0) - (a.vote_average ?? 0))[0]?.file_path ?? d.backdrop_path;
+  return best ? `${BACKDROP_BASE}${best}` : null;
+}
+
 /** Procura o filme (ou usa o id informado à mão) e devolve cartaz e metadados, ou null se não achou com certeza. */
 export async function resolveFilm(film: FilmLookup, api: TmdbApi): Promise<FilmMatch | null> {
   let id = film.tmdbId;
@@ -130,7 +139,7 @@ export async function resolveFilm(film: FilmLookup, api: TmdbApi): Promise<FilmM
   return {
     tmdbId: id,
     posterUrl: d.poster_path ? `${POSTER_BASE}${d.poster_path}` : null,
-    backdropUrl: d.backdrop_path ? `${BACKDROP_BASE}${d.backdrop_path}` : null,
+    backdropUrl: backdropOf(d),
     year: yearOf(d.release_date),
     minutes: d.runtime && d.runtime > 0 ? d.runtime : null,
     genre: d.genres?.length ? d.genres.slice(0, 2).map((g) => g.name).join(", ") : null,
@@ -168,6 +177,6 @@ export function createTmdbApi(key: string): TmdbApi {
       });
       return data?.results ?? [];
     },
-    details: (id) => get<TmdbDetails>(`/movie/${id}`, { language: "pt-BR", append_to_response: "credits" }),
+    details: (id) => get<TmdbDetails>(`/movie/${id}`, { language: "pt-BR", append_to_response: "credits,images", include_image_language: "null" }),
   };
 }

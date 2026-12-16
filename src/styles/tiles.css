@@ -15,8 +15,8 @@
 .mt.big {
   grid-column: span 2;
 }
-.mt-btn,
-.mt-pimg {
+.mt .mt-btn,
+.mt .mt-pimg {
   position: relative;
   display: block;
   width: 100%;
