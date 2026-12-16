@@ -98,63 +98,6 @@
   font-weight: 400;
   color: var(--mutedP);
 }
-/* Fita de cartazes pequenos: o resto do que está em cartaz, numa faixa que rola de lado. */
-.ribbon-wrap {
-  margin-top: 64px;
-  padding-top: 20px;
-  border-top: 2px solid var(--inkP);
-}
-.ribbon-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  margin-bottom: 14px;
-}
-.ribbon-head .eyebrow {
-  margin: 0;
-}
-.ribbon {
-  display: flex;
-  gap: 10px;
-  margin: 0;
-  padding: 0 0 10px;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
-.ribbon li {
-  flex: 0 0 112px;
-  scroll-snap-align: start;
-}
-.rib {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  transition: transform 0.15s ease;
-}
-.rib:hover,
-.rib:focus-visible {
-  transform: translateY(-3px);
-}
-/* Na fita, o cartaz tipográfico mostra o título (pequeno), pois não há legenda abaixo. */
-.rib .poster.sm.tp {
-  padding: 8px;
-  border: 1px solid var(--inkP);
-}
-.rib .poster.sm .tp-k {
-  display: none;
-}
-.rib .poster.sm .tp-t {
-  display: -webkit-box;
-  font-size: 0.62rem;
-  -webkit-line-clamp: 7;
-  line-clamp: 7;
-}
 .poster-empty {
   display: grid;
   justify-items: start;

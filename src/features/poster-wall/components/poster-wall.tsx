@@ -6,9 +6,9 @@ import { joinMeta, languageLabel } from "@/features/sessions/lib/labels";
 import { pluralize } from "@/lib/format";
 
 /**
- * A página inicial mostra 12 filmes em grade (os de mais sessões primeiro); os demais vão na fita de cartazes
- * pequenos logo abaixo. Os 6 primeiros formam o bloco de destaque (2 grandes + 4 pequenos em 2 × 2, com a mesma
- * altura dos dois lados) e os outros 6 seguem numa grade de 6 colunas.
+ * A página inicial mostra os 12 filmes com mais sessões; os demais estão na página de sessões. Os 6 primeiros
+ * formam o bloco de destaque (2 grandes + 4 pequenos em 2 × 2, com a base das capas alinhada) e os outros 6
+ * seguem numa grade de 6 colunas.
  */
 const FEATURE_COUNT = 6;
 const FILM_LIMIT = 12;
@@ -45,7 +45,6 @@ function FilmCard({ stat }: { stat: Stat }) {
 export function PosterWall() {
   const { data, state, view, patch, go } = useExplorer();
   const shown = view.filmStats.slice(0, FILM_LIMIT);
-  const rest = view.filmStats.slice(FILM_LIMIT);
 
   return (
     <section className="sec paper" id="cartaz" aria-labelledby="cartaz-titulo">
@@ -82,33 +81,6 @@ export function PosterWall() {
               </div>
             )}
           </>
-        )}
-
-        {rest.length > 0 && (
-          <div className="ribbon-wrap">
-            <div className="ribbon-head">
-              <p className="eyebrow">Mais {rest.length} em cartaz</p>
-              <button type="button" className="sec-link" onClick={() => go("/sessoes", { selectedFilm: null, groupBy: "filme" })}>
-                Ver todos por filme
-              </button>
-            </div>
-            <ul className="ribbon">
-              {rest.map(({ film }) => (
-                <li key={film.id}>
-                  <button
-                    type="button"
-                    className="rib"
-                    aria-label={`Ver detalhes e sessões de ${film.title}`}
-                    aria-haspopup="dialog"
-                    title={film.title}
-                    onClick={() => patch({ detailFilm: film.id })}
-                  >
-                    <Poster film={film} size="sm" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
         )}
       </div>
     </section>
