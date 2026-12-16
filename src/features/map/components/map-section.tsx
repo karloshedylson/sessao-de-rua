@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { CloseIcon, MetroIcon, WalkIcon } from "@/components/shared/icons";
-import { pluralize } from "@/lib/format";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { useMapViewport } from "../hooks/use-map-viewport";
 import { CinemaDetail } from "./cinema-detail";
@@ -17,8 +16,7 @@ const MapCanvas = dynamic(() => import("./map-canvas").then((m) => m.MapCanvas),
 });
 
 export function MapSection() {
-  const { map, data, state, patch, city, view } = useExplorer();
-  const open = view.rows.filter((r) => r.total > 0).length;
+  const { map, data, state, patch, city } = useExplorer();
   const viewport = useMapViewport(city.bounds);
   const film = data.films.find((f) => f.id === state.selectedFilm);
 
@@ -45,14 +43,9 @@ export function MapSection() {
     <section className="sec theme-light" id="mapa" aria-labelledby="mapa-titulo">
       <div className="wrap">
         <div className="sec-head">
-          <div>
-            <p className="eyebrow">
-              {city.name} · {pluralize(open, "sala", "salas")}
-            </p>
-            <h2 id="mapa-titulo">
-              Cinemas de <mark className="hl">rua</mark>
-            </h2>
-          </div>
+          <h2 id="mapa-titulo">
+            Cinemas de <mark className="hl">rua</mark>
+          </h2>
         </div>
 
         <div className="pane-toggle" role="group" aria-label="Ver cinemas como">
