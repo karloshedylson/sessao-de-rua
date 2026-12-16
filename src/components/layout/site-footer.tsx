@@ -112,10 +112,7 @@ export function SiteFooter() {
             <p className="foot-tmdb">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logos/tmdb.svg" alt="TMDB" loading="lazy" decoding="async" />
-              <span>
-                Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Parte dos cartazes e
-                dos dados dos filmes vem de lá.
-              </span>
+              <span>Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</span>
             </p>
           </div>
 
