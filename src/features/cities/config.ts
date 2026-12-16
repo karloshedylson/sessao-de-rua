@@ -69,7 +69,8 @@ export const CITIES: Record<CityId, CityConfig> = {
       [-43.3, -22.96],
       [-43.165, -22.895],
     ],
-    maxBounds: [-43.34, -22.99, -43.14, -22.87],
+    // Folga a oeste: a lista de cinemas cobre o lado esquerdo do mapa, e o enquadramento precisa de espaço para deslocar os pinos.
+    maxBounds: [-43.5, -23.0, -43.12, -22.86],
     tiles: "/tiles/rj-centro.pmtiles",
     hasMetro: false,
     showTransit: false,
