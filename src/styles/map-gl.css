@@ -88,7 +88,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  pointer-events: none;
+  cursor: pointer; /* o nome também é clicável: o clique sobe até o pino */
 }
 .gl-pin-lb.r {
   left: 34px;
