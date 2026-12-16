@@ -58,7 +58,7 @@ export const spcineAdapter: CinemaAdapter = {
         $(dayEl)
           .find("a.c14-card-session-button")
           .each((___, a) => {
-            const href = $(a).attr("href");
+            const href = absoluteUrl($(a).attr("href"), URL);
             if (!href || seen.has(href)) return;
             buttons++;
             const cinemaId = VENUES[venueFromSaleLink(href) ?? ""];

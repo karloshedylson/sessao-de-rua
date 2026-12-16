@@ -3,6 +3,7 @@ import { CINEMAS } from "@/data/mock/cinemas";
 import { todayInSaoPaulo } from "@/lib/time";
 import { db } from "@/db/client";
 import { cinemas, films, scrapeRuns, sessions } from "@/db/schema";
+import { httpUrlOrNull } from "@/lib/safe-url";
 import { titleKey } from "./text";
 import type { CinemaAdapter, ScrapedSession, ScrapeResult } from "./types";
 
@@ -77,7 +78,7 @@ export async function persistAdapter(adapter: CinemaAdapter, scraped: ScrapeResu
         rating: film.rating ?? null,
         language: film.language ?? null,
         genre: film.genre ?? null,
-        posterUrl: film.posterUrl ?? null,
+        posterUrl: httpUrlOrNull(film.posterUrl),
         tmdbId: film.tmdbId ?? null,
       })),
     )
@@ -108,15 +109,18 @@ export async function persistAdapter(adapter: CinemaAdapter, scraped: ScrapeResu
     for (const cinemaId of adapter.cinemaIds) {
       await tx.delete(sessions).where(and(eq(sessions.cinemaId, cinemaId), gte(sessions.day, today)));
     }
-    const rows = found.map((s) => ({
-      cinemaId: s.cinemaId,
-      filmId: filmId.get(titleKey(s.title))!,
-      day: s.day,
-      startsAt: s.time,
-      room: s.room,
-      ticketUrl: s.ticketUrl,
-      linkLevel: s.linkLevel,
-    }));
+    const rows = found.map((s) => {
+      const ticketUrl = httpUrlOrNull(s.ticketUrl);
+      return {
+        cinemaId: s.cinemaId,
+        filmId: filmId.get(titleKey(s.title))!,
+        day: s.day,
+        startsAt: s.time,
+        room: s.room,
+        ticketUrl,
+        linkLevel: ticketUrl ? s.linkLevel : ("cinema" as const),
+      };
+    });
     // Em lotes, para não estourar o limite de parâmetros do Postgres.
     for (let i = 0; i < rows.length; i += 500) await tx.insert(sessions).values(rows.slice(i, i + 500));
   });

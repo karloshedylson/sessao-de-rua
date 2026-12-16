@@ -61,7 +61,7 @@ export const reservaAdapter: CinemaAdapter = {
                 if (!time) return;
                 const type = $(s).find(".rc-type").first().text();
                 if (/dublado/i.test(type)) dub = true;
-                const buy = $(s).find("a.rc-buy").first().attr("href");
+                const buy = absoluteUrl($(s).find("a.rc-buy").first().attr("href"), BASE);
                 out.push({
                   cinemaId: "reserva",
                   title: f.title,

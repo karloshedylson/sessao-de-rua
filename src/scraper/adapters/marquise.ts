@@ -55,7 +55,7 @@ export const marquiseAdapter: CinemaAdapter = {
     });
 
     $("a[href*='vendabem'][href*='sessao=']").each((_, a) => {
-      const href = $(a).attr("href");
+      const href = absoluteUrl($(a).attr("href"), URL);
       if (!href || seen.has(href)) return;
       const label = ($(a).attr("aria-label") || $(a).attr("title") || $(a).text()).replace(/\s+/g, " ");
       const m = label.match(

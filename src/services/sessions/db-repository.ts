@@ -3,6 +3,7 @@ import { CINEMAS } from "@/data/mock/cinemas";
 import { FILMS } from "@/data/mock/films";
 import { filmMergeKey } from "@/lib/film-key";
 import { hashString } from "@/lib/prng";
+import { httpUrlOrNull } from "@/lib/safe-url";
 import { addDaysIso } from "@/lib/time";
 import type { Film, FilmLanguage, Rating, Screening } from "@/types";
 import type { ScheduleData, SessionsRepository } from "./repository";
@@ -82,7 +83,7 @@ export const dbSessionsRepository: SessionsRepository = {
           genre: r.genre,
           poster: posterFor(r.title),
           // Prioridade: cartaz do TMDB → cartaz do cinema → nenhum (o front cai no cartaz ilustrado).
-          posterUrl: r.posterTmdbUrl ?? r.posterUrl,
+          posterUrl: httpUrlOrNull(r.posterTmdbUrl) ?? httpUrlOrNull(r.posterUrl),
           backdropUrl: r.backdropTmdbUrl,
           synopsis: r.synopsis,
           director: r.director,
@@ -99,7 +100,8 @@ export const dbSessionsRepository: SessionsRepository = {
         list.push(screening);
       }
       if (!screening.times.includes(time)) screening.times.push(time);
-      if (r.ticketUrl) screening.links![time] = { url: r.ticketUrl, level: r.linkLevel };
+      const ticketUrl = httpUrlOrNull(r.ticketUrl);
+      if (ticketUrl) screening.links![time] = { url: ticketUrl, level: r.linkLevel };
     }
 
     // Última coleta bem-sucedida por cinema (tabela `scrape_runs`, que o scraper já preenche).
