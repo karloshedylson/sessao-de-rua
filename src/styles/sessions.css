@@ -205,7 +205,7 @@
 }
 .fhead {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
   min-width: 0;
@@ -233,7 +233,7 @@
 /* Linha de filme: miniatura do cartaz | título, ficha e horários, todos alinhados na mesma coluna. */
 .srow {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 78px minmax(0, 1fr);
   gap: 14px 16px;
   align-items: start;
   padding: 16px 0;

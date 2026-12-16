@@ -125,6 +125,6 @@
     width: 100%;
   }
   .srow {
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 60px minmax(0, 1fr);
   }
 }
