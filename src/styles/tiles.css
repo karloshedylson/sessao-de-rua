@@ -236,10 +236,10 @@
     grid-column: span 2;
   }
   .mt-title {
-    font-size: 0.95rem;
+    font-size: 0.82rem;
   }
   .mt.big .mt-title {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
   }
   .mt-sub {
     font-size: 10px;
