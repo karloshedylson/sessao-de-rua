@@ -11,7 +11,7 @@ const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"],
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 // Anton: fonte original do logotipo.
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
-const TITLE = "Sessão de Rua: cinemas de rua em São Paulo e Recife";
+const TITLE = "Sessão de Rua: cinemas de rua pelo Brasil";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
