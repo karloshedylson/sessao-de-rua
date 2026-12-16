@@ -3,35 +3,10 @@
 import Link from "next/link";
 import { ReelIcon } from "@/components/shared/icons";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
-import type { CityId } from "@/types";
+import { CINEMAS } from "@/data/mock/cinemas";
 import { CITIES, CITY_IDS } from "@/features/cities/config";
 import { cinemaPath, cityPath } from "@/lib/routes";
 import { LogoLink } from "./nav-links";
-
-type Partner = {
-  name: string;
-  /** Id do cinema em `data/mock/cinemas.ts`, de onde vem o link do site. */
-  cinemaId: string;
-};
-
-/** Cada nome leva à página do cinema neste site. O Circuito Spcine reúne Olido e CCSP; a Fundação, as três salas. */
-const PARTNERS: Record<CityId, Partner[]> = {
-  sp: [
-    { name: "Cine Belas Artes", cinemaId: "belas" },
-    { name: "Espaço Petrobras de Cinema", cinemaId: "augusta" },
-    { name: "Reserva Cultural", cinemaId: "reserva" },
-    { name: "CineSala", cinemaId: "cinesala" },
-    { name: "Cine LT3", cinemaId: "lt3" },
-    { name: "Circuito Spcine", cinemaId: "olido" },
-  ],
-  recife: [
-    { name: "Cinema São Luiz", cinemaId: "saoluiz" },
-    { name: "Cinema da Fundação", cinemaId: "fundacao-derby" },
-    { name: "Cineteatro do Parque", cinemaId: "teatro-parque" },
-    { name: "Cine Apipucos", cinemaId: "apipucos" },
-    { name: "Cine UFPE", cinemaId: "ufpe" },
-  ],
-};
 
 /** "2026-12-15T13:42:00Z" → "15/12 · 10:42" (horário de Brasília). Absoluto de propósito: igual no servidor e no navegador. */
 function formatUpdate(iso: string): string {
@@ -44,7 +19,7 @@ function formatUpdate(iso: string): string {
 
 export function SiteFooter() {
   const { state, data } = useExplorer();
-  const links = PARTNERS[state.city];
+  const links = CINEMAS.filter((c) => c.city === state.city);
   // Uma única data: a coleta mais recente entre os cinemas da cidade. Sem nenhuma coleta registrada, não aparece.
   const times = data.cinemas.map((c) => data.updates[c.id]).filter(Boolean).map((iso) => new Date(iso).getTime());
   const lastUpdate = times.length ? formatUpdate(new Date(Math.max(...times)).toISOString()) : null;
@@ -95,9 +70,9 @@ export function SiteFooter() {
           <nav aria-label="Cinemas">
             <h2>Cinemas</h2>
             <ul>
-              {links.map((p) => (
-                <li key={p.cinemaId}>
-                  <Link href={cinemaPath(p.cinemaId)}>{p.name}</Link>
+              {links.map((c) => (
+                <li key={c.id}>
+                  <Link href={cinemaPath(c.id)}>{c.name}</Link>
                 </li>
               ))}
             </ul>

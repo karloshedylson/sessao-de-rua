@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       adaptadores:
-        description: "Só estes, separados por espaço (belas spcine petrobras lt3 cinesala reserva marquise recife). Vazio = todos."
+        description: "Só estes, separados por espaço (belas spcine petrobras lt3 cinesala reserva marquise fundacao recife estacao-rio cinesystem-botafogo cine-santa-teresa cinecarioca-wilker cinecarioca-meier odeon kinoplex-saoluiz). Vazio = todos."
         required: false
         default: ""
 

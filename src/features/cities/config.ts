@@ -59,6 +59,23 @@ export const CITIES: Record<CityId, CityConfig> = {
     bairros: ["Apipucos", "Boa Vista", "Casa Forte", "Cidade Universitária", "Derby", "Recife"],
     mapAriaLabel: "Mapa do Recife com os cinemas de rua e salas de cinema públicas",
   },
+  rj: {
+    id: "rj",
+    slug: "rio-de-janeiro",
+    name: "Rio de Janeiro",
+    at: "no Rio de Janeiro",
+    // Do Méier (norte) a Botafogo e ao Centro; a Gávea fica dentro do recorte.
+    bounds: [
+      [-43.3, -22.96],
+      [-43.165, -22.895],
+    ],
+    maxBounds: [-43.34, -22.99, -43.14, -22.87],
+    tiles: "/tiles/rj-centro.pmtiles",
+    hasMetro: false,
+    showTransit: false,
+    bairros: ["Botafogo", "Catete", "Centro", "Laranjeiras", "Méier", "Santa Teresa"],
+    mapAriaLabel: "Mapa do Rio de Janeiro com os cinemas de rua",
+  },
 };
 
 export const CITY_IDS = Object.keys(CITIES) as CityId[];

@@ -1,5 +1,5 @@
 /** Cidades atendidas pelo site. A configuração de cada uma fica em `features/cities/config.ts`. */
-export type CityId = "sp" | "recife";
+export type CityId = "sp" | "recife" | "rj";
 
 export type Cinema = {
   id: string;

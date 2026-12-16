@@ -1,5 +1,14 @@
 import type { CinemaAdapter } from "../types";
 import { fundacaoAdapter } from "./fundacao";
+import {
+  cineSantaTeresaAdapter,
+  cinecariocaMeierAdapter,
+  cinecariocaWilkerAdapter,
+  cinesystemBotafogoAdapter,
+  estacaoRioAdapter,
+  kinoplexSaoLuizAdapter,
+  odeonAdapter,
+} from "./ingresso-api";
 import { marquiseAdapter } from "./marquise";
 import { planilhaAdapter } from "./planilha";
 import { reservaAdapter } from "./reserva";
@@ -17,4 +26,12 @@ export const ADAPTERS: CinemaAdapter[] = [
   marquiseAdapter,
   fundacaoAdapter,
   planilhaAdapter,
+  // Rio de Janeiro (Ingresso.com)
+  estacaoRioAdapter,
+  cinesystemBotafogoAdapter,
+  cineSantaTeresaAdapter,
+  cinecariocaWilkerAdapter,
+  cinecariocaMeierAdapter,
+  odeonAdapter,
+  kinoplexSaoLuizAdapter,
 ];
