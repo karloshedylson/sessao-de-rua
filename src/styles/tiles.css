@@ -6,6 +6,15 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
 }
+.mgroup {
+  margin-top: 30px;
+}
+.mgroup-t {
+  margin: 0 0 10px;
+  font: 500 12px/1 var(--f-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 .mt {
   position: relative;
   min-width: 0;

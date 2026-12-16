@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { TicketIcon } from "@/components/shared/icons";
 import { Rating, primaryGenre } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
@@ -13,11 +12,15 @@ import type { Film } from "@/types";
  * Filmes em cartaz, no formato de blocos horizontais (imagem de cena, título e direção sobre a imagem). Os 2
  * primeiros (com mais sessões) são destaques e ocupam metade da largura cada; os demais seguem em 4 colunas.
  * Ao passar o mouse, o bloco abre num cartão com sinopse e o botão para ver os horários. A página inicial mostra
- * esses 14; os demais filmes estão na página de sessões.
+ * esses 14 (2 + até 12); os demais filmes estão na página de sessões.
  */
 const FEATURED = 2;
-const FILM_LIMIT = 14;
 const COLUMNS = 4;
+/** Depois dos destaques: filmes brasileiros (até 4) e estrangeiros (até o que sobrar de 12), em fileiras separadas. */
+const SMALL_LIMIT = 12;
+const BRAZILIAN_LIMIT = 4;
+
+const isBrazilian = (f: Film) => f.language === "nac" || /brasil/i.test(f.country ?? "");
 
 type Stat = ReturnType<typeof useExplorer>["view"]["filmStats"][number];
 
@@ -54,19 +57,18 @@ function Art({ film }: { film: Film }) {
   return <span className="mt-img mt-tp" aria-hidden="true">{primaryGenre(film) ?? "Filme"}</span>;
 }
 
-function Tile({ stat, index }: { stat: Stat; index: number }) {
+function Tile({ stat, big = false, col = 0 }: { stat: Stat; big?: boolean; col?: number }) {
   const { go } = useExplorer();
   const { film, sessions, cinemas } = stat;
-  const big = index < FEATURED;
   // Onde o cartão aberto cresce: nos blocos da ponta ele não passa da borda da página.
-  const edge = big ? (index === 0 ? "l" : "r") : (index - FEATURED) % COLUMNS === 0 ? "l" : (index - FEATURED) % COLUMNS === COLUMNS - 1 ? "r" : "m";
+  const edge = big ? (col === 0 ? "l" : "r") : col === 0 ? "l" : col === COLUMNS - 1 ? "r" : "m";
   const score = scoreOf(film);
   const facts = joinMeta([film.minutes ? `${film.minutes} min` : null, languageLabel(film), film.genre?.split(",")[0]?.trim()]);
   // Clicar no filme leva direto às sessões dele.
   const open = () => go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null, detailFilm: null });
 
   return (
-    <article className={`mt${big ? " big" : ""}`} data-edge={edge} style={{ "--i": index } as CSSProperties}>
+    <article className={`mt${big ? " big" : ""}`} data-edge={edge}>
       <button type="button" className="mt-btn" aria-label={`Ver horários de ${film.title}`} onClick={open}>
         <Art film={film} />
         <span className="mt-cap">
@@ -114,7 +116,14 @@ function Tile({ stat, index }: { stat: Stat; index: number }) {
 
 export function PosterWall() {
   const { data, state, view, patch, go } = useExplorer();
-  const shown = view.filmStats.slice(0, FILM_LIMIT);
+  const featured = view.filmStats.slice(0, FEATURED);
+  const rest = view.filmStats.slice(FEATURED);
+  const brazilian = rest.filter((s) => isBrazilian(s.film)).slice(0, BRAZILIAN_LIMIT);
+  const foreign = rest.filter((s) => !isBrazilian(s.film)).slice(0, SMALL_LIMIT - brazilian.length);
+  const groups = [
+    { label: "Filmes brasileiros", items: brazilian },
+    { label: "Filmes estrangeiros", items: foreign },
+  ].filter((g) => g.items.length > 0);
 
   return (
     <section className="sec paper" id="cartaz" aria-labelledby="cartaz-titulo">
@@ -137,11 +146,23 @@ export function PosterWall() {
             )}
           </div>
         ) : (
-          <div className="mtiles">
-            {shown.map((s, i) => (
-              <Tile key={s.film.id} stat={s} index={i} />
+          <>
+            <div className="mtiles">
+              {featured.map((s, i) => (
+                <Tile key={s.film.id} stat={s} big col={i} />
+              ))}
+            </div>
+            {groups.map((g) => (
+              <div key={g.label} className="mgroup">
+                <h3 className="mgroup-t">{g.label}</h3>
+                <div className="mtiles">
+                  {g.items.map((s, i) => (
+                    <Tile key={s.film.id} stat={s} col={i % COLUMNS} />
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
+          </>
         )}
       </div>
     </section>
