@@ -262,12 +262,15 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
         attributionControl={{ compact: true }}
         onLoad={(e) => {
           e.target.touchZoomRotate.disableRotation();
-          viewport.onReady();
+          viewport.ensureFit(e.target);
           measure(e.target);
         }}
         onMove={() => viewport.onMove()}
         onMoveEnd={(e) => measure(e.target)}
-        onResize={(e) => measure(e.target)}
+        onResize={(e) => {
+          viewport.ensureFit(e.target);
+          measure(e.target);
+        }}
         style={{ width: "100%", height: "100%" }}
         aria-label={city.mapAriaLabel}
       >

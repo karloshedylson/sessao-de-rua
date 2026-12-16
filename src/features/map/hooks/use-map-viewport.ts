@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import type * as maplibregl from "maplibre-gl";
 import type { MapRef } from "react-map-gl/maplibre";
 import type { Bounds } from "@/features/cities/config";
 import type { LngLat } from "../lib/model";
@@ -29,14 +30,26 @@ export function useMapViewport(bounds: Bounds) {
     setFlags((prev) => (prev.isFull === next.isFull && prev.atMaxZoom === next.atMaxZoom ? prev : next));
   }, []);
 
-  /** Chamado quando o mapa terminou de carregar: o zoom do enquadramento inicial é o "mapa inteiro". */
-  const onReady = useCallback(() => {
-    const m = mapRef.current;
-    if (!m) return;
-    fullZoom.current = m.getZoom();
-    m.getMap().setMinZoom(Math.max(8, fullZoom.current - 0.3));
-    sync();
-  }, [sync]);
+  /**
+   * Enquadra a cidade e fixa o zoom do "mapa inteiro". Só vale com o mapa visível (com tamanho): criado numa área
+   * escondida ou ainda sem medida, o enquadramento inicial sai errado e os pinos ficam fora da tela. Por isso é
+   * chamado ao carregar e a cada mudança de tamanho, e só age enquanto ainda não conseguiu enquadrar.
+   */
+  const fitted = useRef(false);
+  const ensureFit = useCallback(
+    (m: maplibregl.Map) => {
+      if (fitted.current) return;
+      const el = m.getContainer();
+      if (el.clientWidth < 50 || el.clientHeight < 50) return;
+      m.resize();
+      m.fitBounds(bounds, { padding: FIT_PADDING, duration: 0 });
+      fullZoom.current = m.getZoom();
+      m.setMinZoom(Math.max(8, fullZoom.current - 0.3));
+      fitted.current = true;
+      sync();
+    },
+    [bounds, sync],
+  );
 
   const reset = useCallback(() => {
     mapRef.current?.fitBounds(bounds, { padding: FIT_PADDING, ...anim() });
@@ -70,7 +83,7 @@ export function useMapViewport(bounds: Bounds) {
 
   return {
     attachMap,
-    onReady,
+    ensureFit,
     onMove: sync,
     isFull: flags.isFull,
     atMaxZoom: flags.atMaxZoom,
