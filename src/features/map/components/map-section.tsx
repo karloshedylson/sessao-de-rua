@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { CloseIcon, MetroIcon, WalkIcon } from "@/components/shared/icons";
+import { MetroIcon, WalkIcon } from "@/components/shared/icons";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { useMapViewport } from "../hooks/use-map-viewport";
 import { CinemaDetail } from "./cinema-detail";
@@ -16,9 +16,8 @@ const MapCanvas = dynamic(() => import("./map-canvas").then((m) => m.MapCanvas),
 });
 
 export function MapSection() {
-  const { map, data, state, patch, city } = useExplorer();
+  const { map, state, patch, city } = useExplorer();
   const viewport = useMapViewport(city.bounds);
-  const film = data.films.find((f) => f.id === state.selectedFilm);
 
   const selectCinema = (id: string, focus: boolean) => {
     patch({ selectedCinema: id });
@@ -99,18 +98,6 @@ export function MapSection() {
             <div className="mapcard">
               {/* `key`: ao trocar de cidade o mapa é recriado (novos tiles e enquadramento). */}
               <MapCanvas key={city.id} viewport={viewport} onPickCinema={togglePin} />
-              {film && (
-                <div className="mapfilm">
-                  <span>Onde passa: {film.title}</span>
-                  <button
-                    type="button"
-                    onClick={() => patch({ selectedFilm: null })}
-                    aria-label="Parar de filtrar pelo filme"
-                  >
-                    <CloseIcon />
-                  </button>
-                </div>
-              )}
               <MapControls viewport={viewport} />
             </div>
             {/* A legenda só aparece quando há linhas de metrô ou roteiros a explicar. A atribuição do mapa (OpenStreetMap e

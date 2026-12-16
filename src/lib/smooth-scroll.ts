@@ -10,7 +10,7 @@ let frame = 0;
 let stopListening: (() => void) | null = null;
 
 /** Interrompe uma rolagem em andamento (acontece também quando a pessoa rola, toca ou digita). */
-export function cancelSmoothScroll() {
+function cancelSmoothScroll() {
   cancelAnimationFrame(frame);
   stopListening?.();
   stopListening = null;

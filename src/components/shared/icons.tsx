@@ -69,27 +69,10 @@ export function PinIcon({ dot = true, ...props }: SVGProps<SVGSVGElement> & { do
   );
 }
 
-export function MapIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z" />
-      <path d="M9 4v13M15 6.5v13" />
-    </Icon>
-  );
-}
-
 export function CloseIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
       <path d="M6 6l12 12M18 6 6 18" />
-    </Icon>
-  );
-}
-
-export function CheckIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <path d="m5 12 5 5 9-10" />
     </Icon>
   );
 }

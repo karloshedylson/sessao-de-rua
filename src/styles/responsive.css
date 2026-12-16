@@ -53,9 +53,6 @@
   }
 }
 @media (max-width: 760px) {
-  .daybar-lbl {
-    display: none;
-  }
   .day {
     min-width: 72px;
     padding: 10px 16px 9px;
@@ -129,8 +126,5 @@
   }
   .srow {
     grid-template-columns: 44px minmax(0, 1fr);
-  }
-  .trust {
-    padding: 40px 0 32px;
   }
 }

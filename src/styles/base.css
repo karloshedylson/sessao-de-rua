@@ -96,10 +96,6 @@ body {
   text-transform: uppercase;
   color: var(--mutedP);
 }
-.hero .eyebrow,
-.trust .eyebrow {
-  color: var(--sig);
-}
 /* Títulos: Archivo em largura expandida, caixa alta. */
 .display {
   font-family: var(--f-body);
@@ -136,13 +132,6 @@ body {
 }
 .btn.btn-primary:hover {
   background: #ffd51f;
-}
-.btn.btn-ink {
-  background: var(--inkP);
-  color: var(--paper);
-}
-.btn.btn-ink:hover {
-  background: #000;
 }
 /* Ação secundária: link em mono sublinhado, com área de toque de 44px. */
 .btn.btn-ghost {

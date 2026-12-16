@@ -112,36 +112,6 @@
   border: 1px solid var(--lineD);
   background: #ecebe5;
 }
-.mapfilm {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  max-width: calc(100% - 80px);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 0 0 12px;
-  background: var(--sig);
-  color: var(--inkP);
-  font: 500 12px/1 var(--f-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.mapfilm span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mapfilm button {
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  background: var(--inkP);
-  color: var(--sig);
-  display: grid;
-  place-items: center;
-}
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -157,11 +127,6 @@
   align-items: center;
   gap: 8px;
 }
-.lg-pin {
-  width: 12px;
-  height: 12px;
-  background: var(--paper);
-}
 .lg-line {
   width: 24px;
   height: 5px;
@@ -173,27 +138,7 @@
   background: var(--sig);
   border: 1px solid var(--inkP);
 }
-.mapnote {
-  margin: 0;
-  font: 400 11px/1.4 var(--f-mono);
-  color: var(--mutedD);
-}
 
-/* lista de cinemas */
-.lh {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding: 14px 4px 10px;
-}
-.lh h3 {
-  margin: 0;
-  font: 500 12px/1 var(--f-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--mutedD);
-}
 .clist {
   list-style: none;
   margin: 0;
@@ -509,10 +454,6 @@ a.nx:hover {
   }
   .mapcard .mapctl {
     right: max(16px, calc((100vw - 1280px) / 2 + 32px));
-    top: 36px;
-  }
-  .mapcard .mapfilm {
-    left: max(16px, calc((100vw - 1280px) / 2 + 32px + 340px + 16px));
     top: 36px;
   }
 }

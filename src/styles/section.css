@@ -32,11 +32,6 @@
   color: var(--inkP);
   transform: rotate(-1.2deg);
 }
-.sec-sub {
-  margin: 12px 0 0;
-  max-width: 64ch;
-  color: var(--mutedD);
-}
 .paper {
   background: var(--bg);
   color: var(--inkP);
@@ -45,10 +40,7 @@
 .sec + .sec {
   border-top: 1px solid var(--lineP);
 }
-.paper .sec-sub {
-  color: var(--mutedP);
-}
-/* Link de seção ("Todas as sessões →"): mono, sublinhado, alinhado à base do título. */
+.paper/* Link de seção ("Todas as sessões →"): mono, sublinhado, alinhado à base do título. */
 .sec-link {
   display: inline-flex;
   align-items: center;

@@ -296,17 +296,6 @@ a.stub:focus-visible {
   text-decoration: line-through;
   cursor: not-allowed;
 }
-.scard-f {
-  margin-top: auto;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--lineP);
-  font-size: 13px;
-  color: var(--mutedP);
-}
 .empty {
   padding: 56px 0;
   border-top: 2px solid var(--inkP);

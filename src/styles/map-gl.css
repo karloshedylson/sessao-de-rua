@@ -20,9 +20,8 @@
 .map-gl .maplibregl-ctrl-attrib {
   font-size: 10.5px;
 }
-/* controles e avisos sobre o mapa ficam acima do canvas e dos marcadores */
-.mapctl,
-.mapfilm {
+/* controles sobre o mapa ficam acima do canvas e dos marcadores */
+.mapctl {
   z-index: 5;
 }
 
