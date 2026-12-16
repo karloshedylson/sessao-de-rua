@@ -82,7 +82,7 @@
 .hero-h1 .s5 {
   margin-left: 0.7em;
 }
-/* "Você vai amar": a exceção. Maior e numa faixa de papel rasgado, amarela, levemente torta. */
+/* "Você vai amar": a exceção. Maior e numa faixa amarela reta. */
 .hero-h1 .s3 {
   z-index: 1;
   font-size: 1.3em;
@@ -90,8 +90,6 @@
   padding: 0.2em 0.18em 0.1em; /* folga em cima: o acento do Ê fica dentro da faixa, e não cortado */
   background: var(--sig);
   color: #111110;
-  transform: rotate(-1.4deg);
-  clip-path: polygon(0% 10%, 5% 1%, 12% 7%, 21% 0%, 30% 8%, 39% 1%, 48% 9%, 57% 0%, 66% 7%, 75% 1%, 84% 8%, 92% 0%, 100% 6%, 99% 48%, 100% 94%, 94% 100%, 86% 92%, 77% 99%, 68% 92%, 59% 100%, 50% 93%, 41% 100%, 32% 92%, 23% 99%, 14% 93%, 6% 100%, 0% 92%, 1% 50%);
 }
 .lede {
   max-width: 38ch;
