@@ -113,11 +113,13 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
     for (const s of dayData[c.id] ?? ([] as Screening[])) {
       const n = s.times.filter((t) => !isPast(t)).length;
       if (!n) continue;
+      daySessions += n;
+      dayCinemaIds.add(c.id);
+      // "Filmes em cartaz" e o destaque só contam salas de rua; as de grade comercial ficam de fora (mas têm sessões).
+      if (c.mainstream) continue;
       const e = (counts[s.filmId] ||= { sessions: 0, cinemas: new Set() });
       e.sessions += n;
       e.cinemas.add(c.id);
-      daySessions += n;
-      dayCinemaIds.add(c.id);
     }
   }
   // Só filmes com sessão no dia: quem não tem fica fora da lista de cartazes.

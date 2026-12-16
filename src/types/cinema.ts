@@ -21,4 +21,9 @@ export type Cinema = {
   labelSide: 1 | -1;
   /** Site oficial do cinema (ou Instagram, quando não há site), destino do clique numa sessão. `null` = não mapeado. */
   website: string | null;
+  /**
+   * Sala de rua com grade majoritariamente comercial (blockbusters). Aparece no mapa, nas listas e nas sessões, mas
+   * os filmes que só passam nela não entram em "Filmes em cartaz" nem no destaque da página inicial.
+   */
+  mainstream?: boolean;
 };

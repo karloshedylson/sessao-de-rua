@@ -294,6 +294,7 @@ export const CINEMAS: Cinema[] = [
     fullPrice: 0,
     labelSide: 1,
     website: "https://www.kinoplex.com.br/",
+    mainstream: true,
   },
   {
     id: "odeon",
@@ -322,5 +323,6 @@ export const CINEMAS: Cinema[] = [
     fullPrice: 0,
     labelSide: 1,
     website: null,
+    mainstream: true,
   },
 ];
