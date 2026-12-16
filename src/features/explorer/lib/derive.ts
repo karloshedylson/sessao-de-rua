@@ -40,6 +40,14 @@ export type ExplorerView = {
 };
 
 /**
+ * Filme de grande estúdio (ação e aventura: Vingadores, Duna...). Nunca é o filme em destaque nem abre o bloco de
+ * destaques de "Filmes em cartaz"; continua aparecendo normalmente nas listas e nas sessões.
+ */
+export function isBlockbuster(film: Film): boolean {
+  return /(^|[^\p{L}])(a[cç][aã]o|aventura)([^\p{L}]|$)/iu.test(film.genre ?? "");
+}
+
+/**
  * Aplica filtros do estado à programação e devolve tudo o que as seções precisam.
  * Função pura: `nowMin` < 0 significa "horário desconhecido" (render do servidor),
  * quando nenhuma sessão é tratada como já iniciada.
@@ -130,8 +138,9 @@ export function deriveView(data: ScheduleData, state: ExplorerState, nowMin: num
       cinemas: counts[film.id]?.cinemas.size ?? 0,
     }))
     .filter((s) => s.sessions > 0);
+  // Destaque: o filme independente com mais sessões (sem blockbusters); se não houver nenhum, não há destaque.
   const featured = filmStats.reduce<FilmStat | null>(
-    (best, s) => (!best || s.sessions > best.sessions ? s : best),
+    (best, s) => (isBlockbuster(s.film) || (best && best.sessions >= s.sessions) ? best : s),
     null,
   );
 

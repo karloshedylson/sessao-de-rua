@@ -3,6 +3,7 @@
 import { TicketIcon } from "@/components/shared/icons";
 import { Rating, primaryGenre } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
+import { isBlockbuster } from "@/features/explorer/lib/derive";
 import { scoreOf } from "@/features/film-detail/lib/info";
 import { joinMeta, languageLabel } from "@/features/sessions/lib/labels";
 import { pluralize } from "@/lib/format";
@@ -116,8 +117,10 @@ function Tile({ stat, big = false, col = 0 }: { stat: Stat; big?: boolean; col?:
 
 export function PosterWall() {
   const { data, state, view, patch, go } = useExplorer();
-  const featured = view.filmStats.slice(0, FEATURED);
-  const rest = view.filmStats.slice(FEATURED);
+  // Os blocos grandes (destaques) são os 2 filmes independentes com mais sessões; blockbusters ficam nos blocos menores.
+  const ranked = [...view.filmStats].sort((a, b) => b.sessions - a.sessions);
+  const featured = ranked.filter((s) => !isBlockbuster(s.film)).slice(0, FEATURED);
+  const rest = ranked.filter((s) => !featured.includes(s));
   const brazilian = rest.filter((s) => isBrazilian(s.film)).slice(0, BRAZILIAN_LIMIT);
   const foreign = rest.filter((s) => !isBrazilian(s.film)).slice(0, SMALL_LIMIT - brazilian.length);
   const groups = [
