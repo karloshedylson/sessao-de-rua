@@ -1,28 +1,27 @@
 "use client";
 
+import Link from "next/link";
+import { ReelIcon } from "@/components/shared/icons";
 import { CINEMAS } from "@/data/mock/cinemas";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import type { CityId } from "@/types";
+import { LogoLink } from "./nav-links";
 
 type Partner = {
   name: string;
   /** Id do cinema em `data/mock/cinemas.ts`, de onde vem o link do site. */
   cinemaId: string;
-  /** Logo publicada pelo cinema; sem logo, o cartão mostra só o nome. */
-  logo?: string;
-  /** Logo escura sobre fundo claro: invertida para aparecer no rodapé escuro. */
-  invert?: boolean;
 };
 
-/** Cada cartão leva ao site (ou Instagram) oficial. O Circuito Spcine reúne Olido e CCSP; a Fundação, as três salas. */
+/** Cada nome leva ao site (ou Instagram) oficial. O Circuito Spcine reúne Olido e CCSP; a Fundação, as três salas. */
 const PARTNERS: Record<CityId, Partner[]> = {
   sp: [
-    { name: "Cine Belas Artes", cinemaId: "belas", logo: "/logos/belas.svg" },
-    { name: "Espaço Petrobras de Cinema", cinemaId: "augusta", logo: "/logos/petrobras-branca.png" },
-    { name: "Reserva Cultural", cinemaId: "reserva", logo: "/logos/reserva.png" },
-    { name: "CineSala", cinemaId: "cinesala", logo: "/logos/cinesala.webp", invert: true },
-    { name: "Cine LT3", cinemaId: "lt3", logo: "/logos/lt3.png" },
-    { name: "Circuito Spcine", cinemaId: "olido", logo: "/logos/spcine.png" },
+    { name: "Cine Belas Artes", cinemaId: "belas" },
+    { name: "Espaço Petrobras de Cinema", cinemaId: "augusta" },
+    { name: "Reserva Cultural", cinemaId: "reserva" },
+    { name: "CineSala", cinemaId: "cinesala" },
+    { name: "Cine LT3", cinemaId: "lt3" },
+    { name: "Circuito Spcine", cinemaId: "olido" },
   ],
   recife: [
     { name: "Cinema São Luiz", cinemaId: "saoluiz" },
@@ -55,23 +54,60 @@ export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <div className="trust">
-          <div>
-            <h2 className="eyebrow">Sessão de Rua</h2>
+        <div className="foot-top">
+          <LogoLink>
+            <span className="logo-mark" aria-hidden="true">
+              <ReelIcon />
+            </span>
+            <span className="logo-txt">
+              <b>Sessão de Rua</b>
+            </span>
+          </LogoLink>
+        </div>
+
+        <div className="foot-cols">
+          <div className="foot-about">
             <p>
               Um guia para quem prefere a sala da esquina. Cinemas independentes reunidos num só lugar, com a
               programação lida dos sites oficiais.
             </p>
             <p>O Sessão de Rua não vende ingressos: a compra acontece no site do cinema.</p>
           </div>
-          {lastUpdate && (
-            <div>
-              <h2 className="eyebrow">Última atualização</h2>
-              <p className="foot-updated">{lastUpdate}</p>
-            </div>
-          )}
-          <div>
-            <h2 className="eyebrow">Dados e imagens</h2>
+
+          <nav aria-label="Páginas">
+            <h2>Navegar</h2>
+            <ul>
+              <li>
+                <Link href="/#cartaz">Filmes</Link>
+              </li>
+              <li>
+                <Link href="/#mapa">Cinemas</Link>
+              </li>
+              <li>
+                <Link href="/sessoes">Sessões</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Sites dos cinemas">
+            <h2>Cinemas</h2>
+            <ul>
+              {links.map((p) => (
+                <li key={p.cinemaId}>
+                  {p.href ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} (abre o site em nova aba)`}>
+                      {p.name}
+                    </a>
+                  ) : (
+                    <span>{p.name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="foot-data">
+            <h2>Dados e imagens</h2>
             <p>Cartazes, sinopses e notas: TMDB. Mapa: OpenStreetMap e Protomaps.</p>
             <p className="foot-tmdb">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,31 +118,14 @@ export function SiteFooter() {
               </span>
             </p>
           </div>
-        </div>
 
-        <nav className="foot-logos" aria-label="Sites dos cinemas">
-          <ul>
-            {links.map((p) => {
-              const content = p.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.logo} alt={p.name} loading="lazy" decoding="async" className={p.invert ? "invert" : undefined} />
-              ) : (
-                <span className="foot-name">{p.name}</span>
-              );
-              return (
-                <li key={p.cinemaId}>
-                  {p.href ? (
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} (abre o site em nova aba)`}>
-                      {content}
-                    </a>
-                  ) : (
-                    <div className="foot-static">{content}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+          {lastUpdate && (
+            <div>
+              <h2>Última atualização</h2>
+              <p className="foot-updated">{lastUpdate}</p>
+            </div>
+          )}
+        </div>
 
         <p className="foot-copy">© 2026 Sessão de Rua</p>
       </div>
