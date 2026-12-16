@@ -3,7 +3,6 @@
 import { Poster } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { joinMeta, languageLabel } from "@/features/sessions/lib/labels";
-import { pluralize } from "@/lib/format";
 
 /**
  * A página inicial mostra os 12 filmes com mais sessões; os demais estão na página de sessões. Os 6 primeiros
@@ -18,7 +17,7 @@ type Stat = ReturnType<typeof useExplorer>["view"]["filmStats"][number];
 /** Cartaz (com categoria, classificação e nota dentro da capa) e uma legenda curta, alinhada pela base. */
 function FilmCard({ stat }: { stat: Stat }) {
   const { patch } = useExplorer();
-  const { film, sessions, cinemas } = stat;
+  const { film } = stat;
   const meta = joinMeta([film.minutes ? `${film.minutes} min` : null, languageLabel(film)]);
   return (
     <article className="fcard">
@@ -34,10 +33,6 @@ function FilmCard({ stat }: { stat: Stat }) {
       {/* Nome cortado no CSS; o `title` mostra o texto inteiro ao passar o mouse. */}
       <h3 title={film.title}>{film.title}</h3>
       <p className="fmeta">{meta}</p>
-      <p className="fcount">
-        <b>{pluralize(sessions, "sessão", "sessões")}</b>
-        <small>em {pluralize(cinemas, "cinema", "cinemas")}</small>
-      </p>
     </article>
   );
 }

@@ -126,6 +126,18 @@ body:has(dialog.fdlg[open]) {
   gap: 10px 16px;
   margin-top: 28px;
 }
+.fdlg-avail {
+  flex: 0 0 100%;
+  margin: 0;
+  font: 400 12px/1.4 var(--f-mono);
+  color: var(--mutedD);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.fdlg-avail b {
+  font-weight: 500;
+  color: var(--ink);
+}
 .fdlg-none {
   margin: 0;
   font: 400 12px/1.4 var(--f-mono);

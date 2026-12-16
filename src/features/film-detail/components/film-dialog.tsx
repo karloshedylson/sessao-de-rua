@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { CloseIcon } from "@/components/shared/icons";
 import { Poster, Rating } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
+import { pluralize } from "@/lib/format";
 import { joinMeta } from "@/features/sessions/lib/labels";
 import { scoreOf } from "../lib/info";
 
@@ -81,6 +82,11 @@ export function FilmDialog() {
               </>
             )}
             <div className="fdlg-cta">
+              {stat && (
+                <p className="fdlg-avail">
+                  <b>{pluralize(stat.sessions, "sessão", "sessões")}</b> em {pluralize(stat.cinemas, "cinema", "cinemas")}
+                </p>
+              )}
               {stat ? (
                 <button
                   type="button"

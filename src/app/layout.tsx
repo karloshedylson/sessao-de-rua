@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Anton, Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -8,6 +8,8 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 // Serifa itálica para textos de apoio e sinopses; mono para horários e dados.
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+// Anton: fonte original do logotipo.
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
 const TITLE = "Sessão de Rua - buscando filmes em cinemas de rua do Brasil";
 const DESCRIPTION =
   "Programação dos cinemas de rua de São Paulo e do Recife num só lugar: mapa, filmes em cartaz e horários de cada sala.";
@@ -22,7 +24,7 @@ export const viewport: Viewport = { themeColor: "#111110" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${newsreader.variable} ${plexMono.variable}`}>
+    <html lang="pt-BR" className={`${anton.variable} ${archivo.variable} ${newsreader.variable} ${plexMono.variable}`}>
       <body>
         {children}
         <Analytics />
