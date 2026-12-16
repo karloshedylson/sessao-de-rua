@@ -10,6 +10,12 @@ export const MAX_ZOOM = 17;
 const FIT_PADDING = 24;
 const LIST_PANEL = 340; // lista de cinemas que flutua sobre o mapa (telas largas)
 
+/** Borda direita (em px, no mapa de largura total) do painel de cinemas que flutua sobre ele; 0 sem painel. */
+export function panelEdge(): number {
+  if (typeof window === "undefined" || window.innerWidth <= 960) return 0;
+  return Math.max(0, (window.innerWidth - 1280) / 2) + 32 + LIST_PANEL;
+}
+
 /**
  * Margem do enquadramento. Em telas largas a lista cobre o lado esquerdo do mapa; a margem esquerda a desconta
  * para os pinos ficarem na parte visível.

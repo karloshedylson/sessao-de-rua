@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import MapGL, { Layer, Marker, ScaleControl, Source, type LayerProps } from "react-map-gl/maplibre";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import type { MapViewport } from "../hooks/use-map-viewport";
-import { MAX_ZOOM, mapPadding } from "../hooks/use-map-viewport";
+import { MAX_ZOOM, mapPadding, panelEdge } from "../hooks/use-map-viewport";
 import { buildBasemapStyle } from "../lib/basemap-style";
 
 type Props = { viewport: MapViewport; onPickCinema: (id: string) => void };
@@ -70,6 +70,7 @@ const shift = (b: Box, p: { x: number; y: number }): Box => ({ x1: b.x1 + p.x, x
 function placeLabels(
   items: { id: string; short: string; preferred: Side; total: number; isSel: boolean; x: number; y: number }[],
   width: number,
+  minX = 0,
 ): Map<string, { side: Side; hidden: boolean }> {
   const bodies = items.map((i) => shift({ x1: -16, x2: 16, y1: -40, y2: 0 }, i));
   const taken: Box[] = [];
@@ -82,7 +83,8 @@ function placeLabels(
     const free = sides.find((s) => {
       const box = shift(labelBox(s, w), it);
       // Rótulo que sairia da borda do mapa também não serve.
-      if (width > 0 && (box.x1 < 4 || box.x2 > width - 4)) return false;
+      // O painel de cinemas que flutua à esquerda também esconde rótulos: eles ficam à direita dele.
+      if (width > 0 && (box.x1 < Math.max(4, minX + 8) || box.x2 > width - 4)) return false;
       return !taken.some((t) => hit(box, t)) && !bodies.some((b, idx) => items[idx].id !== it.id && hit(box, b));
     });
     const side = free ?? it.preferred;
@@ -240,6 +242,7 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
       return p ? [{ id: c.id, short: c.short, preferred: (c.labelSide > 0 ? "r" : "l") as Side, total, isSel, x: p.x, y: p.y }] : [];
     }),
     screen.width,
+    panelEdge(),
   );
 
   return (
