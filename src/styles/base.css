@@ -24,8 +24,7 @@ body {
   --mutedP: #67635b;
   --f-body: var(--font-archivo), system-ui, sans-serif;
   --f-serif: var(--font-serif), Georgia, serif;
-  --f-mono: var(--font-mono), ui-monospace, Menlo, monospace;
-  font-family: var(--f-body);
+  --f-mono: var(--font-mono), ui-monospace, Menlo, monospace;  font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.5;
   color: var(--inkP);

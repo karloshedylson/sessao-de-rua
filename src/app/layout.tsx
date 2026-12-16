@@ -8,7 +8,6 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 // Serifa itálica para textos de apoio e sinopses; mono para horários e dados.
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
-
 const TITLE = "Sessão de Rua - buscando filmes em cinemas de rua do Brasil";
 const DESCRIPTION =
   "Programação dos cinemas de rua de São Paulo e do Recife num só lugar: mapa, filmes em cartaz e horários de cada sala.";

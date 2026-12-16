@@ -1,11 +1,19 @@
-/* hero */
+/* hero: o grande momento do site. Manchete gigante como cartaz de mostra, o filme do dia no letreiro por cima. */
 .hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: 72px 0 80px;
+  /* Tela cheia: ocupa toda a altura visível abaixo do cabeçalho, com o conteúdo centralizado. */
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  padding: 64px 0 72px;
   background: var(--ink);
   color: var(--paper); /* o topo é a faixa escura do site */
+}
+.hero > .wrap {
+  width: 100%;
 }
 /* Foto decorativa da faixa de pedestres, em preto e branco, com um véu mais forte onde fica o texto. */
 .hero::before {
@@ -22,44 +30,75 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(17, 17, 16, 0.96) 0%, rgba(17, 17, 16, 0.82) 46%, rgba(17, 17, 16, 0.4) 100%),
+    linear-gradient(90deg, rgba(17, 17, 16, 0.94) 0%, rgba(17, 17, 16, 0.78) 50%, rgba(17, 17, 16, 0.42) 100%),
     linear-gradient(180deg, transparent 70%, var(--ink) 100%);
 }
 .hero-in {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
-  gap: 72px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 0 48px;
   align-items: center;
 }
-/* Manchete escalonada: a linha do meio recuada, a última apagada. Só diagramação; o texto lê corrido. */
+
+/*
+ * Manchete: letras condensadas, enormes, em faixas de papel rasgado (amarela e branca) levemente tortas, e o fecho
+ * à mão. A segunda faixa avança por baixo do cartão do filme, como numa colagem.
+ */
+/* A coluna da manchete é um "container": o tamanho das letras é uma fração da largura dela (cqi), então a maior
+   faixa sempre cabe inteira ao lado do cartão, em qualquer tela. */
+.hero-main {
+  container-type: inline-size;
+  min-width: 0;
+}
 .hero-h1 {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font-family: var(--f-body);
-  font-stretch: 125%;
-  font-weight: 800;
+  font-stretch: 68%;
+  font-weight: 900;
   text-transform: uppercase;
-  font-size: clamp(1.7rem, 3.5vw, 3.2rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: 14cqi;
+  line-height: 0.96;
+  letter-spacing: -0.005em;
+  word-spacing: 0.1em;
 }
-.hero-h1 span {
+.hero-h1 .strip {
   display: block;
-  text-wrap: balance;
+  width: fit-content;
+  white-space: nowrap;
 }
-.hero-h1 .l2 {
-  padding-left: clamp(1.5rem, 7vw, 6.5rem);
+/* As duas primeiras linhas são só letras brancas gigantes, escalonadas; a faixa fica para o que importa. */
+.hero-h1 .s1 {
+  color: var(--paper);
 }
-.hero-h1 .l3 {
-  margin-top: 0.12em;
-  color: var(--mutedD);
-  font-size: 0.68em; /* a terceira linha cabe inteira, como assinatura da manchete */
-  font-weight: 500;
-  letter-spacing: 0;
+.hero-h1 .s2 {
+  margin-left: 0.55em;
+  color: var(--paper);
+}
+/* "Você vai amar": a única faixa de papel rasgado, amarela, levemente torta. */
+.hero-h1 .s3 {
+  margin: 0.06em 0 0 0.05em;
+  padding: 0.2em 0.18em 0.1em; /* folga em cima: o acento do Ê fica dentro da faixa, e não cortado */
+  background: var(--sig);
+  color: #111110;
+  transform: rotate(-1.4deg);
+  clip-path: polygon(0% 10%, 5% 1%, 12% 7%, 21% 0%, 30% 8%, 39% 1%, 48% 9%, 57% 0%, 66% 7%, 75% 1%, 84% 8%, 92% 0%, 100% 6%, 99% 48%, 100% 94%, 94% 100%, 86% 92%, 77% 99%, 68% 92%, 59% 100%, 50% 93%, 41% 100%, 32% 92%, 23% 99%, 14% 93%, 6% 100%, 0% 92%, 1% 50%);
+}
+/* Fecho da frase: a mesma fonte da manchete, menor, alinhado ao recuo da segunda linha. */
+.hero-h1 .tail {
+  display: block;
+  margin: 0.14em 0 0 0.55em;
+  font-size: 0.42em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--paper);
 }
 .lede {
-  max-width: 34ch;
-  margin: 26px 0 0;
-  font: italic 400 clamp(1.15rem, 1.8vw, 1.5rem) / 1.4 var(--f-serif);
+  max-width: 38ch;
+  margin: 36px 0 0;
+  font: 400 clamp(1.05rem, 1.5vw, 1.3rem) / 1.5 var(--f-body);
   color: #d8d4ca;
 }
 .cta {
@@ -67,12 +106,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 28px;
-  margin-top: 34px;
+  margin-top: 30px;
 }
 
-/* Filme em destaque, no letreiro: moldura de lâmpadas piscando em volta do cartaz. */
+/* Filme do dia, no letreiro: moldura de lâmpadas piscando em volta do cartaz. Fica por cima da manchete. */
 .feat {
   position: relative;
+  z-index: 2;
   justify-self: end;
   width: min(100%, 320px);
   margin: 18px;
@@ -94,13 +134,6 @@
   50% {
     opacity: 0.55;
   }
-}
-.feat-k {
-  margin: 0 0 10px;
-  font: 500 11px/1 var(--f-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sig);
 }
 .feat h2 {
   margin: 0 0 8px;
