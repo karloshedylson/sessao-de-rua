@@ -8,6 +8,17 @@ import type { LngLat } from "../lib/model";
 
 export const MAX_ZOOM = 17;
 const FIT_PADDING = 24;
+const LIST_PANEL = 340; // lista de cinemas que flutua sobre o mapa (telas largas)
+
+/**
+ * Margem do enquadramento. Em telas largas a lista cobre o lado esquerdo do mapa; a margem esquerda a desconta
+ * para os pinos ficarem na parte visível.
+ */
+export function mapPadding(base: number) {
+  if (typeof window === "undefined" || window.innerWidth <= 960) return base;
+  const left = Math.max(0, (window.innerWidth - 1280) / 2) + 32 + LIST_PANEL + 24;
+  return { top: base, bottom: base, right: base, left: base + left - 24 };
+}
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const anim = () => ({ duration: reducedMotion() ? 0 : 400 });
@@ -42,7 +53,7 @@ export function useMapViewport(bounds: Bounds) {
       const el = m.getContainer();
       if (el.clientWidth < 50 || el.clientHeight < 50) return;
       m.resize();
-      m.fitBounds(bounds, { padding: FIT_PADDING, duration: 0 });
+      m.fitBounds(bounds, { padding: mapPadding(FIT_PADDING), duration: 0 });
       fullZoom.current = m.getZoom();
       m.setMinZoom(Math.max(8, fullZoom.current - 0.3));
       fitted.current = true;
@@ -52,14 +63,14 @@ export function useMapViewport(bounds: Bounds) {
   );
 
   const reset = useCallback(() => {
-    mapRef.current?.fitBounds(bounds, { padding: FIT_PADDING, ...anim() });
+    mapRef.current?.fitBounds(bounds, { padding: mapPadding(FIT_PADDING), ...anim() });
   }, [bounds]);
 
   const focusOn = useCallback(([lng, lat]: LngLat) => {
     const m = mapRef.current;
     if (!m) return;
     const min = (fullZoom.current ?? 12) + 1.6;
-    m.easeTo({ center: [lng, lat], zoom: Math.max(m.getZoom(), min), ...anim() });
+    m.easeTo({ center: [lng, lat], zoom: Math.max(m.getZoom(), min), padding: mapPadding(0), ...anim() });
   }, []);
 
   const fitPoints = useCallback((pts: LngLat[]) => {
@@ -72,7 +83,7 @@ export function useMapViewport(bounds: Bounds) {
         [Math.min(...lngs), Math.min(...lats)],
         [Math.max(...lngs), Math.max(...lats)],
       ],
-      { padding: 70, maxZoom: 16, ...anim() },
+      { padding: mapPadding(70), maxZoom: 16, ...anim() },
     );
   }, []);
 

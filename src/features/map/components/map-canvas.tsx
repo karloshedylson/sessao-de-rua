@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import MapGL, { Layer, Marker, ScaleControl, Source, type LayerProps } from "react-map-gl/maplibre";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import type { MapViewport } from "../hooks/use-map-viewport";
-import { MAX_ZOOM } from "../hooks/use-map-viewport";
+import { MAX_ZOOM, mapPadding } from "../hooks/use-map-viewport";
 import { buildBasemapStyle } from "../lib/basemap-style";
 
 type Props = { viewport: MapViewport; onPickCinema: (id: string) => void };
@@ -248,7 +248,7 @@ export function MapCanvas({ viewport, onPickCinema }: Props) {
         ref={(instance) => viewport.attachMap(instance)}
         mapLib={maplibregl}
         mapStyle={style}
-        initialViewState={{ bounds: city.bounds, fitBoundsOptions: { padding: 24 } }}
+        initialViewState={{ bounds: city.bounds, fitBoundsOptions: { padding: mapPadding(24) } }}
         maxZoom={MAX_ZOOM}
         minZoom={8}
         maxBounds={city.maxBounds}

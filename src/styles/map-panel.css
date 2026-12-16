@@ -446,3 +446,73 @@ a.nx:hover {
   color: #9a968c;
   background: #ecebe5;
 }
+
+/* Mapa sem bordas: ocupa a largura inteira da janela, com as bordas de cima e de baixo dissolvendo no fundo da
+   página, e a lista de cinemas flutua sobre ele. Em telas estreitas (Lista | Mapa) o mapa só perde a moldura. */
+#mapa {
+  overflow-x: clip;
+}
+.mapcard {
+  border: 0;
+}
+.mapcard::before,
+.mapcard::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 1;
+  pointer-events: none;
+}
+.mapcard::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--ink), transparent);
+}
+.mapcard::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--ink), transparent);
+}
+@media (min-width: 961px) {
+  .mapgrid {
+    display: block;
+    position: relative;
+    height: 700px;
+  }
+  .mapwrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+  .mapcard,
+  .mapcard .map-gl {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .maplist {
+    position: absolute;
+    z-index: 4;
+    top: 36px;
+    bottom: 36px;
+    left: 0;
+    width: 340px;
+    min-height: 0;
+    border: 0;
+    background: var(--ink);
+    box-shadow: 0 12px 40px rgba(17, 17, 16, 0.2);
+  }
+  .maplist-in {
+    padding: 4px 20px;
+  }
+  .mapcard .mapctl {
+    right: max(16px, calc((100vw - 1280px) / 2 + 32px));
+    top: 36px;
+  }
+  .mapcard .mapfilm {
+    left: max(16px, calc((100vw - 1280px) / 2 + 32px + 340px + 16px));
+    top: 36px;
+  }
+}
