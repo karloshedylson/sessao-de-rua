@@ -160,6 +160,17 @@
   align-items: center;
   gap: 12px;
 }
+.mt .mt-cta {
+  min-height: 34px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 12px;
+}
+.mt-cta svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
 .mt-score {
   font: 500 13px/1 var(--f-mono);
   color: #111110;

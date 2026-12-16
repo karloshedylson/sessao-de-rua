@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { TicketIcon } from "@/components/shared/icons";
 import { Rating, primaryGenre } from "@/components/ui/poster";
 import { useExplorer } from "@/features/explorer/components/explorer-provider";
 import { scoreOf } from "@/features/film-detail/lib/info";
@@ -12,10 +13,10 @@ import type { Film } from "@/types";
  * Filmes em cartaz, no formato de blocos horizontais (imagem de cena, título e direção sobre a imagem). Os 2
  * primeiros (com mais sessões) são destaques e ocupam metade da largura cada; os demais seguem em 4 colunas.
  * Ao passar o mouse, o bloco abre num cartão com sinopse e o botão para ver os horários. A página inicial mostra
- * esses 10; os demais filmes estão na página de sessões.
+ * esses 14; os demais filmes estão na página de sessões.
  */
 const FEATURED = 2;
-const FILM_LIMIT = 10;
+const FILM_LIMIT = 14;
 const COLUMNS = 4;
 
 type Stat = ReturnType<typeof useExplorer>["view"]["filmStats"][number];
@@ -54,18 +55,19 @@ function Art({ film }: { film: Film }) {
 }
 
 function Tile({ stat, index }: { stat: Stat; index: number }) {
-  const { patch, go } = useExplorer();
+  const { go } = useExplorer();
   const { film, sessions, cinemas } = stat;
   const big = index < FEATURED;
   // Onde o cartão aberto cresce: nos blocos da ponta ele não passa da borda da página.
   const edge = big ? (index === 0 ? "l" : "r") : (index - FEATURED) % COLUMNS === 0 ? "l" : (index - FEATURED) % COLUMNS === COLUMNS - 1 ? "r" : "m";
   const score = scoreOf(film);
   const facts = joinMeta([film.minutes ? `${film.minutes} min` : null, languageLabel(film), film.genre?.split(",")[0]?.trim()]);
-  const open = () => patch({ detailFilm: film.id });
+  // Clicar no filme leva direto às sessões dele.
+  const open = () => go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null, detailFilm: null });
 
   return (
     <article className={`mt${big ? " big" : ""}`} data-edge={edge} style={{ "--i": index } as CSSProperties}>
-      <button type="button" className="mt-btn" aria-label={`Ver detalhes de ${film.title}`} aria-haspopup="dialog" onClick={open}>
+      <button type="button" className="mt-btn" aria-label={`Ver horários de ${film.title}`} onClick={open}>
         <Art film={film} />
         <span className="mt-cap">
           <span className="mt-title">{film.title}</span>
@@ -90,9 +92,10 @@ function Tile({ stat, index }: { stat: Stat; index: number }) {
           <div className="mt-act">
             <button
               type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => go("/sessoes", { selectedFilm: film.id, selectedCinema: null, route: null, detailFilm: null })}
+              className="btn btn-primary mt-cta"
+              onClick={open}
             >
+              <TicketIcon aria-hidden="true" />
               Ver horários
             </button>
             <Rating rating={film.rating} />
